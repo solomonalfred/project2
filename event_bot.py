@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from zoneinfo import ZoneInfo
 
-from agents import Editor, REVIEW_VERSION, scout
+from agents import Editor, REVIEW_VERSION, reconcile_original, scout
 from copywriting import fallback_action
 from feeds import Unavailable, fetch
 from validation import check_post, check_release
@@ -52,7 +52,7 @@ def collect(sources, records, now, reader=read_source):
     allowed = {s["url"] for s in sources}
     cutoff = (now.date() - timedelta(days=120)).isoformat()
     records = {url: row for url, row in records.items() if row["source_url"] in allowed}
-    seen = set()
+    seen = {}
     validation = dict(accepted=0, rejected=0, duplicates=0, fallback=0)
     with ThreadPoolExecutor(max_workers=4) as pool:
         for source, (posts, message) in zip(sources, pool.map(reader, sources)):
@@ -77,7 +77,7 @@ def collect(sources, records, now, reader=read_source):
                 if post.url in seen:
                     validation["duplicates"] += 1
                     continue
-                seen.add(post.url)
+                seen[post.url] = post
                 old = records.get(post.url, {})
                 fingerprint = digest(post.text + "\n" + (post.kind or "") + "\n" + (post.original_url or ""))
                 same = old.get("digest") == fingerprint
@@ -117,8 +117,10 @@ def collect(sources, records, now, reader=read_source):
             event["first_seen"] = first_seen
         records[url].update(events=events, reviewed=True)
 
-    for url in seen:
+    for url, post in seen.items():
         row = records[url]
+        if len(row["events"]) == 1:
+            reconcile_original(post, row["events"][0])
         last = [e[k] for e in row["events"] for k in ("registration_end", "event_start", "event_end") if e.get(k)]
         row["keep_until"] = max([row["keep_until"], *last])
     # Never discard posts that still appear in a live source, including static reference pages.

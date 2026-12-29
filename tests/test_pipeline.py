@@ -255,6 +255,25 @@ class PipelineTest(unittest.TestCase):
         self.assertNotIn("паспорт", event["action"])
         self.assertEqual(event["url"], POST.url)
 
+    def test_original_resource_beats_catalog_and_model_labels(self):
+        for heading, wrong, kind in [
+            ("Учебник «Как решать кейсы»", "Кейс-чемпионат", "Материалы"),
+            ("Подкаст «Фронтенд до senior»", "Вакансия", "Запись"),
+        ]:
+            post = Post(POST.url, heading + "\nРегистрация до 30 декабря", NOW.isoformat(), kind=wrong)
+            data, state = collect([SOURCE], {}, NOW, lambda s: ([post], "ok"))
+            self.assertEqual(data["events"][0]["kind"], kind)
+            self.assertIsNone(data["events"][0]["registration_end"])
+            row = state[post.url]
+            row["reviewed"] = True
+            row["events"][0].update(verified=True, kind=wrong, action="Участвуйте!", provider="OpenAI",
+                                     reviewed_fields=["title", "summary", "action"])
+            cached, _ = collect([SOURCE], state, NOW, lambda s: ([post], "ok"))
+            event, = cached["events"]
+            self.assertEqual(event["kind"], kind)
+            self.assertNotEqual(event["action"], "Участвуйте!")
+            self.assertEqual(event["reviewed_fields"], ["summary"])
+
     def test_identity_validation(self):
         for url in ["https://t.me/other/34", "javascript:void(0)", "https://t.me@fake.org/ai_msu/34"]:
             data, _ = collect([SOURCE], {}, NOW, lambda s: ([Post(url, TEXT)], "ok"))
