@@ -1,6 +1,6 @@
 [
-  {"name":"ФИИ МГУ · VK","url":"https://vk.ru/ai_msu","tech":true},
-  {"name":"МГУ · VK","url":"https://vk.ru/msu_official"},
+  {"name":"ФИИ МГУ · VK","url":"https://vk.ru/ai_msu","group_id":235441235,"tech":true},
+  {"name":"МГУ · VK","url":"https://vk.ru/msu_official","group_id":78019879},
   {"name":"Хакатоны.рус","url":"https://t.me/hackathonsrus","tech":true},
   {"name":"Russian Hackers","url":"https://t.me/RussianHackers_Channel","tech":true},
   {"name":"Hackathon list","url":"https://t.me/hackathons","tech":true},

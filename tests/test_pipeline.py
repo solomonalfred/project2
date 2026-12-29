@@ -72,6 +72,23 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(fetch(source)[0].url, "https://vk.ru/wall-4_2")
         self.assertNotIn("mock", mock.call_args.args[0])
 
+    @patch("requests.get")
+    def test_public_vk_widget(self, get):
+        get.return_value.content = """<meta charset="windows-1251">
+        <div class="post" data-post-id="-12_99">
+        <div class="wall_post_text">Курс<br>по ML</div>
+        <span class="rel_date" data-date="1798558861"></span></div>
+        <div class="post" data-post-id="-13_4"><div class="wall_post_text">Чужая группа</div>
+        <span class="rel_date" data-date="1798558861"></span></div>""".encode("cp1251")
+        source = dict(url="https://vk.ru/ai_msu", group_id=12)
+        post, = fetch(source)
+        self.assertEqual(post.text, "Курс\nпо ML")
+        self.assertEqual(post.url, "https://vk.ru/wall-12_99")
+        self.assertIn("2026", post.published_at)
+        self.assertNotIn("access_token", get.call_args.kwargs["params"])
+        with patch.dict(os.environ, {"VK_TOKEN":"mock"}), patch("feeds.download", return_value='{"error":{"error_code":5}}'):
+            self.assertEqual(fetch(source), [post])
+
     def test_grants(self):
         source = dict(name="РНФ", url="https://www.rscf.ru/contests/", page="grants")
         html = "<script>ignored</script><div>3054</div>Конкурс междисциплинарных исследований до 08.02.2027 17:00 (мск) Подать заявку"
@@ -79,6 +96,14 @@ class PipelineTest(unittest.TestCase):
         card = scout(source, post, NOW.date())
         self.assertEqual(card["kind"], "Грант")
         self.assertEqual(card["registration_end"], "2027-02-08")
+
+    def test_grant_table_dates_do_not_become_ids(self):
+        row = """<div class="classification-parent-row contest-table-row">
+            <div class="contest-num">{}</div><div class="contest-name">Конкурс научных грантов</div>
+            <div class="contest-date">до 01.02.2027</div></div>"""
+        html = row.format(3123) + "2027 Конкурс прошлых лет " + row.format(149)
+        posts = page_posts(dict(page="grants", url="https://rscf.ru/"), html)
+        self.assertEqual([p.url.split("#")[-1] for p in posts], ["grant-3123", "grant-149"])
 
     def test_watch(self):
         source = dict(name="Поступашки", url="https://example.org", page="watch", tech=True)

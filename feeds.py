@@ -93,10 +93,56 @@ def page_posts(source, html):
         raise Unavailable("Нет содержимого страницы")
     url = source["url"]
     if source["page"] == "grants":
-        entries = re.findall(r"\b(\d{3,6})\s+(Конкурс.{8,900}?)\s+до\s+(\d\d\.\d\d\.20\d\d)", text, re.I)
-        return [Post(f"{url}#grant-{number}", f"{name}\nПриём заявок до {deadline}")
+        from bs4 import BeautifulSoup
+        entries = []
+        for row in BeautifulSoup(html, "html.parser").select(".classification-parent-row.contest-table-row"):
+            number = row.select_one(".contest-num")
+            name = row.select_one(".contest-name")
+            end = row.select_one(".contest-date")
+            if not (number and name and end):
+                continue
+            deadline = re.search(r"до\s+(\d\d\.\d\d\.20\d\d)", end.get_text(" ", strip=True))
+            if deadline:
+                entries.append((number.get_text(strip=True), name.get_text(" ", strip=True), deadline[1]))
+        if not entries:
+            entries = re.findall(r"\b(\d{3,6})\s+(Конкурс.{8,900}?)\s+до\s+(\d\d\.\d\d\.20\d\d)", text, re.I)
+        return [Post(f"{url}#grant-{number}", f"РНФ №{number} · {name}\nПриём заявок до {deadline}")
                 for number, name, deadline in entries]
     return [Post(url, text)]
+
+
+def vk_widget(group_id):
+    """VK's public community widget renders the most recent posts as HTML."""
+    from bs4 import BeautifulSoup
+    import requests
+
+    group_id = int(group_id)
+    params = {"gid": group_id, "mode": 2, "width": 600, "height": 1000, "wide": 1}
+    for domain in ("vk.ru", "vk.com"):
+        try:
+            response = requests.get(f"https://{domain}/widget_community.php", params=params, timeout=16)
+            response.raise_for_status()
+        except requests.RequestException:
+            continue
+        page = BeautifulSoup(response.content, "html.parser")
+        posts = []
+        for card in page.select("div.post[data-post-id]"):
+            post_id = card["data-post-id"]
+            if not re.fullmatch(rf"-{group_id}_\d+", post_id):
+                continue
+            body = card.select_one(".wall_post_text")
+            stamp = card.select_one(".rel_date[data-date]")
+            if not body or not stamp or not stamp["data-date"].isdigit():
+                continue
+            for br in body.select("br"):
+                br.replace_with("\n")
+            text = body.get_text().strip().replace("\xa0", " ")
+            if text:
+                published = datetime.fromtimestamp(int(stamp["data-date"]), timezone.utc)
+                posts.append(Post("https://vk.ru/wall" + post_id, text, published.isoformat()))
+        if posts:
+            return posts
+    raise Unavailable("Виджет VK не вернул публикаций")
 
 
 def vk(domain):
@@ -139,7 +185,17 @@ def fetch(source):
         response.raise_for_status()
         posts = page_posts(source, response.content.decode("utf-8", errors="replace"))
     elif url.hostname == "vk.ru":
-        posts = vk(channel)
+        if not source.get("group_id"):
+            posts = vk(channel)
+        elif not os.getenv("VK_TOKEN"):
+            posts = vk_widget(source["group_id"])
+        else:
+            try:
+                posts = vk(channel)
+            except (Unavailable, OSError, ValueError, KeyError):
+                posts = []
+            if not posts:
+                posts = vk_widget(source["group_id"])
     else:
         posts = page_posts(source, download(quote(source["url"], safe=":/?=&%")))
     posts = [p for p in posts if p.text.strip()]

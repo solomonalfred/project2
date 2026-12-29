@@ -54,6 +54,11 @@ def collect(sources, records, now, reader=read_source):
         for source, (posts, message) in zip(sources, pool.map(reader, sources)):
             status.append(dict(name=source["name"], url=source["url"], status=message, count=len(posts)))
             print(source["name"], message, len(posts))
+            if message == "ok" and source.get("page") == "grants":
+                # RSCF lists only open calls. Discard entries removed from a complete listing.
+                active = {p.url for p in posts}
+                records = {url: row for url, row in records.items()
+                           if row["source_url"] != source["url"] or url in active}
             for post in posts:
                 day = reference_day(post, now)
                 fingerprint = digest(post.text)
