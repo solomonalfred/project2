@@ -1,0 +1,72 @@
+name: Event Bot
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+  push:
+    branches: [main]
+
+permissions: {}
+concurrency:
+  group: event-bot
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - name: Restore event history
+        run: |
+          mkdir -p .state
+          remote=$(git ls-remote origin refs/heads/event-state)
+          if [[ -n "$remote" ]]; then
+            git fetch --depth=1 origin refs/heads/event-state
+            git rev-parse FETCH_HEAD > .state/parent
+            git show FETCH_HEAD:events.json > .state/events.json
+          fi
+      - name: Collect and build
+        env:
+          VK_TOKEN: ${{ secrets.VK_TOKEN }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          MISTRAL_MODEL: ${{ vars.MISTRAL_MODEL }}
+          MISTRAL_LIMIT: ${{ vars.MISTRAL_LIMIT }}
+        run: python event_bot.py
+      - name: Save changed public cards only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          blob=$(git hash-object -w .state/events.json)
+          tree=$(printf '100644 blob %s\tevents.json\n' "$blob" | git mktree)
+          args=()
+          if [[ -s .state/parent ]]; then
+            parent=$(cat .state/parent)
+            if [[ $(git rev-parse "$parent^{tree}") == "$tree" ]]; then exit 0; fi
+            args=(-p "$parent")
+          fi
+          commit=$(git commit-tree "$tree" "${args[@]}" -m "Update event index")
+          git push origin "$commit:refs/heads/event-state"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  deploy:
+    needs: collect
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - uses: actions/deploy-pages@v4
+        id: deployment

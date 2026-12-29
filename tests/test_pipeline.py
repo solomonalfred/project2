@@ -1,0 +1,131 @@
+import json
+import os
+import unittest
+from contextlib import redirect_stdout
+from datetime import datetime
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+from agents import Editor, scout, verify
+from event_bot import MOSCOW, ROOT, collect, render
+from feeds import Post, Unavailable, fetch, page_posts
+
+
+NOW = datetime(2026, 12, 1, tzinfo=MOSCOW)
+SOURCE = dict(name="МГУ", url="https://t.me/ai_msu")
+TEXT = "Хакатон по ML. Приём заявок с 1 по 14 декабря.\n21 декабря пройдёт хакатон."
+POST = Post(SOURCE["url"] + "/34", TEXT, NOW.isoformat())
+
+
+def reader(source):
+    return [POST], "ok"
+
+
+class PipelineTest(unittest.TestCase):
+    def setUp(self):
+        env = patch.dict(os.environ, {"MISTRAL_API_KEY": "", "VK_TOKEN": "", "MISTRAL_LIMIT": "3"})
+        env.start()
+        self.addCleanup(env.stop)
+        output = redirect_stdout(StringIO())
+        output.__enter__()
+        self.addCleanup(output.__exit__, None, None, None)
+
+    def test_config(self):
+        sources = json.loads((ROOT / "sources.json").read_text())
+        self.assertEqual(len({s["url"] for s in sources}), len(sources))
+        self.assertTrue(all(s["url"].startswith("https://") for s in sources))
+
+    @patch("feeds.download")
+    def test_tg(self, mock):
+        mock.return_value = """
+        <div data-post="ai_msu/34"><div class="tgme_widget_message_text js-message_text">
+        <b>Хакатон</b> по <a>ML</a><br/>До 15 декабря &amp; далее</div>
+        <time datetime="2026-12-01T10:00:00+00:00"></time></div>
+        <div data-post="another/35"><div class="tgme_widget_message_text">лишний</div></div>"""
+        posts = fetch(SOURCE)
+        self.assertEqual(len(posts), 1)
+        self.assertEqual(posts[0].url, POST.url)
+        self.assertIn("ML\nДо 15 декабря & далее", posts[0].text)
+        self.assertNotIn("лишний", posts[0].text)
+        self.assertIn("2026", posts[0].published_at)
+
+    @patch("feeds.download")
+    def test_vk(self, mock):
+        source = dict(url="https://vk.ru/msu_official")
+        with self.assertRaises(Unavailable):
+            fetch(source)
+        os.environ["VK_TOKEN"] = "mock"
+        mock.return_value = json.dumps({"response": {"items": [
+            {"text": TEXT, "id": 2, "owner_id": -4, "date": 1700000000}]}})
+        self.assertEqual(fetch(source)[0].url, "https://vk.ru/wall-4_2")
+        self.assertNotIn("mock", mock.call_args.args[0])
+
+    def test_grants(self):
+        source = dict(name="РНФ", url="https://www.rscf.ru/contests/", page="grants")
+        html = "<script>ignored</script><div>3054</div>Конкурс междисциплинарных исследований до 08.02.2027 17:00 (мск) Подать заявку"
+        post, = page_posts(source, html)
+        card = scout(source, post, NOW.date())
+        self.assertEqual(card["kind"], "Грант")
+        self.assertEqual(card["registration_end"], "2027-02-08")
+
+    def test_watch(self):
+        source = dict(name="Поступашки", url="https://example.org", page="watch", tech=True)
+        records = {}
+        for index, value in enumerate(["Курс", "Регистрация закрыта", "Регистрация открыта"]):
+            data, records = collect([source], records, NOW, lambda s: ([Post(s["url"], value)], "ok"))
+            self.assertEqual(len(data["events"]), int(index > 0))
+
+    def test_people(self):
+        card = scout(SOURCE, Post(POST.url, "Разговор с Иваном Оселедцем"), NOW.date())
+        self.assertEqual(card["people"], ["Иван Оселедец"])
+        self.assertEqual(verify([], "", NOW.date(), card), [card])
+        self.assertIsNone(scout(SOURCE, Post(POST.url, "Лекция по истории Рима"), NOW.date()))
+
+    def test_dedup_and_outage(self):
+        other = dict(name="Другой", url="https://t.me/other")
+        sources = [SOURCE, other]
+        data, records = collect(sources, {}, NOW, lambda s: ([Post(s["url"] + "/1", TEXT)], "ok"))
+        self.assertEqual(len(data["events"]), 1)
+        self.assertEqual(len(records), 2)
+        again, _ = collect(sources, records, NOW, lambda s: ([], "HTTP 500"))
+        self.assertEqual(data["events"], again["events"])
+
+    @patch("agents.ask_mistral")
+    def test_cache(self, ask):
+        os.environ["MISTRAL_API_KEY"] = "mock"
+        ask.return_value = []
+        data, records = collect([SOURCE], {}, NOW, reader)
+        self.assertFalse(data["events"])
+        collect([SOURCE], records, NOW, reader)
+        ask.assert_called_once()
+        stale = Post(POST.url, "Хакатон ML", "2024-12-01T12:00:00+03:00")
+        collect([SOURCE], {}, NOW, lambda s: ([stale], "ok"))
+        ask.assert_called_once()
+
+    @patch("agents.ask_mistral", side_effect=TimeoutError)
+    def test_network_failure(self, ask):
+        os.environ["MISTRAL_API_KEY"] = "mock"
+        data, records = collect([SOURCE], {}, NOW, reader)
+        self.assertFalse(data["events"][0]["verified"])
+        self.assertFalse(records[POST.url]["reviewed"])
+
+    def test_evidence(self):
+        candidate = scout(SOURCE, POST, NOW.date())
+        item = dict(candidate, url="javascript:alert(1)", registration_end="2026-12-21",
+                    registration_start="2026-12-30", event_start="2026-12-21",
+                    evidence={"registration_end": "21 декабря пройдёт хакатон",
+                              "registration_start": "30 декабря", "event_start": "21 декабря пройдёт хакатон"})
+        event, = verify([item], TEXT, NOW.date(), candidate)
+        self.assertTrue(event["verified"])
+        self.assertEqual(event["registration_end"], "2026-12-14")
+        self.assertEqual(event["registration_start"], "2026-12-01")
+        self.assertEqual(event["event_start"], "2026-12-21")
+        self.assertEqual(event["url"], POST.url)
+
+    def test_render(self):
+        with TemporaryDirectory() as output:
+            render(dict(events=[{"title": "</script>"}]), Path(output))
+            self.assertNotIn("<", (Path(output) / "data.js").read_text())
+            self.assertTrue((Path(output) / "index.html").exists())
