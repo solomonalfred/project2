@@ -73,7 +73,7 @@ def collect(sources, records, now, reader=read_source):
                 if not candidate:
                     records.pop(post.url, None)
                     continue
-                if max([day.isoformat()] + [candidate[k] for k in ("registration_end", "event_start")
+                if max([day.isoformat()] + [candidate[k] for k in ("registration_end", "event_start", "event_end")
                                             if candidate[k]]) < cutoff:
                     continue
                 if page == "watch":
@@ -87,8 +87,12 @@ def collect(sources, records, now, reader=read_source):
         else:
             events, reviewed = editor.review(candidate, post, day)
         last = max([day.isoformat()] + [e[key] for e in events for key in
-                                        ("registration_end", "event_start") if e[key]])
-        records[post.url] = dict(source_url=source["url"], digest=fingerprint, model=MODEL,
+                                        ("registration_end", "event_start", "event_end") if e[key]])
+        previous = records.get(post.url, {})
+        first_seen = previous.get("first_seen") or now.isoformat()
+        for event in events:
+            event["first_seen"] = first_seen
+        records[post.url] = dict(source_url=source["url"], digest=fingerprint, model=MODEL, first_seen=first_seen,
                                  keep_until=last, reviewed=reviewed, events=events)
 
     unique = {}
@@ -128,6 +132,8 @@ def main():
     if not any(row["status"] == "ok" for row in data["sources"]):
         sys.exit("Все источники недоступны. Предыдущий выпуск сохранён.")
     render(data)
+    if not any(e["verified"] for e in data["events"]):
+        print("Обработка по локальным правилам. Нет карточек Mistral.")
     STATE.parent.mkdir(exist_ok=True)
     tmp = STATE.with_suffix(".tmp")
     tmp.write_text(json.dumps(records, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")

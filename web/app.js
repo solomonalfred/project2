@@ -37,9 +37,17 @@ function formatDay(value) {
 }
 
 function archived(event) {
-  if (event.registration_end >= today) return false;
-  const date = event.event_start || event.registration_end;
-  return Boolean(date && date < today);
+  const known = [event.event_end, event.event_start, event.registration_end].filter(Boolean);
+  return known.length > 0 && known.every(date => date < today);
+}
+
+function currentDeadline(event) {
+  return event.registration_end >= today && !(event.registration_start > today);
+}
+
+function relativeDay(day) {
+  const days = (Date.parse(day) - Date.parse(today)) / 86400000;
+  return ["Сегодня", "Завтра", "Послезавтра"][days];
 }
 
 function renderEvent(event, index) {
@@ -48,9 +56,17 @@ function renderEvent(event, index) {
   card.tabIndex = -1;
   const meta = el("div", "", "meta");
   meta.append(el("span", event.kind || "Упоминание", "kind"));
+  const age = Date.now() - Date.parse(event.first_seen);
+  if (age >= 0 && age < 86400000 && !archived(event)) {
+    const badge = el("span", "Новое", "new");
+    badge.title = "Впервые найдено за последние 24 часа";
+    meta.append(badge);
+  }
   if (event.published_at) meta.append(el("span", formatDay(event.published_at)));
   if (event.registration_end && event.registration_end < today) {
     meta.append(el("span", "Срок регистрации прошёл", "expired"));
+  } else if (currentDeadline(event) && relativeDay(event.registration_end)) {
+    meta.append(el("span", "Дедлайн " + relativeDay(event.registration_end).toLowerCase(), "soon"));
   }
   const heading = el("h2");
   heading.append(sourceLink(event.title, event.url));
@@ -66,14 +82,16 @@ function renderEvent(event, index) {
   for (const [field, label] of [
     ["registration_start", "Приём заявок с"],
     ["registration_end", "Приём заявок до"],
-    ["event_start", "Начало события"]
+    ["event_start", "Начало события"],
+    ["event_end", "Окончание события"]
   ]) {
+    if (field === "event_end" && !event[field]) continue;
     const date = event[field];
     const item = el("div");
     item.append(el("dt", label), el("dd", date ? formatDay(date) : "Не указано", date ? "" : "unknown"));
     dates.append(item);
   }
-  if (event.kind || event.registration_start || event.registration_end || event.event_start) card.append(dates);
+  if (event.kind || event.registration_start || event.registration_end || event.event_start || event.event_end) card.append(dates);
   const footer = el("footer");
   footer.append(el("span", event.verified ? "Разбор Mistral" : "По ключевым словам"));
   footer.append(sourceLink((event.source || "Источник") + " ↗", event.url));
@@ -84,13 +102,13 @@ function renderEvent(event, index) {
 function deadlines(items) {
   const upcoming = $("#upcoming");
   upcoming.replaceChildren();
-  const nearest = items.filter(event => event.registration_end >= today)
+  const nearest = items.filter(currentDeadline)
     .sort(byDate("registration_end")).slice(0, 5);
   for (const event of nearest) {
     const day = event.registration_end;
-    const label = day === today ? "Сегодня" : formatDay(day);
+    const label = relativeDay(day);
     const button = el("button");
-    button.append(el("strong", label), el("span", event.title));
+    button.append(el("strong", label || formatDay(day), label ? "urgent" : ""), el("span", event.title));
     button.onclick = () => {
       const index = items.indexOf(event);
       if (index >= limit) {
@@ -114,10 +132,12 @@ function render() {
   const kind = $("#kind").value;
   const topic = $("#topic").value;
   const order = $("#order").value;
+  const current = $("#current").checked;
   const items = events.filter(event => {
     if (view === "people") {
       if (!event.people.length || (person && !event.people.includes(person))) return false;
     } else if (archived(event) !== (view === "archive")) return false;
+    if (current && !currentDeadline(event)) return false;
     if (kind && kind !== event.kind) return false;
     if (topic && !event.topics.includes(topic)) return false;
     const text = [event.title, event.summary, event.kind, event.source, ...event.topics, ...event.people];
@@ -126,7 +146,7 @@ function render() {
   items.sort((a, b) => (Date.parse(b.published_at) || 0) - (Date.parse(a.published_at) || 0));
   if (order !== "recent") items.sort(byDate(order));
   $("#count").textContent = "Найдено " + items.length;
-  $("#reset").hidden = !(query || kind || topic || person);
+  $("#reset").hidden = !(query || kind || topic || person || current);
   $("#more").hidden = items.length <= limit;
   $("#events").replaceChildren(...items.slice(0, limit).map(renderEvent));
   if (!items.length) {
@@ -149,6 +169,7 @@ function selectPerson(name) {
 
 function resetFilters() {
   $("#query").value = $("#kind").value = $("#topic").value = "";
+  $("#current").checked = false;
   selectPerson("");
 }
 
@@ -164,9 +185,10 @@ for (const button of document.querySelectorAll("nav button")) {
     for (const tab of document.querySelectorAll("nav button")) tab.setAttribute("aria-pressed", tab === button);
     $("h1").textContent = { feed: "События в IT", people: "Персоны", archive: "Архив событий" }[view];
     $("#people").hidden = view !== "people";
+    $("#current-filter").hidden = view === "archive";
     $("#description").hidden = view === "feed";
     $("#description").textContent = view === "people" ? "Все упоминания, включая архивные публикации."
-      : "Прошла дата начала события или, если она неизвестна, срок регистрации.";
+      : "Прошли все известные сроки регистрации и проведения.";
     resetFilters();
   };
 }
@@ -175,7 +197,7 @@ for (const [id, values] of [["#kind", events.map(e => e.kind)], ["#topic", event
     $(id).append(new Option(value, value));
   }
 }
-for (const field of ["#query", "#topic", "#kind", "#order"]) {
+for (const field of ["#query", "#topic", "#kind", "#order", "#current"]) {
   $(field).oninput = () => { limit = pageSize; render(); };
 }
 $("#reset").onclick = resetFilters;

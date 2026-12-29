@@ -52,6 +52,16 @@ class PipelineTest(unittest.TestCase):
         self.assertIn("2026", posts[0].published_at)
 
     @patch("feeds.download")
+    def test_roundup(self, mock):
+        mock.return_value = """<div data-post="postypashki_old/5">
+        <div class="tgme_widget_message_text">Дайджест<br>1️⃣ Стажировка Python<br>
+        2️⃣ Мини-курс по CV</div></div>"""
+        posts = fetch(dict(url="https://t.me/postypashki_old"))
+        self.assertEqual(len(posts), 2)
+        self.assertNotEqual(posts[0].url, posts[1].url)
+        self.assertNotIn("Python", posts[1].text)
+
+    @patch("feeds.download")
     def test_vk(self, mock):
         source = dict(url="https://vk.ru/msu_official")
         with self.assertRaises(Unavailable):

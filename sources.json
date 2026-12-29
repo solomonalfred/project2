@@ -26,5 +26,7 @@
   {"name":"Интенсивы ШАД","url":"https://shad.yandex.ru/intensives","page":"program","tech":true},
   {"name":"Поступашки · ШАДы","url":"https://old.postypashki.ru/шады/","page":"watch","tech":true},
   {"name":"Поступашки · стажировки","url":"https://old.postypashki.ru/стажировки-2/","page":"watch","tech":true},
-  {"name":"РНФ · приём заявок","url":"https://www.rscf.ru/contests/?status=acceptance","page":"grants"}
+  {"name":"Open Data Science","url":"https://ods.ai/competitions","page":"ods","tech":true},
+  {"name":"Changellenge · каталог","url":"https://changellenge.com/event/","page":"changellenge"},
+  {"name":"РНФ · приём заявок","url":"https://rscf.ru/contests/?status=acceptance","page":"grants"}
 ]

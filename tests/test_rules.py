@@ -98,6 +98,50 @@ class ClassifyTest(unittest.TestCase):
         result = classify("Заявки до 4 января", date(2026, 12, 21))
         self.assertEqual(result["registration_end"], "2027-01-04")
 
+    def test_original_project_vocabulary(self):
+        for phrase, kind, topic in [
+            ("AI Hack", "Хакатон", "ИИ и ML"),
+            ("ML Cup", "Соревнование", "ИИ и ML"),
+            ("Школа 21 Сбера\nПрограммирование. Запись до 5 января", "Курс", "Программирование"),
+            ("Вебинар о GigaChat", "Семинар", "NLP и LLM"),
+            ("Стажировка по AQA", "Стажировка", "Тестирование"),
+            ("Курс по Go", "Курс", "Программирование"),
+            ("Лекция об ИИ\nРегистрация открыта\n#хакатон #ML", "Лекция", "ИИ и ML"),
+        ]:
+            with self.subTest(phrase=phrase):
+                result = classify(phrase, TODAY)
+                self.assertEqual(result["kind"], kind)
+                self.assertIn(topic, result["topics"])
+        self.assertFalse(classify("Бизнес-школа. Программа, разработанная совместно с вузом", TODAY)["topics"])
+
+    def test_four_dates(self):
+        published = date(2026, 12, 21)
+        for text, expected in [
+            ("Старт программы — 10 января 2027. Окончание курса 1 марта 2027. Запись до 31.12.2026",
+             (None, "2026-12-31", "2027-01-10", "2027-03-01")),
+            ("Хакатон по ML\nОнлайн. 29 января – 1 февраля 2027\nРегистрация команды",
+             (None, None, "2027-01-29", "2027-02-01")),
+            ("Хакатон 11–14 января, регистрация с 27 декабря по 8 января",
+             ("2026-12-27", "2027-01-08", "2027-01-11", "2027-01-14")),
+            ("До 10 декабря идёт набор. Стажировка с 15 декабря по 31 января 2027",
+             (None, "2026-12-10", "2026-12-15", "2027-01-31")),
+            ("Курс Python с 15 ноября по 8 февраля",
+             (None, None, "2026-11-15", "2027-02-08")),
+            ("28 февраля в 19:00 состоится лекция об ИИ", (None, None, "2027-02-28", None)),
+            ("08.11.2026 23:59 Дедлайн регистрации\n09.11.2026 14:00 Старт первого тура\n"
+             "16.11.2026 14:00 Дедлайн сдачи решений\n22.11.2026 Финал",
+             (None, "2026-11-08", "2026-11-09", "2026-11-22")),
+        ]:
+            with self.subTest(text=text):
+                result = classify(text, published)
+                self.assertEqual(tuple(result[k] for k in (
+                    "registration_start", "registration_end", "event_start", "event_end")), expected)
+
+    def test_ambiguous_deadline(self):
+        for text in ("Регистрация до 01.01.2027 и регистрация до 02.01.2027",
+                     "Дедлайн сдачи решений — 30 декабря", "Опубликовано 15 декабря 2026"):
+            self.assertIsNone(classify(text, TODAY)["registration_end"])
+
     def test_mentioned_dates(self):
         text = "5–7 МАЯ 2026, 31.02.2027, 3 июня, 2026-06-05, 2.7.26, 2.7.26"
         self.assertEqual(mentioned_dates(text, TODAY), {

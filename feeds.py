@@ -22,7 +22,7 @@ class Unavailable(Exception):
 
 def download(url, data=None):
     req = Request(url, data=data, headers={"User-Agent": "EventBot/1.0 (public event index)"})
-    with urlopen(req, timeout=18) as response:
+    with urlopen(req, timeout=25) as response:
         body = response.read(5_000_001)
         if len(body) > 5_000_000:
             raise Unavailable("Слишком большая страница")
@@ -112,6 +112,15 @@ def vk(domain):
             for item in result["response"]["items"]]
 
 
+def split_digest(post):
+    """Numbered round-ups use one Telegram link for several independent events."""
+    parts = re.split(r"(?m)^[ \t]*\d\ufe0f?\u20e3", post.text)
+    if len(parts) < 3:
+        return [post]
+    return [Post(f"{post.url}#item-{index}", part.strip(), post.published_at)
+            for index, part in enumerate(parts[1:], 1) if part.strip()]
+
+
 def fetch(source):
     url = urlsplit(source["url"])
     channel = url.path.strip("/")
@@ -119,6 +128,16 @@ def fetch(source):
         parser = Telegram(channel)
         parser.feed(download("https://t.me/s/" + channel))
         posts = parser.posts
+        if channel.lower() == "postypashki_old":
+            posts = [part for post in posts for part in split_digest(post)]
+    elif source.get("page") in ("ods", "changellenge"):
+        from catalogs import catalog_posts
+        posts = catalog_posts(source)
+    elif source.get("page") == "grants":
+        import requests
+        response = requests.get(source["url"], timeout=22)
+        response.raise_for_status()
+        posts = page_posts(source, response.content.decode("utf-8", errors="replace"))
     elif url.hostname == "vk.ru":
         posts = vk(channel)
     else:
