@@ -431,6 +431,35 @@
     "reviewed": false,
     "source_url": "https://changellenge.com/event/"
   },
+  "https://changellenge.com/vacancy/cryptography-security-intern-psb-yekaterinburg-/": {
+    "digest": "4eed5821a8e00fd79408df800c190e970ee4beaf0322fa9f48516e0f09a41ff1",
+    "events": [
+      {
+        "event_end": null,
+        "event_start": null,
+        "first_seen": "2026-12-29T22:22:33+03:00",
+        "kind": "Стажировка",
+        "people": [],
+        "published_at": null,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Changellenge · каталог",
+        "summary": "Стажировка ПСБ Обязанности Изучать основы криптографии, симметричные и асимметричные алгоритмы; Работать со средствами криптографической защиты информации; Изучать работу удостоверяющих центров, электронной и мобильной подписи; Знакомиться ",
+        "title": "Стажер по информационной безопасности",
+        "topics": [
+          "Программирование",
+          "Информационная безопасность"
+        ],
+        "url": "https://changellenge.com/vacancy/cryptography-security-intern-psb-yekaterinburg-/",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-29T22:22:33+03:00",
+    "keep_until": "2026-12-29",
+    "model": "mistral-small-latest",
+    "reviewed": false,
+    "source_url": "https://changellenge.com/event/"
+  },
   "https://changellenge.com/vacancy/csharp-developer-intern-batching-ozon-moscow-/": {
     "digest": "72c51ece401a38f7066bb990264a955aae95fa6fc414114482de3daadfa4d082",
     "events": [
@@ -457,6 +486,64 @@
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
+    "keep_until": "2026-12-29",
+    "model": "mistral-small-latest",
+    "reviewed": false,
+    "source_url": "https://changellenge.com/event/"
+  },
+  "https://changellenge.com/vacancy/csharp-developer-intern-operations-ozon-moscow-/": {
+    "digest": "3aceafa88764a9e44010ca4f2f50211d7d5bf95dfb19497dc7d62996ea58b0fd",
+    "events": [
+      {
+        "event_end": null,
+        "event_start": null,
+        "first_seen": "2026-12-29T22:22:33+03:00",
+        "kind": "Стажировка",
+        "people": [],
+        "published_at": null,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Changellenge · каталог",
+        "summary": "Стажировка Ozon Обязанности Погружаться в домен репленишмента, проектировать и разрабатывать новые функции; Поддерживать стабильность сервисов; Покрывать тестами существующий код; Работать над надежностью и масштабированием сервисов. Требов",
+        "title": "Стажер разработчик на C#",
+        "topics": [
+          "Инженерия данных",
+          "Программирование"
+        ],
+        "url": "https://changellenge.com/vacancy/csharp-developer-intern-operations-ozon-moscow-/",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-29T22:22:33+03:00",
+    "keep_until": "2026-12-29",
+    "model": "mistral-small-latest",
+    "reviewed": false,
+    "source_url": "https://changellenge.com/event/"
+  },
+  "https://changellenge.com/vacancy/data-analyst-internal-audit-intern-alfa-bank-moscow-/": {
+    "digest": "00af4c06ec3946bdfecfceae3ea28c1abc0541176c8f797d63b45b23383a9d8d",
+    "events": [
+      {
+        "event_end": null,
+        "event_start": null,
+        "first_seen": "2026-12-29T22:22:33+03:00",
+        "kind": "Стажировка",
+        "people": [],
+        "published_at": null,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Changellenge · каталог",
+        "summary": "Стажировка Альфа-Банк Обязанности участвовать в аудиторских проверках и работать с большими объемами данных; проводить проверки по годовому плану аудита; составлять заключения по результатам проверок; разрабатывать меры по устранению недост",
+        "title": "Стажер аналитик данных в дирекцию внутреннего аудита",
+        "topics": [
+          "Аналитика и Data Science",
+          "Математика"
+        ],
+        "url": "https://changellenge.com/vacancy/data-analyst-internal-audit-intern-alfa-bank-moscow-/",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-29T22:22:33+03:00",
     "keep_until": "2026-12-29",
     "model": "mistral-small-latest",
     "reviewed": false,
@@ -579,6 +666,71 @@
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
+    "keep_until": "2026-12-29",
+    "model": "mistral-small-latest",
+    "reviewed": false,
+    "source_url": "https://changellenge.com/event/"
+  },
+  "https://changellenge.com/vacancy/machine-learning-research-intern-avito-moscow-/": {
+    "digest": "9ae5807b163378c40117f366a58f536608153758a58eea0ca401100f104dc791",
+    "events": [
+      {
+        "event_end": null,
+        "event_start": null,
+        "first_seen": "2026-12-29T22:22:33+03:00",
+        "kind": "Стажировка",
+        "people": [],
+        "published_at": null,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Changellenge · каталог",
+        "summary": "Стажировка Авито Обязанности изучать научные публикации и адаптировать опубликованные методы к задачам Авито; проводить офлайн-эксперименты, сравнивать подходы и реализовывать решения на Python; готовить обзоры и презентации, участвовать в ",
+        "title": "Стажер-исследователь в области машинного обучения",
+        "topics": [
+          "ИИ и ML",
+          "Компьютерное зрение",
+          "Аналитика и Data Science",
+          "Инженерия данных",
+          "Программирование",
+          "Математика",
+          "ИТ"
+        ],
+        "url": "https://changellenge.com/vacancy/machine-learning-research-intern-avito-moscow-/",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-29T22:22:33+03:00",
+    "keep_until": "2026-12-29",
+    "model": "mistral-small-latest",
+    "reviewed": false,
+    "source_url": "https://changellenge.com/event/"
+  },
+  "https://changellenge.com/vacancy/ml-developer-intern-ozon-moscow-/": {
+    "digest": "01240b47adc184bc1023d6db0dc1cfb6c581f11f2d556cc90ebed5566480701c",
+    "events": [
+      {
+        "event_end": null,
+        "event_start": null,
+        "first_seen": "2026-12-29T22:22:33+03:00",
+        "kind": "Стажировка",
+        "people": [],
+        "published_at": null,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Changellenge · каталог",
+        "summary": "Стажировка Ozon Обязанности Развивать и поддерживать AI-агентов для BI-продукта; Участвовать в трансформации продуктовых решений; Развивать NLP-решения в рамках продуктов; Участвовать в развитии процессов департамента. Требования Базовый Py",
+        "title": "Стажер ML разработчик",
+        "topics": [
+          "ИИ и ML",
+          "NLP и LLM",
+          "Аналитика и Data Science",
+          "Программирование"
+        ],
+        "url": "https://changellenge.com/vacancy/ml-developer-intern-ozon-moscow-/",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-29T22:22:33+03:00",
     "keep_until": "2026-12-29",
     "model": "mistral-small-latest",
     "reviewed": false,
@@ -710,6 +862,36 @@
     "reviewed": false,
     "source_url": "https://changellenge.com/event/"
   },
+  "https://changellenge.com/vacancy/product-manager-intern-psb-moscow-/": {
+    "digest": "e75e29ddd280730196fc96c8536a5796ab8621cf3bbbf406b9277bcfeaa0eba3",
+    "events": [
+      {
+        "event_end": null,
+        "event_start": null,
+        "first_seen": "2026-12-29T22:22:33+03:00",
+        "kind": "Стажировка",
+        "people": [],
+        "published_at": null,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Changellenge · каталог",
+        "summary": "Стажировка ПСБ Обязанности Поддерживать проекты по развитию цифровых каналов в мобильном приложении и интернет-банке; Участвовать в проработке и внедрении клиентских сценариев; Собирать, обрабатывать и анализировать данные для продуктовых р",
+        "title": "Стажер менеджер продукта",
+        "topics": [
+          "Аналитика и Data Science",
+          "Тестирование",
+          "ИТ"
+        ],
+        "url": "https://changellenge.com/vacancy/product-manager-intern-psb-moscow-/",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-29T22:22:33+03:00",
+    "keep_until": "2026-12-29",
+    "model": "mistral-small-latest",
+    "reviewed": false,
+    "source_url": "https://changellenge.com/event/"
+  },
   "https://changellenge.com/vacancy/python-backend-developer-intern-ozon-moscow-/": {
     "digest": "9ca5a984c6168f39692364f3ede82084afdaf288ea4a8ca01e1c24fd722c45e9",
     "events": [
@@ -737,6 +919,70 @@
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
+    "keep_until": "2026-12-29",
+    "model": "mistral-small-latest",
+    "reviewed": false,
+    "source_url": "https://changellenge.com/event/"
+  },
+  "https://changellenge.com/vacancy/python-developer-intern-vk-moscow-/": {
+    "digest": "a90fb1936c7b0a23b1a4319909b93a356c8500c67593a6c4238a18fc7b19274d",
+    "events": [
+      {
+        "event_end": null,
+        "event_start": null,
+        "first_seen": "2026-12-29T22:22:33+03:00",
+        "kind": "Стажировка",
+        "people": [],
+        "published_at": null,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Changellenge · каталог",
+        "summary": "Стажировка VK Обязанности Дорабатывать REST API для запуска задач на ClickHouse; Добавлять проверки входных параметров и улучшать обработку ошибок; Дорабатывать сценарии для аналитиков; Воспроизводить ошибки, разбирать логи, писать тесты и ",
+        "title": "Стажер Python разработчик",
+        "topics": [
+          "Аналитика и Data Science",
+          "Инженерия данных",
+          "Программирование",
+          "Веб и мобильная разработка",
+          "DevOps и MLOps"
+        ],
+        "url": "https://changellenge.com/vacancy/python-developer-intern-vk-moscow-/",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-29T22:22:33+03:00",
+    "keep_until": "2026-12-29",
+    "model": "mistral-small-latest",
+    "reviewed": false,
+    "source_url": "https://changellenge.com/event/"
+  },
+  "https://changellenge.com/vacancy/qa-automation-intern-ozon-moscow-/": {
+    "digest": "9b9d9c20e586f2572709a976fb454a3a11484f7d5dd36ad4bd3181f75b5153b6",
+    "events": [
+      {
+        "event_end": null,
+        "event_start": null,
+        "first_seen": "2026-12-29T22:22:33+03:00",
+        "kind": "Стажировка",
+        "people": [],
+        "published_at": null,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Changellenge · каталог",
+        "summary": "Стажировка Ozon Обязанности Участвовать в организации и улучшении процессов тестирования вместе с командой QA; Тестировать сервисы, в основном back-end; Совершенствовать и создавать автотесты и развивать инфраструктуру для них. Требования З",
+        "title": "Стажер по автоматизации тестирования",
+        "topics": [
+          "Программирование",
+          "Веб и мобильная разработка",
+          "DevOps и MLOps",
+          "Тестирование",
+          "ИТ"
+        ],
+        "url": "https://changellenge.com/vacancy/qa-automation-intern-ozon-moscow-/",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-29T22:22:33+03:00",
     "keep_until": "2026-12-29",
     "model": "mistral-small-latest",
     "reviewed": false,
@@ -797,6 +1043,36 @@
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
+    "keep_until": "2026-12-29",
+    "model": "mistral-small-latest",
+    "reviewed": false,
+    "source_url": "https://changellenge.com/event/"
+  },
+  "https://changellenge.com/vacancy/vulnerability-analysis-intern-psb-saint-petersburg-/": {
+    "digest": "0372221d358f8003ca8445144f2f8f1fb77bd14b6091501e03adc83b4c50000b",
+    "events": [
+      {
+        "event_end": null,
+        "event_start": null,
+        "first_seen": "2026-12-29T22:22:33+03:00",
+        "kind": "Стажировка",
+        "people": [],
+        "published_at": null,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Changellenge · каталог",
+        "summary": "Стажировка ПСБ Обязанности Выявлять угрозы и уязвимости в инфраструктуре; Анализировать применимость угроз и векторы атак; Организовывать устранение и пост-контроль; Участвовать в автоматизации управления уязвимостями. Требования Понимание ",
+        "title": "Стажер по анализу уязвимостей",
+        "topics": [
+          "Программирование",
+          "DevOps и MLOps",
+          "Тестирование"
+        ],
+        "url": "https://changellenge.com/vacancy/vulnerability-analysis-intern-psb-saint-petersburg-/",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-29T22:22:33+03:00",
     "keep_until": "2026-12-29",
     "model": "mistral-small-latest",
     "reviewed": false,
@@ -881,34 +1157,86 @@
     "reviewed": true,
     "source_url": "https://old.postypashki.ru/шады/"
   },
-  "https://rscf.ru/contests/?status=acceptance#grant-2027": {
-    "digest": "f3babcb3a429cede22055ae1b6eac63fbbde708e9a1889f48d82ba39a7ea69f2",
+  "https://rscf.ru/contests/?status=acceptance#grant-147": {
+    "digest": "0ba1d60f82462ca65894eaf7dedeec5413e3e4be7771f59e398c52c0168547e1",
     "events": [
       {
         "event_end": null,
         "event_start": null,
-        "first_seen": "2026-12-29T22:17:37+03:00",
+        "first_seen": "2026-12-29T22:22:33+03:00",
         "kind": "Грант",
         "people": [],
         "published_at": null,
         "registration_end": "2027-03-11",
         "registration_start": null,
         "source": "РНФ · приём заявок",
-        "summary": "лодых ученых» приоритетного направления деятельности «Поддержка молодых ученых» Документы Извещение Конкурсная документация Подать заявку 147 Конкурс на получение грантов РНФ по мероприятию «Проведение инициативных исследований молодыми уче",
-        "title": "Конкурс на получение грантов РНФ по мероприятию «Проведение исследований научными группами под руководством мо",
+        "summary": "ыми» приоритетного направления деятельности «Поддержка молодых ученых» Приём заявок до 11.03.2027",
+        "title": "РНФ №147 · Конкурс на получение грантов РНФ по мероприятию «Проведение инициативных исследований молодыми учен",
         "topics": [],
-        "url": "https://rscf.ru/contests/?status=acceptance#grant-2027",
+        "url": "https://rscf.ru/contests/?status=acceptance#grant-147",
         "verified": false
       }
     ],
-    "first_seen": "2026-12-29T22:17:37+03:00",
+    "first_seen": "2026-12-29T22:22:33+03:00",
     "keep_until": "2027-03-11",
     "model": "mistral-small-latest",
     "reviewed": false,
     "source_url": "https://rscf.ru/contests/?status=acceptance"
   },
+  "https://rscf.ru/contests/?status=acceptance#grant-148": {
+    "digest": "8efc4ef88f873d5aecb289e97bdc7cecc8d5010b6d7933e8f49ecc4f22395701",
+    "events": [
+      {
+        "event_end": null,
+        "event_start": null,
+        "first_seen": "2026-12-29T22:22:33+03:00",
+        "kind": "Грант",
+        "people": [],
+        "published_at": null,
+        "registration_end": "2027-02-12",
+        "registration_start": null,
+        "source": "РНФ · приём заявок",
+        "summary": "водством молодых ученых» приоритетного направления деятельности «Поддержка молодых ученых» Приём заявок до 12.02.2027",
+        "title": "РНФ №148 · Конкурс на получение грантов РНФ по мероприятию «Проведение исследований научными группами под руко",
+        "topics": [],
+        "url": "https://rscf.ru/contests/?status=acceptance#grant-148",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-29T22:22:33+03:00",
+    "keep_until": "2027-02-12",
+    "model": "mistral-small-latest",
+    "reviewed": false,
+    "source_url": "https://rscf.ru/contests/?status=acceptance"
+  },
+  "https://rscf.ru/contests/?status=acceptance#grant-149": {
+    "digest": "1c65f8551b8393bf9aaffd1bcb6549da47b79a6b874f9debd5acf6b16449a449",
+    "events": [
+      {
+        "event_end": null,
+        "event_start": null,
+        "first_seen": "2026-12-29T22:22:33+03:00",
+        "kind": "Грант",
+        "people": [],
+        "published_at": null,
+        "registration_end": "2027-03-15",
+        "registration_start": null,
+        "source": "РНФ · приём заявок",
+        "summary": "водством молодых ученых на высокотехнологичном предприятии» приоритетного направления деятельности «Поддержка молодых ученых» Приём заявок до 15.03.2027",
+        "title": "РНФ №149 · Конкурс на получение грантов РНФ по мероприятию «Проведение исследований научными группами под руко",
+        "topics": [],
+        "url": "https://rscf.ru/contests/?status=acceptance#grant-149",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-29T22:22:33+03:00",
+    "keep_until": "2027-03-15",
+    "model": "mistral-small-latest",
+    "reviewed": false,
+    "source_url": "https://rscf.ru/contests/?status=acceptance"
+  },
   "https://rscf.ru/contests/?status=acceptance#grant-3054": {
-    "digest": "e59cf7c2298238d76b96fe9a73a31805a810fc6b64e9775a6be4be1ae3ec6335",
+    "digest": "57b5fb45f6b82a5eb235e325b4a283224471b3653b4cd5bcd55594e09433eb94",
     "events": [
       {
         "event_end": null,
@@ -920,8 +1248,8 @@
         "registration_end": "2027-02-08",
         "registration_start": null,
         "source": "РНФ · приём заявок",
-        "summary": "в по обеспечению технологического лидерства» («Технологическое обеспечение биоэкономики») Приём заявок до 08.02.2027",
-        "title": "Конкурс на получение грантов РНФ по мероприятию «Проведение научных исследований в рамках национальных проекто",
+        "summary": "ьных проектов по обеспечению технологического лидерства» («Технологическое обеспечение биоэкономики») Приём заявок до 08.02.2027",
+        "title": "РНФ №3054 · Конкурс на получение грантов РНФ по мероприятию «Проведение научных исследований в рамках национал",
         "topics": [],
         "url": "https://rscf.ru/contests/?status=acceptance#grant-3054",
         "verified": false
@@ -929,6 +1257,32 @@
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2027-02-08",
+    "model": "mistral-small-latest",
+    "reviewed": false,
+    "source_url": "https://rscf.ru/contests/?status=acceptance"
+  },
+  "https://rscf.ru/contests/?status=acceptance#grant-3123": {
+    "digest": "1e8e17c1b47916aaac8e8d777a1c5dc79906e228776057af6e2d332c2bd63b97",
+    "events": [
+      {
+        "event_end": null,
+        "event_start": null,
+        "first_seen": "2026-12-29T22:22:33+03:00",
+        "kind": "Грант",
+        "people": [],
+        "published_at": null,
+        "registration_end": "2027-02-01",
+        "registration_start": null,
+        "source": "РНФ · приём заявок",
+        "summary": "мках национальных проектов по обеспечению технологического лидерства» («Новые материалы и химия») Приём заявок до 01.02.2027",
+        "title": "РНФ №3123 · Конкурс по отбору технологических предложений по мероприятию «Проведение научных исследований в ра",
+        "topics": [],
+        "url": "https://rscf.ru/contests/?status=acceptance#grant-3123",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-29T22:22:33+03:00",
+    "keep_until": "2027-02-01",
     "model": "mistral-small-latest",
     "reviewed": false,
     "source_url": "https://rscf.ru/contests/?status=acceptance"
@@ -5241,5 +5595,124 @@
     "model": "mistral-small-latest",
     "reviewed": false,
     "source_url": "https://t.me/yandexforml"
+  },
+  "https://vk.ru/wall-235441235_245": {
+    "digest": "f797105fb1d43d2a550417ed5e46ee4186f5ea7dcfc7a289bb4f24cee02847a5",
+    "events": [
+      {
+        "event_end": null,
+        "event_start": null,
+        "first_seen": "2026-12-29T22:22:33+03:00",
+        "kind": "Мастер-класс",
+        "people": [],
+        "published_at": "2026-12-17T11:00:59+00:00",
+        "registration_end": null,
+        "registration_start": null,
+        "source": "ФИИ МГУ · VK",
+        "summary": "В формате быстрых докладов исследователи Института расскажут о 19 статьях из 57 с международной конференции NeurIPS 2026 и воркшопов. Темы выступлений – машинное обучение и оптимизация, генеративный искусственный интеллект и диффузионные мо",
+        "title": "Институт AIRI приглашает на ИИшницу по NeurIPS",
+        "topics": [
+          "ИИ и ML",
+          "Глубокое обучение",
+          "Компьютерное зрение",
+          "Математика"
+        ],
+        "url": "https://vk.ru/wall-235441235_245",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-29T22:22:33+03:00",
+    "keep_until": "2026-12-17",
+    "model": "mistral-small-latest",
+    "reviewed": false,
+    "source_url": "https://vk.ru/ai_msu"
+  },
+  "https://vk.ru/wall-235441235_254": {
+    "digest": "ce053ec68f2f83a128b0551a189b264e2cfda4993cdea2654697b43876e6d729",
+    "events": [
+      {
+        "event_end": null,
+        "event_start": null,
+        "first_seen": "2026-12-29T22:22:33+03:00",
+        "kind": "Грант",
+        "people": [
+          "Дмитрий Ватолин"
+        ],
+        "published_at": "2026-12-23T15:41:27+00:00",
+        "registration_end": null,
+        "registration_start": null,
+        "source": "ФИИ МГУ · VK",
+        "summary": "7 год Ректор МГУ Виктор Садовничий подписал приказ о присуждении стипендии Московского университета на 2027 год. Ее получат молодые сотрудники, аспиранты и студенты, добившиеся значительных результатов вShow more педагогической и научно-исс",
+        "title": "Аспиранты Факультета ИИ в числе 270 молодых ученых, которые получили стипендии Московского университета на 202",
+        "topics": [
+          "ИИ и ML",
+          "Компьютерное зрение"
+        ],
+        "url": "https://vk.ru/wall-235441235_254",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-29T22:22:33+03:00",
+    "keep_until": "2026-12-23",
+    "model": "mistral-small-latest",
+    "reviewed": false,
+    "source_url": "https://vk.ru/ai_msu"
+  },
+  "https://vk.ru/wall-235441235_258": {
+    "digest": "4df8ee1cc23680eaa6eb1142a3fd4c2bd817a78e993671c23492bb22d29da32e",
+    "events": [
+      {
+        "event_end": null,
+        "event_start": null,
+        "first_seen": "2026-12-29T22:22:33+03:00",
+        "kind": "Грант",
+        "people": [],
+        "published_at": "2026-12-24T09:21:00+00:00",
+        "registration_end": null,
+        "registration_start": null,
+        "source": "ФИИ МГУ · VK",
+        "summary": "За каждым научным открытием стоят не только идеи и работа исследователей, но и люди, которые верят в науку и помогают ей развиваться. Show more Вчера свой юбилей отметил Фонд развития теоретической физики и математики «БАЗИС», созданный по ",
+        "title": "10 лет поддержки науки и образования",
+        "topics": [
+          "Математика"
+        ],
+        "url": "https://vk.ru/wall-235441235_258",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-29T22:22:33+03:00",
+    "keep_until": "2026-12-24",
+    "model": "mistral-small-latest",
+    "reviewed": false,
+    "source_url": "https://vk.ru/ai_msu"
+  },
+  "https://vk.ru/wall-235441235_269": {
+    "digest": "7b0beadd25b77339a22c7066780be7e0b127833cb337889e0ca87e94fe399ce5",
+    "events": [
+      {
+        "event_end": null,
+        "event_start": null,
+        "first_seen": "2026-12-29T22:22:33+03:00",
+        "kind": "Грант",
+        "people": [],
+        "published_at": "2026-12-29T15:41:01+00:00",
+        "registration_end": null,
+        "registration_start": null,
+        "source": "ФИИ МГУ · VK",
+        "summary": "10 студентов бакалавриата, 7 магистрантов и 5 аспирантов Факультета искусственного интеллекта МГУ обучаются за счет гранта Некоммерческого фонда развития науки и образования «Интеллект» (http://t.me/foundation_intellect).Show more Один из н",
+        "title": "Фонд «Интеллект» поддерживает студентов Факультета ИИ",
+        "topics": [
+          "ИИ и ML",
+          "Математика"
+        ],
+        "url": "https://vk.ru/wall-235441235_269",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-29T22:22:33+03:00",
+    "keep_until": "2026-12-29",
+    "model": "mistral-small-latest",
+    "reviewed": false,
+    "source_url": "https://vk.ru/ai_msu"
   }
 }
