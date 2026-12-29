@@ -184,7 +184,7 @@ class PipelineTest(unittest.TestCase):
     def test_batch_isolated_and_retried(self, ask):
         os.environ["MISTRAL_API_KEY"] = "mock"
         another = Post(POST.url + "7", TEXT + " Дополнение.", NOW.isoformat())
-        invalid = dict(valid_item(), action="Отправьте паспорт и резюме.")
+        invalid = dict(valid_item(), evidence={"title": 500, "summary": -1}, action="Отправьте паспорт и резюме.")
         ask.side_effect = [[{"id": 1, "events": [invalid]}, {"id": 0, "events": [valid_item()]}],
                            [{"id": 0, "events": [valid_item()]}]]
         def read(source):
@@ -244,6 +244,16 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(len(data["events"]), 12)
         self.assertEqual(data["review"]["pending"], 12)
         self.assertEqual(data["review"]["mode"], "error")
+
+    def test_numbered_fragments_and_partial_fallback(self):
+        card = scout(SOURCE, POST, NOW.date())
+        item = dict(valid_item(), action="Отправьте паспорт и резюме.", registration_end="2026-12-14",
+                    evidence={"title": 0, "summary": 1, "action": 0, "registration_end": 0})
+        event, = verify([item], TEXT, NOW.date(), card)
+        self.assertEqual(event["reviewed_fields"], ["title", "summary"])
+        self.assertEqual(event["registration_end"], "2026-12-14")
+        self.assertNotIn("паспорт", event["action"])
+        self.assertEqual(event["url"], POST.url)
 
     def test_identity_validation(self):
         for url in ["https://t.me/other/34", "javascript:void(0)", "https://t.me@fake.org/ai_msu/34"]:

@@ -47,31 +47,30 @@ CLAIMS = (r"резюме|\bcv\b", r"портфолио", r"мотивацион�
           r"обязательн", r"диплом", r"онлайн|online", r"офлайн|оффлайн|offline")
 
 
-def check_copy(item, text):
+def check_copy(item, text, field):
     evidence = item.get("evidence")
     if not isinstance(evidence, dict):
         raise ValueError("Missing evidence")
     normalized = " ".join(text.split())
-    for name in ("title", "summary", "action"):
-        value, quote = item.get(name), evidence.get(name)
-        if not isinstance(value, str) or not isinstance(quote, str):
-            raise ValueError("Missing copy or quote")
-        quote = " ".join(quote.split())
-        if not quote or len(quote) > 500 or quote not in normalized:
-            raise ValueError("Missing verbatim quote")
-        if name != "action" and _terms(quote) and not _terms(value).intersection(_terms(quote)):
-            raise ValueError("Unrelated title or summary")
-        if not set(re.findall(r"\d+", value)) <= set(re.findall(r"\d+", normalized)):
-            raise ValueError("Unconfirmed number")
-        if re.search(r"@\w+|\b[\w.-]+\.(?:ru|com|net|org|io|me)\b", value, re.I):
-            raise ValueError("External contact")
-        for claim in CLAIMS:
-            if re.search(claim, value, re.I) and not re.search(claim, normalized, re.I):
-                raise ValueError("Unconfirmed claim")
-        if name == "action" and re.search(r"зарегистриру|подайте|запишитесь|отправьте|заполните", value, re.I):
-            if (not re.search(r"регист|подат|подай|заяв|запис|отправ|анкет|заполн|apply|register", quote, re.I)
-                    or re.search(r"(?:регистрация|при[её]м заявок|набор) (?:закрыт|заверш)", text, re.I)):
-                raise ValueError("Application step not supported")
+    value, quote = item.get(field), evidence.get(field)
+    if not isinstance(value, str) or not isinstance(quote, str):
+        raise ValueError("Missing copy or quote")
+    quote = " ".join(quote.split())
+    if not quote or len(quote) > 500 or quote not in normalized:
+        raise ValueError("Missing verbatim quote")
+    if field != "action" and _terms(quote) and not _terms(value).intersection(_terms(quote)):
+        raise ValueError("Unrelated title or summary")
+    if not set(re.findall(r"\d+", value)) <= set(re.findall(r"\d+", normalized)):
+        raise ValueError("Unconfirmed number")
+    if re.search(r"@\w+|\b[\w.-]+\.(?:ru|com|net|org|io|me)\b", value, re.I):
+        raise ValueError("External contact")
+    for claim in CLAIMS:
+        if re.search(claim, value, re.I) and not re.search(claim, normalized, re.I):
+            raise ValueError("Unconfirmed claim")
+    if field == "action" and re.search(r"зарегистриру|подайте|запишитесь|отправьте|заполните", value, re.I):
+        if (not re.search(r"регист|подат|подай|заяв|запис|отправ|анкет|заполн|apply|register", quote, re.I)
+                or re.search(r"(?:регистрация|при[её]м заявок|набор) (?:закрыт|заверш)", text, re.I)):
+            raise ValueError("Application step not supported")
 
 
 def check_release(data):

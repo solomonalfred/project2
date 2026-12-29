@@ -122,7 +122,8 @@ function renderEvent(event, index) {
   if (dates.childElementCount) card.append(dates);
   const footer = el("footer");
   const origin = el("div", "", "origin");
-  const analysis = event.verified ? "Разбор " + providerName(event.provider) : "Локальный разбор";
+  const mixed = event.reviewed_fields && event.reviewed_fields.length < 3;
+  const analysis = event.verified ? "Разбор " + providerName(event.provider) + (mixed ? " + локально" : "") : "Локальный разбор";
   origin.append(el("strong", event.source || "Источник"), el("span", analysis));
   footer.append(origin, originalLink(event));
   card.append(footer);

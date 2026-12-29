@@ -95,6 +95,7 @@ def collect(sources, records, now, reader=read_source):
                 records[post.url] = dict(source_url=source["url"], digest=fingerprint, model=editor.model,
                                          provider=editor.provider,
                                          version=REVIEW_VERSION, first_seen=first_seen,
+                                         attempted=old.get("attempted") if same else None,
                                          changed_at=old.get("changed_at", first_seen) if same else now.isoformat(),
                                          keep_until=day.isoformat(), reviewed=False, events=[card])
                 if post.text.strip():
@@ -105,7 +106,11 @@ def collect(sources, records, now, reader=read_source):
     for entry in sorted(queue, key=lambda x: x[1], reverse=True):
         groups.setdefault(entry[2]["source"], []).append(entry)
     queue = [entry for row in zip_longest(*groups.values()) for entry in row if entry is not None]
+    # Incomplete answers retry after unseen posts instead of monopolising the hourly budget.
+    queue.sort(key=lambda entry: records[entry[0].url].get("attempted") or "")
     reviewed = editor.review(queue)
+    for url in editor.attempted:
+        records[url]["attempted"] = now.isoformat()
     for url, events in reviewed.items():
         first_seen = records[url]["first_seen"]
         for event in events:
