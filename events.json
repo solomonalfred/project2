@@ -559,6 +559,34 @@
     "source_url": "https://changellenge.com/event/",
     "version": 2
   },
+  "https://changellenge.com/vacancy/agribusiness-consulting-intern-strategy-partners-moscow-/": {
+    "changed_at": "2026-12-29T23:02:12+03:00",
+    "digest": "77a2e7f8cf4c6218423e6607f1f643184ad8b13827355f5960715245732a4835",
+    "events": [
+      {
+        "action": "Сравните требования с вашим опытом и уточните, как отправить отклик.",
+        "event_end": null,
+        "event_start": null,
+        "first_seen": "2026-12-29T23:02:12+03:00",
+        "kind": "Стажировка",
+        "people": [],
+        "published_at": null,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Changellenge · каталог",
+        "summary": "Стажировка Strategy Partners Обязанности искать информацию и анализировать открытые источники и данные клиентов; участвовать в разработке финансовой модели и готовить презентации. Требования обучение на 3–4-м курсе экономического факультета; опыт…",
+        "title": "Стажер консалтинга в агропромышленной практике",
+        "url": "https://changellenge.com/vacancy/agribusiness-consulting-intern-strategy-partners-moscow-/",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-29T23:02:12+03:00",
+    "keep_until": "2026-12-29",
+    "model": "mistral-small-latest",
+    "reviewed": false,
+    "source_url": "https://changellenge.com/event/",
+    "version": 2
+  },
   "https://changellenge.com/vacancy/analytics-data-engineering-intern-procter-gamble-moscow-/": {
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "53e7f93fcd23872cebefb84919e1f16690d709a7db657ecc2e74ff10502b667c",
@@ -728,7 +756,8 @@
     "version": 2
   },
   "https://changellenge.com/vacancy/cryptography-security-intern-psb-nizhny-novgorod-/": {
-    "digest": "4eed5821a8e00fd79408df800c190e970ee4beaf0322fa9f48516e0f09a41ff1",
+    "changed_at": "2026-12-29T23:02:12+03:00",
+    "digest": "c885278538d78f1adaa57ecb590853ab039fa43537dd7221e0f05caadd0a189d",
     "events": [
       {
         "action": "Сравните требования с вашим опытом и уточните, как отправить отклик.",
@@ -741,7 +770,7 @@
         "registration_end": null,
         "registration_start": null,
         "source": "Changellenge · каталог",
-        "summary": "Стажировка ПСБ Обязанности Изучать основы криптографии, симметричные и асимметричные алгоритмы; Работать со средствами криптографической защиты информации; Изучать работу удостоверяющих центров, электронной и мобильной подписи; Знакомиться ",
+        "summary": "Стажировка ПСБ Обязанности Изучать основы криптографии, симметричные и асимметричные алгоритмы; Работать со средствами криптографической защиты информации; Изучать работу удостоверяющих центров, электронной и мобильной подписи; Знакомиться с нормативными…",
         "title": "Стажер по информационной безопасности",
         "url": "https://changellenge.com/vacancy/cryptography-security-intern-psb-nizhny-novgorod-/",
         "verified": false
@@ -751,7 +780,8 @@
     "keep_until": "2026-12-29",
     "model": "mistral-small-latest",
     "reviewed": false,
-    "source_url": "https://changellenge.com/event/"
+    "source_url": "https://changellenge.com/event/",
+    "version": 2
   },
   "https://changellenge.com/vacancy/cryptography-security-intern-psb-yekaterinburg-/": {
     "changed_at": "2026-12-29T22:57:01+03:00",
@@ -838,7 +868,8 @@
     "version": 2
   },
   "https://changellenge.com/vacancy/data-analyst-internal-audit-intern-alfa-bank-moscow-/": {
-    "digest": "00af4c06ec3946bdfecfceae3ea28c1abc0541176c8f797d63b45b23383a9d8d",
+    "changed_at": "2026-12-29T23:02:12+03:00",
+    "digest": "04ca5891ed973e7a7290bbb4f884bcda1e55c8a5678a57c8f118dfedfd5fe6a9",
     "events": [
       {
         "action": "Сравните требования с вашим опытом и уточните, как отправить отклик.",
@@ -851,7 +882,7 @@
         "registration_end": null,
         "registration_start": null,
         "source": "Changellenge · каталог",
-        "summary": "Стажировка Альфа-Банк Обязанности участвовать в аудиторских проверках и работать с большими объемами данных; проводить проверки по годовому плану аудита; составлять заключения по результатам проверок; разрабатывать меры по устранению недост",
+        "summary": "Стажировка Альфа-Банк Обязанности участвовать в аудиторских проверках и работать с большими объемами данных; проводить проверки по годовому плану аудита; составлять заключения по результатам проверок; разрабатывать меры по устранению недостатков и…",
         "title": "Стажер аналитик данных в дирекцию внутреннего аудита",
         "url": "https://changellenge.com/vacancy/data-analyst-internal-audit-intern-alfa-bank-moscow-/",
         "verified": false
@@ -861,10 +892,12 @@
     "keep_until": "2026-12-29",
     "model": "mistral-small-latest",
     "reviewed": false,
-    "source_url": "https://changellenge.com/event/"
+    "source_url": "https://changellenge.com/event/",
+    "version": 2
   },
   "https://changellenge.com/vacancy/data-engineering-intern-alfa-bank-moscow-/": {
-    "digest": "6bb8e496708f5127f5feb7031a5731ec546d7ab6e8843dc63ddf8f55afe9ff45",
+    "changed_at": "2026-12-29T23:02:12+03:00",
+    "digest": "a9f5288fbd0b88457aa3edd276b6016fb772c5fa74c070c4c730173fe6bacba9",
     "events": [
       {
         "action": "Сравните требования с вашим опытом и уточните, как отправить отклик.",
@@ -877,7 +910,7 @@
         "registration_end": null,
         "registration_start": null,
         "source": "Changellenge · каталог",
-        "summary": "Стажировка Альфа-Банк Обязанности разрабатывать процессы репликации данных в целевые хранилища для моделей машинного обучения; создавать и сопровождать ETL/ELT-процессы на SQL, Python, Spark и Airflow; анализировать источники данных для при",
+        "summary": "Стажировка Альфа-Банк Обязанности разрабатывать процессы репликации данных в целевые хранилища для моделей машинного обучения; создавать и сопровождать ETL/ELT-процессы на SQL, Python, Spark и Airflow; анализировать источники данных для применения в…",
         "title": "Стажер в отдел аналитики и репликации источников данных",
         "url": "https://changellenge.com/vacancy/data-engineering-intern-alfa-bank-moscow-/",
         "verified": false
@@ -887,7 +920,8 @@
     "keep_until": "2026-12-29",
     "model": "mistral-small-latest",
     "reviewed": false,
-    "source_url": "https://changellenge.com/event/"
+    "source_url": "https://changellenge.com/event/",
+    "version": 2
   },
   "https://changellenge.com/vacancy/data-science-intern-sber-novosibirsk-/": {
     "changed_at": "2026-12-29T22:57:01+03:00",
@@ -1083,6 +1117,34 @@
     "reviewed": false,
     "source_url": "https://changellenge.com/event/"
   },
+  "https://changellenge.com/vacancy/intern-data-science-novosibirsk-sber-novosibirsk-/": {
+    "changed_at": "2026-12-29T23:02:12+03:00",
+    "digest": "a859337e3b7ec6ea51109dbff960cde090e76fda8309be6dac51e5a540ac8341",
+    "events": [
+      {
+        "action": "Сравните требования с вашим опытом и уточните, как отправить отклик.",
+        "event_end": null,
+        "event_start": null,
+        "first_seen": "2026-12-29T23:02:12+03:00",
+        "kind": "Стажировка",
+        "people": [],
+        "published_at": null,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Changellenge · каталог",
+        "summary": "Стажировка Сбер Обязанности разбирать код моделей и находить техническую составляющую модельного риска; проверять качество данных; автоматизировать проверку моделей: писать тесты на Python. Требования математическая статистика и теория вероятностей; Python,…",
+        "title": "Стажер Data Science",
+        "url": "https://changellenge.com/vacancy/intern-data-science-novosibirsk-sber-novosibirsk-/",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-29T23:02:12+03:00",
+    "keep_until": "2026-12-29",
+    "model": "mistral-small-latest",
+    "reviewed": false,
+    "source_url": "https://changellenge.com/event/",
+    "version": 2
+  },
   "https://changellenge.com/vacancy/intern-security-project-analyst-x5-moscow-/": {
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "062758b3a24b3e90399ad07129677bae6acfab225b2cef912609ec46e9554990",
@@ -1166,8 +1228,8 @@
     "source_url": "https://changellenge.com/event/"
   },
   "https://changellenge.com/vacancy/it-process-methodology-specialist-psb-moscow-/": {
-    "changed_at": "2026-12-29T22:57:01+03:00",
-    "digest": "11b19972e69c6e5f89639bd5cc7e0a706754822d24e58efdfb40effe00a95efd",
+    "changed_at": "2026-12-29T23:02:12+03:00",
+    "digest": "3af73321d179af01fdb473932b86c173002e1da123677cbd0c400698aa90d8fb",
     "events": [
       {
         "action": "Сверьте требования и условия работы, затем проверьте способ отклика.",
@@ -1180,13 +1242,41 @@
         "registration_end": null,
         "registration_start": null,
         "source": "Changellenge · каталог",
-        "summary": "Вакансия Специалист по методологии процессов Москва Больше 1 года Вакансия Работодатель нового поколения",
+        "summary": "Вакансия ПСБ Обязанности Разрабатывать паспорта, согласовывать и рассчитывать КПЭ ИТ-подразделения; Администрировать расчет КПЭ: направлять запросы, собирать и обрабатывать информацию; Участвовать в разработке и заключении SLA. Требования Опыт…",
         "title": "Специалист по методологии процессов",
         "url": "https://changellenge.com/vacancy/it-process-methodology-specialist-psb-moscow-/",
         "verified": false
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
+    "keep_until": "2026-12-29",
+    "model": "mistral-small-latest",
+    "reviewed": false,
+    "source_url": "https://changellenge.com/event/",
+    "version": 2
+  },
+  "https://changellenge.com/vacancy/junior-audit-specialist-b1-vladivostok-/": {
+    "changed_at": "2026-12-29T23:02:12+03:00",
+    "digest": "b8ae7fb779ff8fc8b5fc429a8835c3a5592d657b81fe06549318997ed069d9bd",
+    "events": [
+      {
+        "action": "Сверьте требования и условия работы, затем проверьте способ отклика.",
+        "event_end": null,
+        "event_start": null,
+        "first_seen": "2026-12-29T23:02:12+03:00",
+        "kind": "Вакансия",
+        "people": [],
+        "published_at": null,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Changellenge · каталог",
+        "summary": "Вакансия Б1 Обязанности Понимать бизнес аудиторского клиента; Взаимодействовать с сотрудниками клиента для сбора данных; Создавать и вести аудиторские файлы с результатами процедур; Проводить аналитические процедуры по финансовой отчетности клиента; Выявлять…",
+        "title": "Начинающий специалист по аудиту",
+        "url": "https://changellenge.com/vacancy/junior-audit-specialist-b1-vladivostok-/",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-29T23:02:12+03:00",
     "keep_until": "2026-12-29",
     "model": "mistral-small-latest",
     "reviewed": false,
@@ -1215,6 +1305,34 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
+    "keep_until": "2026-12-29",
+    "model": "mistral-small-latest",
+    "reviewed": false,
+    "source_url": "https://changellenge.com/event/",
+    "version": 2
+  },
+  "https://changellenge.com/vacancy/junior-data-analyst-ozon-moscow-/": {
+    "changed_at": "2026-12-29T23:02:12+03:00",
+    "digest": "3796afa488a874355a57945dc27356db96371acd291c1d0a983c8afb76e43f4e",
+    "events": [
+      {
+        "action": "Сверьте требования и условия работы, затем проверьте способ отклика.",
+        "event_end": null,
+        "event_start": null,
+        "first_seen": "2026-12-29T23:02:12+03:00",
+        "kind": "Вакансия",
+        "people": [],
+        "published_at": null,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Changellenge · каталог",
+        "summary": "Вакансия Ozon Обязанности Анализировать бизнес-показатели и искать причины отклонений; Писать SQL-запросы и разрабатывать витрины в Vertica и ClickHouse; Создавать и развивать дашборды в Apache Superset; Автоматизировать расчеты с помощью Python и Apache…",
+        "title": "Младший аналитик данных",
+        "url": "https://changellenge.com/vacancy/junior-data-analyst-ozon-moscow-/",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-29T23:02:12+03:00",
     "keep_until": "2026-12-29",
     "model": "mistral-small-latest",
     "reviewed": false,
@@ -1742,7 +1860,8 @@
     "version": 2
   },
   "https://changellenge.com/vacancy/sql-developer-intern-ozon-moscow-/": {
-    "digest": "daa86c1f8b26df409a6e618480f8fd33b287d4e34bdc5d992ca56ad62b0f7fce",
+    "changed_at": "2026-12-29T23:02:12+03:00",
+    "digest": "3de8f8df6fb4523cddd691c8dd34fa99da34bbd0da48f77f71c184d1aee8f783",
     "events": [
       {
         "action": "Сравните требования с вашим опытом и уточните, как отправить отклик.",
@@ -1755,7 +1874,7 @@
         "registration_end": null,
         "registration_start": null,
         "source": "Changellenge · каталог",
-        "summary": "Стажировка Ozon Обязанности Общаться с заказчиками, анализировать проблемы и формулировать решения; Определять методологию и источники данных, разрабатывать модели для расчета метрик; Готовить и оптимизировать витрины данных для отчетности ",
+        "summary": "Стажировка Ozon Обязанности Общаться с заказчиками, анализировать проблемы и формулировать решения; Определять методологию и источники данных, разрабатывать модели для расчета метрик; Готовить и оптимизировать витрины данных для отчетности и аналитики;…",
         "title": "Стажер SQL разработчик",
         "url": "https://changellenge.com/vacancy/sql-developer-intern-ozon-moscow-/",
         "verified": false
@@ -1765,7 +1884,8 @@
     "keep_until": "2026-12-29",
     "model": "mistral-small-latest",
     "reviewed": false,
-    "source_url": "https://changellenge.com/event/"
+    "source_url": "https://changellenge.com/event/",
+    "version": 2
   },
   "https://changellenge.com/vacancy/staff-development-manager-x5-samara-/": {
     "changed_at": "2026-12-29T22:57:01+03:00",
@@ -1789,6 +1909,90 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
+    "keep_until": "2026-12-29",
+    "model": "mistral-small-latest",
+    "reviewed": false,
+    "source_url": "https://changellenge.com/event/",
+    "version": 2
+  },
+  "https://changellenge.com/vacancy/systems-analyst-intern-psb-moscow-/": {
+    "changed_at": "2026-12-29T23:02:12+03:00",
+    "digest": "045c3ca120ec2aa7a2bacd9812b36849db34b84a7d8104c62d58849657b51a85",
+    "events": [
+      {
+        "action": "Сравните требования с вашим опытом и уточните, как отправить отклик.",
+        "event_end": null,
+        "event_start": null,
+        "first_seen": "2026-12-29T23:02:12+03:00",
+        "kind": "Стажировка",
+        "people": [],
+        "published_at": null,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Changellenge · каталог",
+        "summary": "Стажировка ПСБ Обязанности участвовать в развитии процесса розничного кредитования; готовить требования к доработкам смежных систем; тестировать и документировать изменения. Требования обучение на 3–6-м курсе вуза; практический опыт написания кода на Java,…",
+        "title": "Стажер системный аналитик",
+        "url": "https://changellenge.com/vacancy/systems-analyst-intern-psb-moscow-/",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-29T23:02:12+03:00",
+    "keep_until": "2026-12-29",
+    "model": "mistral-small-latest",
+    "reviewed": false,
+    "source_url": "https://changellenge.com/event/",
+    "version": 2
+  },
+  "https://changellenge.com/vacancy/systems-support-specialist-psb-samara-/": {
+    "changed_at": "2026-12-29T23:02:12+03:00",
+    "digest": "50fb26dee972e34626131a12fee2520d706e8fe3923ab42ee2eb463a1431b73b",
+    "events": [
+      {
+        "action": "Сверьте требования и условия работы, затем проверьте способ отклика.",
+        "event_end": null,
+        "event_start": null,
+        "first_seen": "2026-12-29T23:02:12+03:00",
+        "kind": "Вакансия",
+        "people": [],
+        "published_at": null,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Changellenge · каталог",
+        "summary": "Вакансия ПСБ Обязанности Настраивать сопровождаемые информационные системы; Вести мониторинг систем и поддерживать метрики в актуальном состоянии; Регистрировать и анализировать ошибки, готовить рекомендации по доработке; Устранять технические сбои;…",
+        "title": "Специалист сопровождения информационных систем",
+        "url": "https://changellenge.com/vacancy/systems-support-specialist-psb-samara-/",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-29T23:02:12+03:00",
+    "keep_until": "2026-12-29",
+    "model": "mistral-small-latest",
+    "reviewed": false,
+    "source_url": "https://changellenge.com/event/",
+    "version": 2
+  },
+  "https://changellenge.com/vacancy/technical-service-specialist-mars-novosibirsk-/": {
+    "changed_at": "2026-12-29T23:02:12+03:00",
+    "digest": "9c260e1025f771b488e5751e368350c382bfb6995d4f207a5ce74cbfd9fb72aa",
+    "events": [
+      {
+        "action": "Сверьте требования и условия работы, затем проверьте способ отклика.",
+        "event_end": null,
+        "event_start": null,
+        "first_seen": "2026-12-29T23:02:12+03:00",
+        "kind": "Вакансия",
+        "people": [],
+        "published_at": null,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Changellenge · каталог",
+        "summary": "Вакансия Mars Обязанности Изучать оборудование фабрики; Контролировать и анализировать состояние электрического оборудования; Проводить инвентаризацию; Участвовать в проекте по локализации запчастей. Требования Учеба или диплом колледжа либо вуза по…",
+        "title": "Специалист технической службы на производстве",
+        "url": "https://changellenge.com/vacancy/technical-service-specialist-mars-novosibirsk-/",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-29T23:02:12+03:00",
     "keep_until": "2026-12-29",
     "model": "mistral-small-latest",
     "reviewed": false,
@@ -1824,7 +2028,8 @@
     "version": 2
   },
   "https://changellenge.com/vacancy/vulnerability-analysis-intern-psb-saint-petersburg-/": {
-    "digest": "0372221d358f8003ca8445144f2f8f1fb77bd14b6091501e03adc83b4c50000b",
+    "changed_at": "2026-12-29T23:02:12+03:00",
+    "digest": "cd461e31020a7ae21c506387cafc545dee97ff1490e8a95fbd0b50fdf2cd81fc",
     "events": [
       {
         "action": "Сравните требования с вашим опытом и уточните, как отправить отклик.",
@@ -1837,7 +2042,7 @@
         "registration_end": null,
         "registration_start": null,
         "source": "Changellenge · каталог",
-        "summary": "Стажировка ПСБ Обязанности Выявлять угрозы и уязвимости в инфраструктуре; Анализировать применимость угроз и векторы атак; Организовывать устранение и пост-контроль; Участвовать в автоматизации управления уязвимостями. Требования Понимание ",
+        "summary": "Стажировка ПСБ Обязанности Выявлять угрозы и уязвимости в инфраструктуре; Анализировать применимость угроз и векторы атак; Организовывать устранение и пост-контроль; Участвовать в автоматизации управления уязвимостями. Требования Понимание механизмов…",
         "title": "Стажер по анализу уязвимостей",
         "url": "https://changellenge.com/vacancy/vulnerability-analysis-intern-psb-saint-petersburg-/",
         "verified": false
@@ -1847,7 +2052,8 @@
     "keep_until": "2026-12-29",
     "model": "mistral-small-latest",
     "reviewed": false,
-    "source_url": "https://changellenge.com/event/"
+    "source_url": "https://changellenge.com/event/",
+    "version": 2
   },
   "https://changellenge.com/vacancy/wms-manager-x5-moscow-/": {
     "changed_at": "2026-12-29T22:57:01+03:00",
