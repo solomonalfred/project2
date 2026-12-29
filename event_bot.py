@@ -14,6 +14,7 @@ from zoneinfo import ZoneInfo
 from agents import Editor, REVIEW_VERSION, reconcile_original, scout
 from copywriting import fallback_action
 from feeds import Unavailable, fetch
+from rules import ongoing_round
 from validation import check_post, check_release
 
 ROOT = Path(__file__).resolve().parent
@@ -40,10 +41,27 @@ def digest(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
-def reference_day(post, now):
+def publication_day(post):
     if post.published_at:
         return datetime.fromisoformat(post.published_at.replace("Z", "+00:00")).astimezone(MOSCOW).date()
-    return now.date()
+    return None
+
+
+def reconcile_schedule(event, post, single):
+    """Keep the original card even if the source's dates disagree."""
+    if post is not None:
+        event["event_status"] = post.event_status
+        event["registration_closed"] = post.registration_closed
+        if single and post.published_at and not post.event_status:
+            stage = ongoing_round(post.text, publication_day(post))
+            if stage and event.get("event_start") in (None, stage[0]):
+                event.update(event_start=None, stage_start=stage[0], event_end=stage[1], event_status="running")
+    end = event.get("event_end")
+    if end:
+        for field in ("registration_start", "registration_end"):
+            if event.get(field) and event[field] > end:
+                # Registration can continue after the start, but not after the finish.
+                event[field] = None
 
 
 def collect(sources, records, now, reader=read_source):
@@ -85,7 +103,7 @@ def collect(sources, records, now, reader=read_source):
                         and (not editor.provider or (old.get("provider"), old.get("model")) ==
                              (editor.provider, editor.model))):
                     continue
-                day = reference_day(post, now)
+                day = publication_day(post) or now.date()
                 card = scout(source, post, day)
                 first_seen = old.get("first_seen") or now.isoformat()
                 card["first_seen"] = first_seen
@@ -117,10 +135,12 @@ def collect(sources, records, now, reader=read_source):
             event["first_seen"] = first_seen
         records[url].update(events=events, reviewed=True)
 
-    for url, post in seen.items():
-        row = records[url]
-        if len(row["events"]) == 1:
+    for url, row in records.items():
+        post = seen.get(url)
+        if post and len(row["events"]) == 1:
             reconcile_original(post, row["events"][0])
+        for event in row["events"]:
+            reconcile_schedule(event, post, len(row["events"]) == 1)
         last = [e[k] for e in row["events"] for k in ("registration_end", "event_start", "event_end") if e.get(k)]
         row["keep_until"] = max([row["keep_until"], *last])
     # Never discard posts that still appear in a live source, including static reference pages.

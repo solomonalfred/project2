@@ -129,6 +129,45 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(outside["kind"], "Лекция")
         self.assertNotIn("topics", outside)
 
+    def test_deadline_can_follow_start_but_not_end(self):
+        for day in ("10", "12", "13"):
+            text = f"Хакатон 9–12 декабря 2026. Регистрация до {day} декабря 2026."
+            post = Post(POST.url, text, NOW.isoformat())
+            data, _ = collect([SOURCE], {}, NOW, lambda _: ([post], "ok"))
+            card, = data["events"]
+            self.assertEqual(card["event_end"], "2026-12-12")
+            self.assertEqual(card["registration_end"], "2026-12-" + day if day != "13" else None)
+
+    def test_preserve_catalog_status_during_outage(self):
+        post = Post(POST.url, TEXT, event_status="cancelled", registration_closed=True)
+        _, state = collect([SOURCE], {}, NOW, lambda _: ([post], "ok"))
+        data, _ = collect([SOURCE], state, NOW, lambda _: ([], "HTTP 500"))
+        card, = data["events"]
+        self.assertEqual(card["event_status"], "cancelled")
+        self.assertTrue(card["registration_closed"])
+
+    def test_round_of_a_competition_already_in_progress(self):
+        text = ("Новогодний челлендж. Игра продлевается до 31 января 2027 года! "
+                "С 1 января стартует второй сезон.")
+        post = Post(POST.url, text, NOW.isoformat())
+        data, _ = collect([SOURCE], {}, NOW, lambda _: ([post], "ok"))
+        card, = data["events"]
+        self.assertEqual(card["event_status"], "running")
+        self.assertIsNone(card["event_start"])
+        self.assertEqual(card["stage_start"], "2027-01-01")
+        self.assertEqual(card["event_end"], "2027-01-31")
+        post.text = "С 1 января стартует второй сезон соревнования."
+        data, _ = collect([SOURCE], {}, NOW, lambda _: ([post], "ok"))
+        card, = data["events"]
+        self.assertEqual(card["event_start"], "2027-01-01")
+        self.assertIsNone(card["event_status"])
+
+    def test_meeting_about_a_competition(self):
+        text = "Январская встреча сообщества\nВ программе разбор решений ML Cup и награждение."
+        post = Post(POST.url, text, NOW.isoformat())
+        data, _ = collect([SOURCE], {}, NOW, lambda _: ([post], "ok"))
+        self.assertEqual(data["events"][0]["kind"], "Митап")
+
     def test_dedup_and_outage(self):
         other = dict(name="Другой", url="https://t.me/other")
         sources = [SOURCE, other]

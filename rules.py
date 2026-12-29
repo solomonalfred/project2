@@ -21,7 +21,7 @@ KINDS = {
     "Мастер-класс": r"мастер[ -]?класс\w*|воркшоп\w*|workshops?|master[ -]?class(?:es)?",
     "Курс": r"курс(?:а|у|ом|е|ы|ов|ам|ами|ах)?|courses?|программ\w* (?:обучения|переподготовки)|школ\w* (?:анализа данных|21)|школа(?= (?:по|для|программирования|разработки|ml|ai|ds|devops|данных)\b)",
     "Конференция": r"конференци\w*|форум\w*|симпозиум\w*|conferences?|summits?",
-    "Митап": r"митап\w*|meet[ -]?ups?|д(?:ень|ни) карьер\w*|ярмарк\w* вакансий|networking",
+    "Митап": r"митап\w*|meet[ -]?ups?|встреч[аиу] сообщества|д(?:ень|ни) карьер\w*|ярмарк\w* вакансий|networking",
     "Акселератор": r"акселератор\w*|инкубатор\w*|accelerators?|демо[ -]?день|demo day",
 }
 
@@ -87,6 +87,8 @@ def _dates(span, today):
     d1, m1, y1 = _parts(span["left"] or span["right"])
     m1 = m1 or m2
     crosses_year = int(m1 - m2 > 6)
+    if not y1 and not y2 and today is None:
+        raise ValueError("Missing year")
     if not y1:
         y1 = y2 - crosses_year if y2 else today.year + int(today.month - m1 > 6)
     start = date(y1, m1, d1)
@@ -145,7 +147,27 @@ def _normalize(text):
     return re.sub("[–—−‑‐]", "-", text)
 
 
-def mentioned_dates(text: str, today: date) -> set[str]:
+def ongoing_round(text, published):
+    """A later round of a game explicitly in progress is not the start of the game."""
+    text = _normalize(text)
+    extension = re.search(rf"\b(?:игра|хакатон|турнир|соревнование|челлендж|конкурс) "
+                          rf"(?:продолжается|продлен[ао]?|продлевается) до ({_DATE})\b", text)
+    if not extension:
+        return None
+    stage = re.search(rf"\b({_DATE})\s+(?:стартует|начнется|начинается) "
+                      r"(?:второй|третий|следующий|новый) (?:сезон|этап|раунд)\b", text)
+    if not stage:
+        return None
+    finish = mentioned_dates(extension[1], published)
+    start = mentioned_dates(stage[1], published)
+    if len(start) == len(finish) == 1:
+        start, finish = start.pop(), finish.pop()
+        if published.isoformat() < start <= finish:
+            return start, finish
+    return None
+
+
+def mentioned_dates(text: str, today: date | None) -> set[str]:
     """Даты в тексте, включая обе границы каждого корректного диапазона."""
     dates = set()
     for span in _SPAN.finditer(_normalize(text)):
@@ -156,8 +178,8 @@ def mentioned_dates(text: str, today: date) -> set[str]:
     return dates
 
 
-def classify(text: str, today: date) -> dict:
-    """today — дата публикации, а при её отсутствии дата проверки источника."""
+def classify(text: str, today: date | None) -> dict:
+    """today — опорная дата. Без неё принимаем лишь даты и диапазоны с годом."""
     text = _normalize(text)
     # Подписи каналов и теги в конце поста часто перечисляют другие типы событий.
     headline = text.strip().partition("\n")[0]

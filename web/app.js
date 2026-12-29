@@ -5,8 +5,11 @@ const data = window.EVENT_DATA || {};
 const events = data.events || [];
 const sources = data.sources || [];
 const people = ["Дмитрий Ватолин", "Антон Конушин", "Иван Оселедец"];
+const contestKinds = new Set(["Хакатон", "Кейс-чемпионат", "Соревнование", "Конкурс", "Олимпиада"]);
+const publicationKinds = new Set(["Материалы", "Новость", "Запись", "Публикация", "Упоминание", "Обновление сайта", "Медиа"]);
 const moscow = { timeZone: "Europe/Moscow" };
-const today = new Date().toLocaleDateString("sv-SE", moscow);
+const moscowDay = () => new Date().toLocaleDateString("sv-SE", moscow);
+let today = moscowDay();
 const calendarDay = new Intl.DateTimeFormat("ru", { ...moscow, day: "numeric", month: "short", year: "numeric" });
 const pageSize = 20;
 let view = "feed";
@@ -43,7 +46,8 @@ function originalLink(event) {
 }
 
 function nextStep(event) {
-  if (event.registration_end && event.registration_end < today) {
+  if (event.event_status === "cancelled") return "Проверьте у организатора, объявили ли новые даты.";
+  if (registrationClosed(event)) {
     return "Приём заявок завершён. Проверьте в оригинале, доступна ли запись или повторный набор.";
   }
   if (archived(event)) return "Проверьте, опубликовал ли организатор запись или материалы.";
@@ -54,18 +58,64 @@ function formatDay(value) {
   return value && Number.isFinite(Date.parse(value)) ? calendarDay.format(new Date(value)) : "Нет даты";
 }
 
+// Source dates have day precision. Both days of a range are inclusive.
+function phaseOf(event) {
+  const { event_start: start, event_end: end } = event;
+  if (event.event_status === "cancelled" || event.event_status === "finished") return event.event_status;
+  if (end && end < today) return "finished";
+  if (event.event_status === "running" && end) return "running";
+  if (start > today) return "upcoming";
+  if (start === today || (start && end)) return "running";
+  if (!start && !end && !event.registration_start && !event.registration_end && publicationKinds.has(event.kind)) {
+    return "publication";
+  }
+  return "unknown";
+}
+
+function phaseLabel(event, phase) {
+  switch (phase) {
+    case "upcoming":
+      return "Старт " + (relativeDay(event.event_start)?.toLowerCase() || formatDay(event.event_start));
+    case "running": return event.event_start === today ? "Старт сегодня" : "Идёт сейчас";
+    case "finished": return "Завершилось";
+    case "cancelled": return "Отменено";
+    case "unknown": return event.event_start ? "Окончание неизвестно" : "Старт неизвестен";
+  }
+}
+
+function registrationClosed(event) {
+  if (event.registration_closed && !(event.registration_start > today)) return true;
+  return Boolean(event.registration_end && event.registration_end < today);
+}
+
 function archived(event) {
-  const known = [event.event_end, event.event_start, event.registration_end].filter(Boolean);
-  return known.length > 0 && known.every(date => date < today);
+  return ["finished", "cancelled"].includes(phaseOf(event)) ||
+    (!event.event_start && !event.event_end && registrationClosed(event));
 }
 
 function currentDeadline(event) {
-  return event.registration_end >= today && !(event.registration_start > today);
+  return !archived(event) && !registrationClosed(event) && event.registration_end >= today && !(event.registration_start > today);
+}
+
+function matchesPhase(event, filter, uncertain) {
+  if (filter === "all") return true;
+  const phase = phaseOf(event);
+  if (filter === "signup" && registrationClosed(event)) return false;
+  if (filter === "signup" || filter === "upcoming" || filter === "week") {
+    // A past start without an end is uncertain, but cannot be a future start.
+    if (phase === "unknown") return uncertain && !event.event_start;
+    return phase === "upcoming" && (filter !== "week" || daysUntil(event.event_start) <= 7);
+  }
+  if (filter === "running" && uncertain && phase === "unknown") return true;
+  return phase === filter;
+}
+
+function daysUntil(day) {
+  return (Date.parse(day) - Date.parse(today)) / 86400000;
 }
 
 function relativeDay(day) {
-  const days = (Date.parse(day) - Date.parse(today)) / 86400000;
-  return ["Сегодня", "Завтра", "Послезавтра"][days];
+  return ["Сегодня", "Завтра", "Послезавтра"][daysUntil(day)];
 }
 
 // Earlier verified cards used Mistral and did not store the provider.
@@ -79,6 +129,8 @@ function renderEvent(event, index) {
   card.tabIndex = -1;
   const meta = el("div", "", "meta");
   meta.append(el("span", event.kind || (event.people.length ? "Упоминание" : "Публикация"), "kind"));
+  const phase = phaseOf(event);
+  if (phase !== "publication") meta.append(el("span", phaseLabel(event, phase), "phase " + phase));
   const age = Date.now() - Date.parse(event.first_seen);
   if (age >= 0 && age < 86400000 && !archived(event)) {
     const badge = el("span", "Новое", "new");
@@ -86,8 +138,8 @@ function renderEvent(event, index) {
     meta.append(badge);
   }
   if (event.published_at) meta.append(el("span", formatDay(event.published_at)));
-  if (event.registration_end && event.registration_end < today) {
-    meta.append(el("span", "Срок регистрации прошёл", "expired"));
+  if (registrationClosed(event)) {
+    meta.append(el("span", "Регистрация закрыта", "expired"));
   } else if (currentDeadline(event) && relativeDay(event.registration_end)) {
     meta.append(el("span", "Дедлайн " + relativeDay(event.registration_end).toLowerCase(), "soon"));
   }
@@ -111,6 +163,7 @@ function renderEvent(event, index) {
     ["registration_start", "Приём заявок с"],
     ["registration_end", "Приём заявок до"],
     ["event_start", "Начало события"],
+    ["stage_start", "Начало этапа"],
     ["event_end", "Окончание события"]
   ]) {
     const date = event[field];
@@ -175,25 +228,57 @@ const byDate = field => (a, b) => {
   return first < today ? second.localeCompare(first) : first.localeCompare(second);
 };
 
+function priority(event) {
+  const phase = phaseOf(event);
+  if (archived(event)) return 5;
+  if (phase === "upcoming") return registrationClosed(event) ? 3 : 0;
+  if (phase === "running") return 2;
+  if (!registrationClosed(event) && event.registration_end >= today) return 1;
+  return 4;
+}
+
+const nextOrder = [byDate("event_start"), byDate("registration_end"), byDate("event_end"), byDate("event_start")];
+function byNext(a, b) {
+  const first = priority(a), second = priority(b);
+  return first - second || nextOrder[first]?.(a, b) || 0;
+}
+
 function render() {
+  today = moscowDay();
   const query = normalize($("#query").value.trim());
   const kind = $("#kind").value;
   const order = $("#order").value;
+  const phase = $("#phase").value || "all";
+  const uncertain = $("#uncertain").checked;
+  const allowUnknown = ["signup", "upcoming", "week", "running"].includes(phase);
   const current = $("#current").checked;
   const items = events.filter(event => {
     if (view === "people") {
       if (!event.people.length || (person && !event.people.includes(person))) return false;
     } else if (view === "archive" && !archived(event)) return false;
     if (current && !currentDeadline(event)) return false;
-    if (kind && kind !== event.kind) return false;
+    if (kind === "contests" ? !contestKinds.has(event.kind) : kind && kind !== event.kind) return false;
+    if (!matchesPhase(event, phase, uncertain)) return false;
+    if (!query) return true;
     const text = [event.title, event.summary, nextStep(event), event.kind, event.source, ...event.people,
                   ...(event.other_sources || []).map(source => source.name)];
-    return !query || normalize(text.join(" ")).includes(query);
+    return normalize(text.join(" ")).includes(query);
   });
   items.sort((a, b) => (Date.parse(b.published_at) || 0) - (Date.parse(a.published_at) || 0));
-  if (order !== "recent") items.sort(byDate(order));
+  if (order === "next") items.sort(byNext);
+  else if (order !== "recent") items.sort(byDate(order));
+  if (allowUnknown && uncertain && order === "next") {
+    items.sort((a, b) => Number(phaseOf(a) === "unknown") - Number(phaseOf(b) === "unknown"));
+  }
+  $("#uncertain-filter").hidden = !allowUnknown;
+  const unknown = items.filter(event => phaseOf(event) === "unknown").length;
+  const hints = [];
+  if (phase === "signup") hints.push("Скрыты уже начавшиеся события и закрытые наборы. Условия подачи проверьте у организатора.");
+  if (allowUnknown && uncertain && unknown) hints.push("У " + unknown + " из " + items.length + " статус по датам неясен.");
+  $("#phase-hint").hidden = !hints.length;
+  $("#phase-hint").textContent = hints.join(" ");
   $("#count").textContent = "Найдено " + items.length;
-  $("#reset").hidden = !(query || kind || person || current);
+  $("#reset").hidden = !(query || kind || person || current || phase !== "all" || order !== defaultOrder());
   $("#more").hidden = items.length <= limit;
   $("#events").replaceChildren(...items.slice(0, limit).map(renderEvent));
   if (!items.length) {
@@ -214,8 +299,19 @@ function selectPerson(name) {
   render();
 }
 
-function resetFilters() {
-  $("#query").value = $("#kind").value = "";
+function defaultOrder() {
+  return view === "archive" ? "recent" : "next";
+}
+
+function resetFilters(contests = false) {
+  if (window.history && window.location.protocol !== "file:" && (contests || window.location.hash === "#contests")) {
+    window.history.replaceState(null, "", contests ? "#contests" : window.location.pathname + window.location.search);
+  }
+  $("#query").value = "";
+  $("#kind").value = contests ? "contests" : "";
+  $("#phase").value = contests ? "signup" : "all";
+  $("#order").value = defaultOrder();
+  $("#uncertain").checked = true;
   $("#current").checked = false;
   selectPerson("");
 }
@@ -233,19 +329,22 @@ for (const button of document.querySelectorAll("nav button")) {
     $("h1").textContent = { feed: "Все публикации", people: "Персоны", archive: "Архив событий" }[view];
     $("#people").hidden = view !== "people";
     $("#current-filter").hidden = view === "archive";
+    $("#phase").hidden = view === "archive";
+    $("#contest-filter").hidden = view !== "feed";
     $("#description").hidden = view === "feed";
     $("#description").textContent = view === "people" ? "Все упоминания, включая архивные публикации."
-      : "Прошли все известные сроки регистрации и проведения.";
+      : "Завершённые и отменённые события, а также закрытые наборы без дат проведения.";
     resetFilters();
   };
 }
 for (const value of [...new Set(events.map(e => e.kind).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ru"))) {
   $("#kind").append(new Option(value, value));
 }
-for (const field of ["#query", "#kind", "#order", "#current"]) {
+for (const field of ["#query", "#kind", "#phase", "#uncertain", "#order", "#current"]) {
   $(field).oninput = () => { limit = pageSize; render(); };
 }
-$("#reset").onclick = resetFilters;
+$("#reset").onclick = () => resetFilters();
+$("#contest-filter").onclick = () => resetFilters(true);
 $("#more").onclick = () => { limit += pageSize; render(); };
 $("#demo").hidden = !data.demo;
 if (data.updated_at) {
@@ -300,4 +399,8 @@ for (const source of sources) {
 }
 if (!sources.length) $("#source-list").append(el("p", "Статус появится после первого сбора."));
 $("#deadlines").open = !matchMedia("(max-width: 860px)").matches;
-render();
+if (window.location?.hash === "#contests") resetFilters(true);
+else render();
+document.addEventListener?.("visibilitychange", () => {
+  if (!document.hidden && today !== moscowDay()) render();
+});

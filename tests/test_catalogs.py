@@ -48,6 +48,7 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(set(result), {CH + "/cup/", CH + "/old/", CH + "/job/", CH + "/other/",
                                        "https://example.org/form?id=1"})
         self.assertIn("Завершено", result[CH + "/old/"])
+        self.assertEqual(posts[CH + "/old/"].event_status, "finished")
         self.assertEqual(posts[CH + "/other/"].kind, "Вакансия")
         self.assertEqual(posts[CH + "/job/"].kind, "Стажировка")
         self.assertTrue(all(call.args[0].startswith(CH + "/") for call in load.call_args_list))
@@ -87,7 +88,10 @@ class CatalogTest(unittest.TestCase):
 
         load.side_effect = download
         with self.assertLogs(level="WARNING"):
-            result = {p.url.removeprefix(ODS): p.text for p in catalog_posts({"page": "ods"})}
+            posts = {p.url.removeprefix(ODS): p for p in catalog_posts({"page": "ods"})}
+        result = {url: p.text for url, p in posts.items()}
+        self.assertTrue(posts["/tracks/full"].registration_closed)
+        self.assertEqual(posts["/competitions/closed"].event_status, "finished")
         self.assertEqual(set(result), {"/competitions/cup", "/competitions/closed", "/events/a",
                                        "/tracks/ml", "/tracks/full", "/jobs/1"})
         self.assertIn("Регистрация закрыта", result["/tracks/full"])

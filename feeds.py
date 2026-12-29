@@ -17,6 +17,8 @@ class Post:
     kind: str | None = None
     # Keep a stable record key even when several cards point to the same original.
     original_url: str | None = None
+    event_status: str | None = None
+    registration_closed: bool = False
 
 
 class Unavailable(Exception):

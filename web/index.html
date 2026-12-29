@@ -53,18 +53,38 @@
             </svg>
             <input id="query" type="search" aria-label="Поиск по публикациям" placeholder="Поиск по публикациям">
           </label>
-          <select id="kind" aria-label="Тип публикации"><option value="">Все типы</option></select>
+          <button id="contest-filter">Предстоящие соревнования</button>
+        </div>
+        <div class="filters selectors">
+          <select id="kind" aria-label="Тип публикации">
+            <option value="">Все типы</option>
+            <option value="contests">Все соревнования</option>
+          </select>
+          <select id="phase" aria-label="Статус события">
+            <option value="all">Все статусы</option>
+            <option value="signup">До старта и дедлайна</option>
+            <option value="upcoming">Ещё не начались</option>
+            <option value="week">Старт в течение 7 дней</option>
+            <option value="running">Сейчас идут</option>
+            <option value="unknown">Даты неясны</option>
+            <option value="finished">Завершились</option>
+          </select>
+          <select id="order" aria-label="Сортировка">
+            <option value="next">Сначала предстоящие</option>
+            <option value="event_start">По началу события</option>
+            <option value="event_end">По окончанию события</option>
+            <option value="registration_start">По началу регистрации</option>
+            <option value="registration_end">По дедлайну</option>
+            <option value="recent">Сначала новые</option>
+          </select>
         </div>
         <div class="toolbar">
+          <label id="uncertain-filter" hidden><input type="checkbox" id="uncertain" checked>Включать с неясными датами</label>
           <label id="current-filter"><input type="checkbox" id="current">С актуальным дедлайном</label>
           <span id="count" role="status"></span>
           <button id="reset" hidden>Сбросить</button>
-          <select id="order" aria-label="Сортировка">
-            <option value="recent">Сначала новые</option>
-            <option value="registration_end">По дедлайну</option>
-            <option value="event_start">По дате события</option>
-          </select>
         </div>
+        <p id="phase-hint" hidden></p>
         <div id="events"></div>
         <button id="more" hidden>Показать ещё</button>
       </section>

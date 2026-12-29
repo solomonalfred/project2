@@ -12,6 +12,8 @@ from rules import KINDS, classify, mentioned_dates
 from validation import check_copy
 
 DATES = ("registration_start", "registration_end", "event_start", "event_end")
+ODS_DATE_FIELDS = {"Дата проведения": "event_start", "Окончание мероприятия": "event_end",
+                   "Начало регистрации": "registration_start", "Регистрация до": "registration_end"}
 ENDPOINTS = {"OpenAI": "https://api.openai.com/v1/chat/completions",
              "Mistral": "https://api.mistral.ai/v1/chat/completions"}
 REVIEW_VERSION = 3
@@ -43,13 +45,43 @@ reference_date нужна для определения года и не явл�
 kind — строго один из вариантов: """ + ", ".join(TYPES)
 
 
+def _undated_ods(url, published_at):
+    return not published_at and url.startswith("https://ods.ai/")
+
+
+def _ods_dates(text, event):
+    """Prefer the ISO fields emitted by catalogs._ods_post over dates in the description."""
+    explicit = mentioned_dates(text, None)
+    structured = {}
+    for line in text.splitlines():
+        label, _, value = line.rpartition(" ")
+        if label in ODS_DATE_FIELDS and value in explicit:
+            structured.setdefault(ODS_DATE_FIELDS[label], value)
+    for field in DATES:
+        if field in structured:
+            event[field] = structured[field]
+        elif event.get(field) not in explicit:
+            event[field] = None
+    for start, end in (DATES[:2], DATES[2:]):
+        if event[start] and event[end] and event[start] > event[end]:
+            if (start in structured) == (end in structured):
+                event[start] = event[end] = None
+            else:
+                event[end if start in structured else start] = None
+
+
 def reconcile_original(post, event):
     """Distinguish a resource about an event from an invitation to that event."""
+    # This also runs on previously reviewed cards reused from the cache.
+    if _undated_ods(post.url, post.published_at):
+        _ods_dates(post.text, event)
     heading = post.text.strip().partition("\n")[0].strip()
     if re.match(r"^(?:учебник|библиотека (?:материалов|ИТ-материалов)|сборник задач)\b", heading, re.I):
         kind = "Материалы"
     elif re.search(r"^подкаст\b|\bвыпуск подкаста\b|^запись (?:лекции|вебинара|семинара|встречи)", heading, re.I):
         kind = "Запись"
+    elif event["kind"] == "Соревнование" and re.search(r"\bвстреч[ау] сообщества\b", heading, re.I):
+        kind = "Митап"
     elif post.kind in ("Стажировка", "Вакансия", "Лекция", "Семинар", "Мастер-класс"):
         kind = post.kind
     elif post.kind == "Вебинар":
@@ -76,7 +108,10 @@ def reconcile_original(post, event):
 
 def scout(source, post, day):
     text = post.text.strip()
-    result = classify(text, day)
+    ods = _undated_ods(post.url, post.published_at)
+    result = classify(text, None if ods else day)
+    if ods:
+        _ods_dates(text, result)
     result.pop("topics", None)
     if source.get("person") and source["person"] not in result["people"]:
         result["people"].append(source["person"])
@@ -163,6 +198,8 @@ def _plain(value, size):
 def verify(items, text, day, candidate):
     if not isinstance(items, list) or not 1 <= len(items) <= 5:
         return [candidate]
+    if _undated_ods(candidate.get("url", ""), candidate.get("published_at")):
+        day = None
     events = []
     for item in items:
         if not isinstance(item, dict) or item.get("kind") not in TYPES:
@@ -257,7 +294,8 @@ class Editor:
             if self.calls >= self.limit or self.failures >= 2 or monotonic() > until:
                 break
             batch = queue[offset:offset + 5]
-            inputs = [{"id": i, "source": card["source"], "reference_date": day.isoformat(),
+            inputs = [{"id": i, "source": card["source"],
+                       "reference_date": None if _undated_ods(post.url, post.published_at) else day.isoformat(),
                        "fragments": fragments(post.text[:9500])} for i, (post, day, card) in enumerate(batch)]
             self.calls += 1
             try:

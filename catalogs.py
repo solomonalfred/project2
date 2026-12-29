@@ -81,7 +81,8 @@ def _ch_post(url, data, load):
     name, kind, company, card = data
     page = load(url) if url.startswith(CH + "/") else None
     lines = [name, kind, company]
-    if card.startswith("Завершено. "):
+    finished = card.startswith("Завершено. ")
+    if finished:
         lines.append("Завершено.")
     if page:
         dates = changellenge_dates(page)
@@ -105,7 +106,7 @@ def _ch_post(url, data, load):
         lines.append(_text(body)[:6000] or card)
     else:
         lines.append(card)
-    return Post(url, "\n".join(filter(None, lines)), kind=kind)
+    return Post(url, "\n".join(filter(None, lines)), kind=kind, event_status="finished" if finished else None)
 
 
 def _props(page):
@@ -165,12 +166,16 @@ def _ods_post(url, data, load):
     company = details.get("company_name") or (details.get("group") or {}).get("title") or hub.get("title") or "ODS"
     lines = [item["title"], kind, company]
     status = item.get("status")
+    event_status = None
     if status == "cancelled":
+        event_status = "cancelled"
         lines.append("Мероприятие отменено.")
     elif status == "past" or (isinstance(status, dict) and status.get("is_finished")):
+        event_status = "finished"
         lines.append("Завершено.")
-    if (form.get("is_limit_exceed") or form.get("is_completed")
-            or isinstance(status, dict) and status.get("is_registration_available") is False):
+    full = bool(form.get("is_limit_exceed") or form.get("is_completed"))
+    unavailable = isinstance(status, dict) and status.get("is_registration_available") is False
+    if full or unavailable:
         lines.append("Регистрация закрыта.")
     dates = item.get("dates") or {}
     for label, field in (("Дата проведения", item.get("start_dt") or dates.get("start_date")),
@@ -185,7 +190,8 @@ def _ods_post(url, data, load):
     fields = [form.get("description"), item.get("description"), details.get("description"), details.get("working_conditions")]
     fields += [b.get("content") for b in details.get("content") or [] if isinstance(b, dict)]
     lines.extend(_text(BeautifulSoup(s, "html.parser")) for s in fields if isinstance(s, str))
-    return Post(url, "\n".join(dict.fromkeys(lines))[:9000], kind=kind)
+    return Post(url, "\n".join(dict.fromkeys(lines))[:9000], kind=kind, event_status=event_status,
+                registration_closed=full or unavailable)
 
 
 def catalog_posts(source):

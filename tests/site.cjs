@@ -20,9 +20,11 @@ const dom = Object.fromEntries([...html.matchAll(/id="([a-z-]+)"/g)].map(([,id])
 dom.dialog = new Element("dialog")
 dom.h1 = new Element("h1")
 dom["#order"].value = "recent"
+dom["#uncertain"].checked = true
+dom["#phase"].value = "all"
 const select = id => id.startsWith("#event-") ? dom["#events"].children[Number(id.slice(7))] : dom[id];
 const document = {querySelector:select,querySelectorAll:()=>tabs,createElement:t=>new Element(t)}
-const harness = data => vm.runInNewContext(script,{document,window:{EVENT_DATA:data},Option:Element,URL,matchMedia:()=>({matches:false})})
+const harness = (data, hash="") => vm.runInNewContext(script,{document,window:{EVENT_DATA:data,location:{hash}},Option:Element,URL,matchMedia:()=>({matches:false})})
 const dates = n => new Date(Date.now()+n*86400000+3*3600000).toISOString().slice(0,10)
 const event=(title,date,person)=>({title,kind:"Хакатон",source:"Канал",url:"https://vk.ru/abc",summary:"встреча",people:person?[person]:[],registration_end:date,verified:true})
 const data = {demo:true, updated_at:new Date().toISOString(),sources:[{name:"x",url:"javascript:alert(1)",status:"<img>",count:5}],events:[
@@ -82,8 +84,8 @@ select("#current").checked=true
 select("#current").oninput()
 assert.equal(cards().length,2)
 const badges = card=>card.children[0].children.map(badge=>badge.textContent)
-assert.deepEqual(badges(cards()[0]),["Хакатон","Новое","Дедлайн послезавтра"])
-assert.deepEqual(badges(cards()[1]),["Хакатон"])
+assert.deepEqual(badges(cards()[0]),["Хакатон","Старт неизвестен","Новое","Дедлайн послезавтра"])
+assert.deepEqual(badges(cards()[1]),["Хакатон","Старт неизвестен"])
 select("#reset").onclick()
 assert.equal(select("#current").checked,false)
 assert.equal(cards().length,6)
@@ -141,6 +143,105 @@ harness({review:{...review,mode:"local",provider:null},events:[]})
 assert.equal(select("#review").children[0].textContent,"Локальный разбор")
 harness(undefined)
 assert.equal(cards()[0].className,"empty")
+const choose = (field,value) => {
+  select(field).value=value
+  select(field).oninput()
+}
+const check = (field,value) => {
+  select(field).checked=value
+  select(field).oninput()
+}
+const titles = () => cards().map(card=>child(card,"h2").children[0].textContent)
+const schedule = { events:[
+  {...event("Идёт",dates(2)), event_start:dates(-2),event_end:dates(3)},
+  {...event("Позже",null), kind:"Кейс-чемпионат", event_start:dates(5),event_end:dates(6)},
+  {...event("Сегодня",null), kind:"Олимпиада", event_start:dates(0),event_end:dates(0)},
+  {...event("Последний день",null), event_start:dates(-2),event_end:dates(0)},
+  {...event("Завтра",dates(0)), kind:"Соревнование",event_start:dates(1),event_end:dates(7)},
+  {...event("Старт был",null), event_start:dates(-2)},
+  {...event("Известен конец",dates(1)), event_end:dates(4)},
+  {...event("Дедлайн прошёл",dates(-1)),event_start:dates(2)},
+  {...event("Итоги",dates(1)),event_end:dates(-1)},
+  {...event("Запись закрыта",null),event_start:dates(4),registration_closed:true},
+  {...event("Завершено",null),event_status:"finished"},
+  {...event("Отмена",dates(0)),event_start:dates(1),event_status:"cancelled"},
+  {...event("Новость",null),kind:"Новость"},
+  {...event("Нет дат",null),kind:"Конкурс"},
+  {...event("Лекция",null),kind:"Лекция",event_start:dates(3)}
+]}
+assert.match(html, /id="order"[^>]*>\s*<option value="next"/)
+assert.match(html, /id="uncertain" checked/)
+harness(schedule)
+assert.equal(cards().length,schedule.events.length)
+assert.deepEqual(titles().slice(0,3),["Завтра","Лекция","Позже"])
+assert.ok(badges(cards()[0]).includes("Старт завтра"))
+assert.ok(!badges(cards()[titles().indexOf("Новость")]).includes("Старт неизвестен"))
+assert.equal(select("#upcoming").children.length,3)
+select("#contest-filter").onclick()
+assert.equal(select("#kind").value,"contests")
+assert.equal(select("#phase").value,"signup")
+assert.equal(select("#uncertain-filter").hidden,false)
+assert.deepEqual(titles(),["Завтра","Позже","Известен конец","Нет дат"])
+assert.match(select("#phase-hint").textContent,/2 из 4/)
+choose("#order","event_end")
+assert.deepEqual(titles(),["Известен конец","Позже","Завтра","Нет дат"])
+choose("#order","event_start")
+assert.deepEqual(titles(),["Завтра","Позже","Известен конец","Нет дат"])
+check("#uncertain",false)
+assert.deepEqual(titles(),["Завтра","Позже"])
+check("#current",true)
+assert.deepEqual(titles(),["Завтра"])
+check("#current",false)
+choose("#phase","upcoming")
+assert.deepEqual(titles(),["Завтра","Дедлайн прошёл","Запись закрыта","Позже"])
+choose("#order","next")
+choose("#phase","running")
+assert.deepEqual(titles(),["Сегодня","Последний день","Идёт"])
+assert.ok(badges(cards()[0]).includes("Старт сегодня"))
+assert.ok(badges(cards()[1]).includes("Идёт сейчас"))
+check("#uncertain",true)
+assert.deepEqual(titles().slice(3),["Известен конец","Старт был","Нет дат"])
+choose("#phase","unknown")
+assert.equal(select("#uncertain-filter").hidden,true)
+assert.deepEqual(titles(),["Известен конец","Старт был","Нет дат"])
+choose("#phase","finished")
+assert.deepEqual(titles(),["Итоги","Завершено"])
+tabs[2].onclick()
+assert.deepEqual(titles(),["Итоги","Завершено","Отмена"])
+assert.equal(select("#phase").hidden,true)
+tabs[0].onclick()
+assert.equal(select("#phase").hidden,false)
+harness(schedule, "#contests")
+assert.deepEqual(titles(),["Завтра","Позже","Известен конец","Нет дат"])
+choose("#kind","Хакатон")
+assert.deepEqual(titles(),["Известен конец"])
+select("#reset").onclick()
+assert.equal(select("#phase").value,"all")
+assert.equal(select("#uncertain").checked,true)
+assert.equal(select("#order").value,"next")
+assert.equal(cards().length,schedule.events.length)
+harness({ events:[
+  {...event("Через восемь дней",null),event_start:dates(8)},
+  event("Уточняется",null),
+  {...event("Через неделю",null),event_start:dates(7)},
+  {...event("Сегодня",null),event_start:dates(0)},
+  {...event("Завтра",null),event_start:dates(1)}
+]})
+choose("#phase","week")
+assert.deepEqual(titles(),["Завтра","Через неделю","Уточняется"])
+check("#uncertain",false)
+assert.deepEqual(titles(),["Завтра","Через неделю"])
+select("#reset").onclick()
+harness({ events:[
+  {...event("Уже идёт",null),event_status:"running",stage_start:dates(1),event_end:dates(8)},
+  {...event("Завершено",null),event_status:"running",stage_start:dates(-3),event_end:dates(-1)}
+]})
+assert.ok(badges(cards()[0]).includes("Идёт сейчас"))
+assert.ok(badges(cards()[1]).includes("Завершилось"))
+assert.equal(child(cards()[0],"dl").children[0].children[0].textContent,"Начало этапа")
+select("#contest-filter").onclick()
+assert.equal(cards()[0].className,"empty")
+select("#reset").onclick()
 console.log("Passed DOM simulation for sources, links, action, review, archive, date sorting, deadlines, people, search, type filters, demo and missing data.")
 
 if (process.argv[2]) {
@@ -160,4 +261,20 @@ if (process.argv[2]) {
     assert.deepEqual(values,[raw.accepted,raw.rejected,raw.duplicates,raw.fallback])
   }
   console.log("Checked published links and actions on", cards().length, "cards")
+  select("#contest-filter").onclick()
+  while (!select("#more").hidden) select("#more").onclick()
+  const contests = cards().filter(card=>card.tag==="article")
+  let undated = false
+  for (const card of contests) {
+    const labels = badges(card)
+    assert.ok(["Хакатон","Кейс-чемпионат","Соревнование","Конкурс","Олимпиада"].includes(labels[0]))
+    assert.ok(!labels.includes("Регистрация закрыта"))
+    if (labels.includes("Старт неизвестен")) undated = true
+    else {
+      assert.equal(undated,false)
+      assert.ok(labels[1].startsWith("Старт ") && labels[1]!=="Старт сегодня")
+    }
+  }
+  const unknown = contests.filter(card=>badges(card).includes("Старт неизвестен")).length
+  console.log("Competition shortlist:",contests.length-unknown,"upcoming,",unknown,"without known start")
 }

@@ -48,7 +48,11 @@ h1 { font-size: clamp(2.1rem, 4vw, 3.25rem); letter-spacing: -.055em; line-heigh
 #people button[aria-pressed=true] { color: white; background: var(--accent); border-color: var(--accent) }
 
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 30%); gap: 28px; align-items: start }
-.filters { display: grid; grid-template-columns: minmax(0, 2fr) minmax(180px, 1fr); gap: 9px }
+.filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 9px }
+.selectors { grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); margin-top: 9px; font-size: .9rem }
+#contest-filter { color: white; background: var(--accent); padding: 10px 16px; border-radius: 12px; font-size: .93rem; font-weight: 600 }
+#contest-filter:hover { background: #3432a5 }
+#phase-hint { color: var(--muted); font-size: .88rem; margin: -3px 0 15px }
 .query { position: relative; color: var(--muted) }
 .query svg { position: absolute; top: 50%; left: 15px; transform: translateY(-50%); pointer-events: none }
 .query input, .filters select {
@@ -64,10 +68,10 @@ h1 { font-size: clamp(2.1rem, 4vw, 3.25rem); letter-spacing: -.055em; line-heigh
 .query input::placeholder { color: var(--muted) }
 .filters select { text-overflow: ellipsis }
 .toolbar { padding: 14px 0; font-size: .875rem; flex-wrap: wrap }
-#current-filter { display: flex; align-items: center; gap: 7px; cursor: pointer; margin-right: 6px }
-#current { accent-color: var(--accent); margin: 0; width: 17px; height: 17px; cursor: pointer }
+.toolbar label { display: flex; align-items: center; gap: 7px; cursor: pointer; margin-right: 6px }
+.toolbar input { accent-color: var(--accent); margin: 0; width: 17px; height: 17px; cursor: pointer }
 #reset, #order { color: var(--accent); font-weight: 550 }
-#order { margin-left: auto; min-height: 28px }
+#count { margin-left: auto }
 #events { display: grid; gap: 16px }
 article, .empty, details, dialog {
   background: white;
@@ -79,6 +83,9 @@ article, .empty, details, dialog {
 article { padding: 23px 26px 18px }
 .meta, .tags, footer { flex-wrap: wrap; font-size: .83rem; color: var(--muted) }
 .kind { background: var(--tint); color: var(--accent); padding: 4px 10px; font-weight: 650; border-radius: 7px }
+.phase { padding: 4px 9px; border-radius: 7px; font-weight: 550; background: var(--paper) }
+.phase.upcoming { color: #136148; background: #e4f6ed }
+.phase.running { color: #1d5482; background: #e5f3ff }
 .expired { margin-left: auto; color: #a74b1d }
 .new, .soon { padding: 4px 9px; font-weight: 650; border-radius: 7px }
 .new { color: #146043; background: #e4f6ed }
@@ -161,12 +168,12 @@ dialog::backdrop { background: #10152a80 }
   #description { margin-top: 0 }
   #people { gap: 6px; margin-bottom: 16px }
   #people button { padding: 9px; font-size: .85rem }
-  .filters { grid-template-columns: 1fr }
+  .filters { grid-template-columns: minmax(0, 1fr) }
   .query { grid-column: 1 / -1 }
   .query input, .filters select { height: 44px }
   .toolbar { flex-wrap: wrap; font-size: .8rem; gap: 8px; padding: 10px 0 }
-  #current-filter { width: 100%; padding-block: 4px }
-  #count { font-size: inherit }
+  .toolbar label { width: 100%; padding-block: 4px }
+  #count { font-size: inherit; margin-left: 0 }
   article { padding: 17px }
   .meta, .tags, footer { font-size: .78rem; gap: 6px }
   footer a { width: 100%; margin-top: 6px }
