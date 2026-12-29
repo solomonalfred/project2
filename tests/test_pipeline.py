@@ -34,7 +34,7 @@ def valid_item():
 
 class PipelineTest(unittest.TestCase):
     def setUp(self):
-        env = patch.dict(os.environ, {"MISTRAL_API_KEY": "", "VK_TOKEN": "", "MISTRAL_LIMIT": "3"})
+        env = patch.dict(os.environ, {"OPENAI_KEY": "", "MISTRAL_API_KEY": "", "VK_TOKEN": "", "MISTRAL_LIMIT": "3"})
         env.start()
         self.addCleanup(env.stop)
         output = redirect_stdout(StringIO())
@@ -138,7 +138,7 @@ class PipelineTest(unittest.TestCase):
         again, _ = collect(sources, records, NOW, lambda s: ([], "HTTP 500"))
         self.assertEqual(data["events"], again["events"])
 
-    @patch("agents.ask_mistral")
+    @patch("agents.ask_editor")
     def test_cache(self, ask):
         os.environ["MISTRAL_API_KEY"] = "mock"
         ask.return_value = [{"id": 0, "events": [valid_item()]}]
@@ -150,7 +150,7 @@ class PipelineTest(unittest.TestCase):
         collect([SOURCE], {}, NOW, lambda s: ([stale], "ok"))
         self.assertEqual(ask.call_count, 2)  # Old posts still visible in the source are reviewed.
 
-    @patch("agents.ask_mistral", side_effect=TimeoutError)
+    @patch("agents.ask_editor", side_effect=TimeoutError)
     def test_network_failure(self, ask):
         os.environ["MISTRAL_API_KEY"] = "mock"
         data, records = collect([SOURCE], {}, NOW, reader)
@@ -170,7 +170,7 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(event["event_start"], "2026-12-21")
         self.assertEqual(event["url"], POST.url)
 
-    @patch("agents.ask_mistral")
+    @patch("agents.ask_editor")
     def test_empty_model_never_hides_post(self, ask):
         os.environ["MISTRAL_API_KEY"] = "mock"
         ask.return_value = [{"id": 0, "events": []}]
@@ -180,7 +180,7 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(data["validation"]["fallback"], 1)
         self.assertEqual(data["review"]["pending"], 1)
 
-    @patch("agents.ask_mistral")
+    @patch("agents.ask_editor")
     def test_batch_isolated_and_retried(self, ask):
         os.environ["MISTRAL_API_KEY"] = "mock"
         another = Post(POST.url + "7", TEXT + " Дополнение.", NOW.isoformat())
@@ -211,6 +211,22 @@ class PipelineTest(unittest.TestCase):
         self.assertNotIn("mock-credential", str((data, state, post.call_args.kwargs["json"])))
         self.assertEqual(data["events"][0]["action"], valid_item()["action"])
         self.assertEqual(data["review"]["checked"], 1)
+
+    @patch("agents.requests.post")
+    def test_openai_key_takes_precedence(self, post):
+        os.environ.update(OPENAI_KEY="openai-mock", MISTRAL_API_KEY="mistral-mock")
+        payload = {"posts": [{"id": 0, "events": [valid_item()]}]}
+        post.return_value.json.return_value = {"choices": [
+            {"message": {"content": json.dumps(payload)}, "finish_reason": "stop"}]}
+        data, state = collect([SOURCE], {}, NOW, reader)
+        post.assert_called_once()
+        self.assertEqual(post.call_args.args[0], "https://api.openai.com/v1/chat/completions")
+        self.assertEqual(post.call_args.kwargs["headers"]["Authorization"], "Bearer openai-mock")
+        self.assertFalse(post.call_args.kwargs["json"]["store"])
+        self.assertEqual(data["events"][0]["provider"], "OpenAI")
+        self.assertEqual(data["review"]["provider"], "OpenAI")
+        self.assertNotIn("openai-mock", str((data, state)))
+        self.assertNotIn("mistral-mock", str(post.call_args))
 
     @patch("agents.requests.post")
     def test_billing_error_does_not_retry_or_leak_data(self, post):

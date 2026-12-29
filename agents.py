@@ -1,4 +1,4 @@
-"""Classify every public post. Mistral may enrich a post, never hide it."""
+"""Classify every public post. The editor may enrich a post, never hide it."""
 import json
 import os
 import re
@@ -11,7 +11,8 @@ from rules import KINDS, classify, mentioned_dates
 from validation import check_copy
 
 DATES = ("registration_start", "registration_end", "event_start", "event_end")
-MODEL = os.getenv("MISTRAL_MODEL") or "mistral-small-latest"
+ENDPOINTS = {"OpenAI": "https://api.openai.com/v1/chat/completions",
+             "Mistral": "https://api.mistral.ai/v1/chat/completions"}
 REVIEW_VERSION = 2
 TYPES = (*KINDS, "Мероприятие", "Задача", "Вакансия", "Новость", "Запись", "Публикация",
          "Упоминание", "Обновление сайта", "Медиа")
@@ -74,14 +75,18 @@ def scout(source, post, day):
                 url=post.original_url or post.url, published_at=post.published_at, verified=False)
 
 
-def ask_mistral(posts, key):
-    body = {"model": MODEL, "temperature": 0, "max_tokens": 4000,
+def ask_editor(posts, key, provider, model):
+    body = {"model": model, "temperature": 0,
             "response_format": {"type": "json_object"},
             "messages": [{"role": "system", "content": PROMPT},
                          {"role": "user", "content": json.dumps({"posts": posts}, ensure_ascii=False)}]}
-    response = requests.post("https://api.mistral.ai/v1/chat/completions",
+    if provider == "OpenAI":
+        body.update(store=False, max_completion_tokens=4000)
+    else:
+        body.update(max_tokens=4000)
+    response = requests.post(ENDPOINTS[provider],
                              json=body, headers={"Authorization": "Bearer " + key},
-                             timeout=(5, 40), allow_redirects=False)
+                             timeout=(5, 80), allow_redirects=False)
     response.raise_for_status()
     choice = response.json()["choices"][0]
     if choice.get("finish_reason") == "length":
@@ -124,7 +129,7 @@ def verify(items, text, day, candidate):
 
 
 def error_code(response):
-    """Whitelist the provider's numeric error ID. Never log the body or request."""
+    """Whitelist known error codes. Never log the body or request."""
     if response is None:
         return None
     try:
@@ -133,6 +138,11 @@ def error_code(response):
         return None
     if isinstance(payload, dict):
         for part in (payload, payload.get("detail"), payload.get("error")):
+            if isinstance(part, dict) and part.get("code") in (
+                    "invalid_api_key", "insufficient_quota", "rate_limit_exceeded",
+                    "model_not_found", "unsupported_parameter", "billing_hard_limit_reached",
+                    "unsupported_country_region_territory", "account_deactivated"):
+                return part["code"]
             if isinstance(part, dict) and re.fullmatch(r"[1-9]\d{3}", str(part.get("code"))):
                 return int(part["code"])
     return None
@@ -142,8 +152,16 @@ class Editor:
     """Bounded, independent JSON batches. Retry failed records on the next run."""
 
     def __init__(self):
-        self.key = os.getenv("MISTRAL_API_KEY", "").strip()
-        self.limit = max(0, min(50, int(os.getenv("MISTRAL_LIMIT") or "12")))
+        self.key = os.getenv("OPENAI_KEY", "").strip()
+        if self.key:
+            self.provider = "OpenAI"
+            self.model = os.getenv("OPENAI_MODEL") or "gpt-4.1-mini"
+        else:
+            self.key = os.getenv("MISTRAL_API_KEY", "").strip()
+            self.provider = "Mistral" if self.key else None
+            self.model = os.getenv("MISTRAL_MODEL") or "mistral-small-latest"
+        limit = os.getenv("OPENAI_LIMIT" if self.provider == "OpenAI" else "MISTRAL_LIMIT")
+        self.limit = max(0, min(50, int(limit or "12")))
         self.calls = self.failures = self.checked = self.rejected = 0
 
     def review(self, queue):
@@ -159,14 +177,14 @@ class Editor:
                        "text": post.text[:9500]} for i, (post, day, card) in enumerate(batch)]
             self.calls += 1
             try:
-                reply = ask_mistral(inputs, self.key)
+                reply = ask_editor(inputs, self.key, self.provider, self.model)
                 if not isinstance(reply, list):
                     raise ValueError("Invalid batch")
             except (requests.RequestException, ValueError, TypeError, KeyError, IndexError, TimeoutError) as error:
                 self.failures += 1
                 response = getattr(error, "response", None)
                 code = getattr(response, "status_code", None)
-                print("Mistral:", code or type(error).__name__, "код", error_code(response),
+                print(f"{self.provider}:", code or type(error).__name__, "код", error_code(response),
                       "Локальный разбор сохранён.")
                 if code in (400, 401, 402, 403, 404, 429):
                     break
@@ -180,6 +198,8 @@ class Editor:
                     events = verify(matches[0]["events"], inputs[i]["text"], day, candidate)
                     if not all(e["verified"] for e in events):
                         raise ValueError("Missing events")
+                    for event in events:
+                        event["provider"] = self.provider
                     reviewed[post.url] = events
                     self.checked += 1
                 except (ValueError, KeyError, TypeError, AttributeError):
@@ -188,7 +208,7 @@ class Editor:
                 self.rejected += invalid
                 if invalid == len(batch):
                     self.failures += 1
-                print(f"Mistral: неполный ответ для {invalid} публикаций.")
+                print(f"{self.provider}: неполный ответ для {invalid} публикаций.")
         return reviewed
 
     def stats(self, queue_size, events):
@@ -197,5 +217,5 @@ class Editor:
             mode = "local"
         elif not self.limit:
             mode = "paused"
-        return dict(mode=mode, checked=self.checked, pending=queue_size - self.checked,
+        return dict(mode=mode, provider=self.provider, checked=self.checked, pending=queue_size - self.checked,
                     failed=self.failures, verified=sum(bool(e["verified"]) for e in events))

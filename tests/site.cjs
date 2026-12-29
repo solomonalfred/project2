@@ -117,6 +117,9 @@ assert.equal(other.children.length,1)
 assert.equal(other.children[0].href,site)
 assert.equal(select("#review").hidden,false)
 assert.equal(select("#review").children[0].textContent,"Проверка Mistral")
+const analysis = card => child(card,"footer").children[0].children[1].textContent
+assert.equal(analysis(first),"Разбор Mistral")
+assert.equal(analysis(cards()[1]),"Локальный разбор")
 assert.deepEqual(child(select("#review"),"dl").children.map(node=>node.children[1].textContent),["11","7","2","22"])
 assert.equal(select("#validation").hidden,false)
 assert.equal(select("#validation").children[0].textContent,"Проверка данных")
@@ -125,6 +128,17 @@ select("#query").value="резюме"
 select("#query").oninput()
 assert.equal(cards().length,1)
 select("#reset").onclick()
+harness({review:{...review,provider:"OpenAI"},events:[
+  {...event("Новая карточка",null),provider:"OpenAI"},
+  {...event("Прошлая карточка",null),provider:"Mistral"},
+  {...event("Неизвестный источник",null),provider:"<img>"},
+  {...event("Без проверки",null),provider:"OpenAI",verified:false}
+]})
+assert.equal(select("#review").children[0].textContent,"Проверка OpenAI")
+assert.equal(child(select("#review"),"dl").children[3].children[0].textContent,"Карточек от ИИ")
+assert.deepEqual(cards().map(analysis),["Разбор OpenAI","Разбор Mistral","Разбор ИИ","Локальный разбор"])
+harness({review:{...review,mode:"local",provider:null},events:[]})
+assert.equal(select("#review").children[0].textContent,"Локальный разбор")
 harness(undefined)
 assert.equal(cards()[0].className,"empty")
 console.log("Passed DOM simulation for sources, links, action, review, archive, date sorting, deadlines, people, search, type filters, demo and missing data.")

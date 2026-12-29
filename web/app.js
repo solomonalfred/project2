@@ -68,6 +68,11 @@ function relativeDay(day) {
   return ["Сегодня", "Завтра", "Послезавтра"][days];
 }
 
+// Earlier verified cards used Mistral and did not store the provider.
+function providerName(provider = "Mistral") {
+  return ["OpenAI", "Mistral"].includes(provider) ? provider : "ИИ";
+}
+
 function renderEvent(event, index) {
   const card = el("article");
   card.id = "event-" + index;
@@ -117,7 +122,8 @@ function renderEvent(event, index) {
   if (dates.childElementCount) card.append(dates);
   const footer = el("footer");
   const origin = el("div", "", "origin");
-  origin.append(el("strong", event.source || "Источник"), el("span", event.verified ? "Разбор Mistral" : "Локальный разбор"));
+  const analysis = event.verified ? "Разбор " + providerName(event.provider) : "Локальный разбор";
+  origin.append(el("strong", event.source || "Источник"), el("span", analysis));
   footer.append(origin, originalLink(event));
   card.append(footer);
   if (event.other_sources?.length) {
@@ -263,17 +269,18 @@ function showStats(box, heading, counts) {
 }
 const { review, validation } = data;
 if (review) {
+  const provider = providerName(review.provider);
   const labels = {
-    active: "Проверка Mistral",
-    error: "Ошибка проверки Mistral",
-    paused: "Проверка Mistral приостановлена",
+    active: "Проверка " + provider,
+    error: "Ошибка проверки " + provider,
+    paused: "Проверка " + provider + " приостановлена",
     local: "Локальный разбор"
   };
   showStats($("#review"), labels[review.mode] || "Обработка публикаций", [
     ["Проверено за запуск", review.checked],
     ["Ждут проверки", review.pending],
     ["Ошибок за запуск", review.failed],
-    ["Карточек от Mistral", review.verified]
+    ["Карточек от ИИ", review.verified]
   ]);
 }
 if (validation) {
@@ -281,7 +288,7 @@ if (validation) {
     ["Прошли проверку источника", validation.accepted],
     ["Отклонено публикаций", validation.rejected],
     ["Повторов", validation.duplicates],
-    ["Отклонено ответов Mistral", validation.fallback]
+    ["Отклонено ответов ИИ", validation.fallback]
   ]);
 }
 for (const source of sources) {

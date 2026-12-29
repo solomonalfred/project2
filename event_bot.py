@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from zoneinfo import ZoneInfo
 
-from agents import Editor, MODEL, REVIEW_VERSION, scout
+from agents import Editor, REVIEW_VERSION, scout
 from copywriting import fallback_action
 from feeds import Unavailable, fetch
 from validation import check_post, check_release
@@ -81,8 +81,9 @@ def collect(sources, records, now, reader=read_source):
                 old = records.get(post.url, {})
                 fingerprint = digest(post.text + "\n" + (post.kind or "") + "\n" + (post.original_url or ""))
                 same = old.get("digest") == fingerprint
-                if (same and old.get("reviewed") and old.get("model") == MODEL
-                        and old.get("version") == REVIEW_VERSION):
+                if (same and old.get("reviewed") and old.get("version") == REVIEW_VERSION
+                        and (not editor.provider or (old.get("provider"), old.get("model")) ==
+                             (editor.provider, editor.model))):
                     continue
                 day = reference_day(post, now)
                 card = scout(source, post, day)
@@ -91,7 +92,8 @@ def collect(sources, records, now, reader=read_source):
                 if source.get("page") == "watch":
                     card["published_at"] = old.get("changed_at") if same else now.isoformat()
                 # Public state stores the compact card and fingerprint, never the full post.
-                records[post.url] = dict(source_url=source["url"], digest=fingerprint, model=MODEL,
+                records[post.url] = dict(source_url=source["url"], digest=fingerprint, model=editor.model,
+                                         provider=editor.provider,
                                          version=REVIEW_VERSION, first_seen=first_seen,
                                          changed_at=old.get("changed_at", first_seen) if same else now.isoformat(),
                                          keep_until=day.isoformat(), reviewed=False, events=[card])
@@ -137,7 +139,7 @@ def collect(sources, records, now, reader=read_source):
                 main["other_sources"].append({"name": event["source"], "url": event["url"]})
     events = list(unique.values())
     stats = editor.stats(len(queue), events)
-    print("Mistral", stats)
+    print("Review", stats)
     validation["fallback"] = editor.rejected
     print("Проверка записей", validation)
     data = dict(updated_at=now.isoformat(), sources=status, events=events, review=stats, validation=validation)
@@ -169,7 +171,7 @@ def main():
         sys.exit("Все источники недоступны. Предыдущий выпуск сохранён.")
     render(data)
     if not any(e["verified"] for e in data["events"]):
-        print("Обработка по локальным правилам. Нет карточек Mistral.")
+        print("Обработка по локальным правилам. Нет карточек от ИИ.")
     STATE.parent.mkdir(exist_ok=True)
     tmp = STATE.with_suffix(".tmp")
     tmp.write_text(json.dumps(records, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")

@@ -38,6 +38,9 @@ jobs:
           fi
       - name: Collect and build
         env:
+          OPENAI_KEY: ${{ secrets.OPENAI_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          OPENAI_LIMIT: ${{ vars.OPENAI_LIMIT }}
           VK_TOKEN: ${{ secrets.VK_TOKEN }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           MISTRAL_MODEL: ${{ vars.MISTRAL_MODEL }}
