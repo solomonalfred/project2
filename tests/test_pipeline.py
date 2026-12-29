@@ -1,6 +1,8 @@
 import json
 import os
 import unittest
+
+import requests
 from contextlib import redirect_stdout
 from datetime import datetime
 from io import StringIO
@@ -196,6 +198,36 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(again["review"]["verified"], 2)
         self.assertEqual(again["review"]["pending"], 0)
         self.assertEqual(len(ask.call_args.args[0]), 1)
+
+    @patch("agents.requests.post")
+    def test_live_request_contract(self, post):
+        os.environ["MISTRAL_API_KEY"] = "mock-credential"
+        payload = {"posts": [{"id": 0, "events": [valid_item()]}]}
+        post.return_value.json.return_value = {"choices": [
+            {"message": {"content": json.dumps(payload)}, "finish_reason": "stop"}]}
+        data, state = collect([SOURCE], {}, NOW, reader)
+        self.assertEqual(post.call_args.args[0], "https://api.mistral.ai/v1/chat/completions")
+        self.assertEqual(post.call_args.kwargs["headers"]["Authorization"], "Bearer mock-credential")
+        self.assertNotIn("mock-credential", str((data, state, post.call_args.kwargs["json"])))
+        self.assertEqual(data["events"][0]["action"], valid_item()["action"])
+        self.assertEqual(data["review"]["checked"], 1)
+
+    @patch("agents.requests.post")
+    def test_billing_error_does_not_retry_or_leak_data(self, post):
+        os.environ["MISTRAL_API_KEY"] = "mock-credential"
+        response = requests.Response()
+        response.status_code = 402
+        response._content = b'{"detail":{"code":2308,"message":"private error text"}}'
+        post.side_effect = requests.HTTPError(response=response)
+        posts = [Post(f"{SOURCE['url']}/{i}", f"{TEXT} {i}") for i in range(1, 13)]
+        with redirect_stdout(StringIO()) as logs:
+            data, _ = collect([SOURCE], {}, NOW, lambda s: (posts, "ok"))
+        post.assert_called_once()
+        self.assertIn("2308", logs.getvalue())
+        self.assertNotIn("private error text", logs.getvalue())
+        self.assertEqual(len(data["events"]), 12)
+        self.assertEqual(data["review"]["pending"], 12)
+        self.assertEqual(data["review"]["mode"], "error")
 
     def test_identity_validation(self):
         for url in ["https://t.me/other/34", "javascript:void(0)", "https://t.me@fake.org/ai_msu/34"]:

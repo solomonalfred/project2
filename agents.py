@@ -123,6 +123,21 @@ def verify(items, text, day, candidate):
     return events
 
 
+def error_code(response):
+    """Whitelist the provider's numeric error ID. Never log the body or request."""
+    if response is None:
+        return None
+    try:
+        payload = response.json()
+    except ValueError:
+        return None
+    if isinstance(payload, dict):
+        for part in (payload, payload.get("detail"), payload.get("error")):
+            if isinstance(part, dict) and re.fullmatch(r"[1-9]\d{3}", str(part.get("code"))):
+                return int(part["code"])
+    return None
+
+
 class Editor:
     """Bounded, independent JSON batches. Retry failed records on the next run."""
 
@@ -149,9 +164,11 @@ class Editor:
                     raise ValueError("Invalid batch")
             except (requests.RequestException, ValueError, TypeError, KeyError, IndexError, TimeoutError) as error:
                 self.failures += 1
-                code = getattr(getattr(error, "response", None), "status_code", None)
-                print("Mistral:", code or type(error).__name__, "Локальный разбор сохранён.")
-                if code in (401, 403, 429):
+                response = getattr(error, "response", None)
+                code = getattr(response, "status_code", None)
+                print("Mistral:", code or type(error).__name__, "код", error_code(response),
+                      "Локальный разбор сохранён.")
+                if code in (400, 401, 402, 403, 404, 429):
                     break
                 continue
             invalid = 0
