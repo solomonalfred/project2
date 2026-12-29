@@ -2,6 +2,7 @@
 import json
 import logging
 import re
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from time import monotonic
 from urllib.parse import quote, urljoin, urlsplit
@@ -48,8 +49,6 @@ def _load(url):
 
 def _ch_entries(page):
     for card in page.select("article.event-card, article.champ-card, .new-vacancies-card, .nmp-card--vacancy"):
-        if "champ-card--archive" in card["class"] or card.select_one(".champ-card__chip--done"):
-            continue
         if "event-card" in card["class"]:
             name = _text(card.select_one(".event-card__title"))
             company, _, kind = _text(card.select_one(".event-card__subtitle")).partition("•")
@@ -63,9 +62,8 @@ def _ch_entries(page):
             kind = "Хакатон" if HACK.search(_text(card)) else "Кейс-чемпионат"
         else:
             name = _text(card.select_one("h3, h4"))
-            if not INTERN.search(_text(card)):
-                continue
-            company, kind = "", "Стажировка"
+            company = ""
+            kind = "Стажировка" if INTERN.search(_text(card)) else "Вакансия"
             link = card if card.name == "a" else card.select_one(".new-vacancies-card__content-link")
         if not name or not link or not link.get("href"):
             continue
@@ -73,15 +71,18 @@ def _ch_entries(page):
         if url.scheme != "https" or not url.hostname or url.username:
             continue
         address = CH + url.path if url.netloc == "changellenge.com" else url.geturl()
-        yield address, (name, kind.strip(), company.strip(), _text(card))
+        extra = _text(card)
+        if "champ-card--archive" in card["class"] or card.select_one(".champ-card__chip--done"):
+            extra = "Завершено. " + extra
+        yield address, (name, kind.strip(), company.strip(), extra)
 
 
 def _ch_post(url, data, load):
     name, kind, company, card = data
     page = load(url) if url.startswith(CH + "/") else None
-    if kind in ("Кейс-чемпионат", "Хакатон") and kind.lower() not in name.lower():
-        name, kind = f"{kind} · {name}", ""
     lines = [name, kind, company]
+    if card.startswith("Завершено. "):
+        lines.append("Завершено.")
     if page:
         dates = changellenge_dates(page)
         if dates.deadline:
@@ -104,7 +105,7 @@ def _ch_post(url, data, load):
         lines.append(_text(body)[:6000] or card)
     else:
         lines.append(card)
-    return Post(url, "\n".join(filter(None, lines)))
+    return Post(url, "\n".join(filter(None, lines)), kind=kind)
 
 
 def _props(page):
@@ -116,71 +117,75 @@ def _props(page):
     return json.loads(tag.string)["props"]["pageProps"]
 
 
+def _public(item):
+    status = item.get("status")
+    if isinstance(status, str) and status.lower() in {"draft", "unpublished", "private", "deleted", "hidden"}:
+        return False
+    return not item.get("is_private") and item.get("is_public", True) and item.get("is_published", True)
+
+
 def _ods_entries(section, data, today):
     if section == "tracks":
-        items = [item for group in data["courses"]["groups"]
-                 if group["title"].startswith("ODS Course Season") for item in group["courses"]]
+        items = (item for group in data["courses"]["groups"] if _public(group)
+                 for item in group.get("courses", []))
     elif section == "jobs":
         items = data["vacancies"]["vacancies"]
     else:
-        items = data["activePageData"]["events" if section == "events" else "competitions"]
+        feed = data["activePageData"]
+        items = feed[section] if section in feed else feed["competitions"]
     for item in items:
         slug = item.get("id" if section == "jobs" else "slug")
-        status = item.get("status")
-        if not slug or item.get("is_private") or not item.get("is_public", True):
+        title = item.get("title")
+        if not slug or not title or not _public(item):
             continue
-        title = item["title"]
-        hack = HACK.search(title) or item.get("subtype") == "hackathon"
         if section == "tracks":
-            last = moscow_date(item.get("end_dt") or item.get("start_dt"))
-            if not (item.get("is_published") and item.get("is_available")):
-                continue
-            if (last and last < today) or (not last and not item.get("is_announced")):
-                continue
-            kind, key = "Курс", "track"
+            kind, key = classify(title, today)["kind"] or "Курс", "track"
         elif section == "jobs":
-            if status != "Published" or not (item.get("type_of_employment") == "Internship" or INTERN.search(title)):
+            if item.get("status") != "Published":
                 continue
-            kind, key = "Стажировка", "vacancy"
+            internship = item.get("type_of_employment") == "Internship" or INTERN.search(title)
+            kind, key = "Стажировка" if internship else "Вакансия", "vacancy"
         elif section == "events":
-            if status in ("past", "cancelled"):
-                continue
-            kind, key = classify(title, today)["kind"] or "Митап", "event"
+            kind, key = classify(title, today)["kind"] or "Мероприятие", "event"
         else:
-            if not isinstance(status, dict) or status.get("is_finished") or not status.get("is_registration_available"):
-                continue
-            if section == "tasks" and not hack and not re.search(r"contest|challenge|\bcup\b|соревнован|конкурс|чемпионат", title, re.I):
-                continue
-            kind, key = "Соревнование по ML", "competition"
+            kind, key = "Задача" if section == "tasks" else "Соревнование", "competition"
+        if HACK.search(title) or item.get("subtype") == "hackathon":
+            kind = "Хакатон"
         url = f"{ODS}/{section}/" + quote(str(slug), safe="")
-        yield url, (item, "Хакатон" if hack else kind, key)
+        yield url, (item, kind, key)
 
 
 def _ods_post(url, data, load):
     item, kind, key = data
-    page = load(url)
-    details = _props(page).get(key) or {}
+    details = _props(load(url)).get(key) or {}
+    if not _public(details) or (key == "vacancy" and details.get("status", "Published") != "Published"):
+        return None
     form = details.get("registration") or {}
-    if form.get("is_limit_exceed") or form.get("is_completed"):
-        return None
-    if key == "track" and page and not form:
-        return None
-    if key == "vacancy" and details.get("status", "Published") != "Published":
-        return None
     hub = (item.get("related_hubs") or [{}])[0]
     company = details.get("company_name") or (details.get("group") or {}).get("title") or hub.get("title") or "ODS"
     lines = [item["title"], kind, company]
+    status = item.get("status")
+    if status == "cancelled":
+        lines.append("Мероприятие отменено.")
+    elif status == "past" or (isinstance(status, dict) and status.get("is_finished")):
+        lines.append("Завершено.")
+    if (form.get("is_limit_exceed") or form.get("is_completed")
+            or isinstance(status, dict) and status.get("is_registration_available") is False):
+        lines.append("Регистрация закрыта.")
     dates = item.get("dates") or {}
     for label, field in (("Дата проведения", item.get("start_dt") or dates.get("start_date")),
                          ("Окончание мероприятия", item.get("end_dt") or dates.get("final_date")),
                          ("Начало регистрации", form.get("start_dt") or dates.get("registration_start_date")),
                          ("Регистрация до", form.get("end_dt") or dates.get("registration_end_date"))):
         if field:
-            lines.append(f"{label} {moscow_date(field)}")
+            try:
+                lines.append(f"{label} {moscow_date(field)}")
+            except (TypeError, ValueError):
+                logging.warning("Invalid date for %s", urlsplit(url).path)
     fields = [form.get("description"), item.get("description"), details.get("description"), details.get("working_conditions")]
     fields += [b.get("content") for b in details.get("content") or [] if isinstance(b, dict)]
     lines.extend(_text(BeautifulSoup(s, "html.parser")) for s in fields if isinstance(s, str))
-    return Post(url, "\n".join(dict.fromkeys(lines))[:9000])
+    return Post(url, "\n".join(dict.fromkeys(lines))[:9000], kind=kind)
 
 
 def catalog_posts(source):
@@ -188,7 +193,6 @@ def catalog_posts(source):
     today = datetime.now(ZoneInfo("Europe/Moscow")).date()
     ods = source["page"] == "ods"
     entries = {}
-    posts = []
     errors = (requests.RequestException, ValueError, KeyError, TypeError, AttributeError)
 
     def load(url):
@@ -209,11 +213,17 @@ def catalog_posts(source):
             entries.update(_ods_entries(section, _props(page), today) if ods else _ch_entries(page))
         except errors as error:
             logging.warning("Catalog %s: %s", section, type(error).__name__)
-    for url, data in entries.items():
+
+    def collect_card(entry):
+        url, data = entry
         try:
-            post = (_ods_post if ods else _ch_post)(url, data, load)
-            if post:
-                posts.append(post)
+            return (_ods_post if ods else _ch_post)(url, data, load)
         except errors as error:
+            # The index is usable when the detail page changes its layout.
             logging.warning("Card %s: %s", urlsplit(url).path, type(error).__name__)
-    return posts
+            title = data[0]["title"] if ods else data[0]
+            return Post(url, title, kind=data[1])
+
+    # The deadline restricts detail requests only. Keep every public index card.
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        return [post for post in pool.map(collect_card, entries.items()) if post is not None]

@@ -5,7 +5,7 @@ import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from html.parser import HTMLParser
-from urllib.parse import quote, urlencode, urlsplit
+from urllib.parse import quote, urlencode, urljoin, urlsplit
 from urllib.request import Request, urlopen
 
 
@@ -13,7 +13,10 @@ from urllib.request import Request, urlopen
 class Post:
     url: str
     text: str
-    published_at: str = None
+    published_at: str | None = None
+    kind: str | None = None
+    # Keep a stable record key even when several cards point to the same original.
+    original_url: str | None = None
 
 
 class Unavailable(Exception):
@@ -103,11 +106,15 @@ def page_posts(source, html):
                 continue
             deadline = re.search(r"до\s+(\d\d\.\d\d\.20\d\d)", end.get_text(" ", strip=True))
             if deadline:
-                entries.append((number.get_text(strip=True), name.get_text(" ", strip=True), deadline[1]))
+                announcement = next((a for a in row.select("a[href]") if "Извещение" in a.get_text()), None)
+                link = urljoin(url, announcement["href"]) if announcement else url
+                if urlsplit(link)[:2] != urlsplit(url)[:2]:
+                    link = url
+                entries.append((number.get_text(strip=True), name.get_text(" ", strip=True), deadline[1], link))
         if not entries:
-            entries = re.findall(r"\b(\d{3,6})\s+(Конкурс.{8,900}?)\s+до\s+(\d\d\.\d\d\.20\d\d)", text, re.I)
-        return [Post(f"{url}#grant-{number}", f"РНФ №{number} · {name}\nПриём заявок до {deadline}")
-                for number, name, deadline in entries]
+            entries = [(*fields, url) for fields in re.findall(r"\b(\d{3,6})\s+(Конкурс.{8,900}?)\s+до\s+(\d\d\.\d\d\.20\d\d)", text, re.I)]
+        return [Post(f"{url}#grant-{number}", f"РНФ №{number} · {name}\nПриём заявок до {deadline}", original_url=link)
+                for number, name, deadline, link in entries]
     return [Post(url, text)]
 
 
@@ -132,14 +139,13 @@ def vk_widget(group_id):
                 continue
             body = card.select_one(".wall_post_text")
             stamp = card.select_one(".rel_date[data-date]")
-            if not body or not stamp or not stamp["data-date"].isdigit():
+            if not stamp or not stamp["data-date"].isdigit():
                 continue
-            for br in body.select("br"):
+            for br in body.select("br") if body else []:
                 br.replace_with("\n")
-            text = body.get_text().strip().replace("\xa0", " ")
-            if text:
-                published = datetime.fromtimestamp(int(stamp["data-date"]), timezone.utc)
-                posts.append(Post("https://vk.ru/wall" + post_id, text, published.isoformat()))
+            text = body.get_text().strip().replace("\xa0", " ") if body else ""
+            published = datetime.fromtimestamp(int(stamp["data-date"]), timezone.utc)
+            posts.append(Post("https://vk.ru/wall" + post_id, text, published.isoformat()))
         if posts:
             return posts
     raise Unavailable("Виджет VK не вернул публикаций")
@@ -163,7 +169,7 @@ def split_digest(post):
     parts = re.split(r"(?m)^[ \t]*\d\ufe0f?\u20e3", post.text)
     if len(parts) < 3:
         return [post]
-    return [Post(f"{post.url}#item-{index}", part.strip(), post.published_at)
+    return [Post(f"{post.url}#item-{index}", part.strip(), post.published_at, original_url=post.url)
             for index, part in enumerate(parts[1:], 1) if part.strip()]
 
 
@@ -198,7 +204,11 @@ def fetch(source):
                 posts = vk_widget(source["group_id"])
     else:
         posts = page_posts(source, download(quote(source["url"], safe=":/?=&%")))
-    posts = [p for p in posts if p.text.strip()]
+    # A post may be just a photo or video. Link to it without making up a description.
+    for post in posts:
+        if not post.text.strip() and post.published_at:
+            post.kind = "Медиа"
+    posts = [p for p in posts if p.text.strip() or p.kind == "Медиа"]
     if not posts:
         raise Unavailable("Нет доступных публикаций")
     return posts

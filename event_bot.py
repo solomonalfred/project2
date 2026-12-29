@@ -6,12 +6,15 @@ import shutil
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
+from itertools import zip_longest
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from zoneinfo import ZoneInfo
 
-from agents import Editor, MODEL, scout
+from agents import Editor, MODEL, REVIEW_VERSION, scout
+from copywriting import fallback_action
 from feeds import Unavailable, fetch
+from validation import check_post, check_release
 
 ROOT = Path(__file__).resolve().parent
 MOSCOW = ZoneInfo("Europe/Moscow")
@@ -48,70 +51,98 @@ def collect(sources, records, now, reader=read_source):
     status, queue = [], []
     allowed = {s["url"] for s in sources}
     cutoff = (now.date() - timedelta(days=120)).isoformat()
-    records = {url: row for url, row in records.items()
-               if row["source_url"] in allowed and row["keep_until"] >= cutoff}
+    records = {url: row for url, row in records.items() if row["source_url"] in allowed}
+    seen = set()
+    validation = dict(accepted=0, rejected=0, duplicates=0, fallback=0)
     with ThreadPoolExecutor(max_workers=4) as pool:
         for source, (posts, message) in zip(sources, pool.map(reader, sources)):
+            valid = []
+            for post in posts:
+                try:
+                    check_post(source, post)
+                    valid.append(post)
+                except (ValueError, TypeError, OverflowError):
+                    validation["rejected"] += 1
+            if posts and not valid:
+                message = "Все записи не прошли проверку"
+            posts = valid
+            validation["accepted"] += len(posts)
             status.append(dict(name=source["name"], url=source["url"], status=message, count=len(posts)))
             print(source["name"], message, len(posts))
             if message == "ok" and source.get("page") == "grants":
-                # RSCF lists only open calls. Discard entries removed from a complete listing.
                 active = {p.url for p in posts}
                 records = {url: row for url, row in records.items()
                            if row["source_url"] != source["url"] or url in active}
             for post in posts:
+                if post.url in seen:
+                    validation["duplicates"] += 1
+                    continue
+                seen.add(post.url)
+                old = records.get(post.url, {})
+                fingerprint = digest(post.text + "\n" + (post.kind or "") + "\n" + (post.original_url or ""))
+                same = old.get("digest") == fingerprint
+                if (same and old.get("reviewed") and old.get("model") == MODEL
+                        and old.get("version") == REVIEW_VERSION):
+                    continue
                 day = reference_day(post, now)
-                fingerprint = digest(post.text)
-                row = records.get(post.url)
-                same = bool(row and row["digest"] == fingerprint)
-                page = source.get("page")
-                if page == "watch":
-                    if not row:
-                        records[post.url] = dict(source_url=source["url"], digest=fingerprint,
-                                                 events=[], reviewed=True, keep_until=now.date().isoformat())
-                        continue
-                    if same:
-                        continue
-                if same and row["reviewed"] and row.get("model") == MODEL:
-                    continue
-                candidate = scout(source, post, day)
-                if not candidate:
-                    records.pop(post.url, None)
-                    continue
-                if max([day.isoformat()] + [candidate[k] for k in ("registration_end", "event_start", "event_end")
-                                            if candidate[k]]) < cutoff:
-                    continue
-                if page == "watch":
-                    candidate["published_at"] = now.isoformat()
-                priority = (bool(candidate["people"]), day, not same)
-                queue.append((priority, source, post, day, candidate, fingerprint))
+                card = scout(source, post, day)
+                first_seen = old.get("first_seen") or now.isoformat()
+                card["first_seen"] = first_seen
+                if source.get("page") == "watch":
+                    card["published_at"] = old.get("changed_at") if same else now.isoformat()
+                # Public state stores the compact card and fingerprint, never the full post.
+                records[post.url] = dict(source_url=source["url"], digest=fingerprint, model=MODEL,
+                                         version=REVIEW_VERSION, first_seen=first_seen,
+                                         changed_at=old.get("changed_at", first_seen) if same else now.isoformat(),
+                                         keep_until=day.isoformat(), reviewed=False, events=[card])
+                if post.text.strip():
+                    queue.append((post, day, card))
 
-    for _, source, post, day, candidate, fingerprint in sorted(queue, key=lambda x: x[0], reverse=True):
-        if source.get("page") == "watch":
-            events, reviewed = [candidate], True
-        else:
-            events, reviewed = editor.review(candidate, post, day)
-        last = max([day.isoformat()] + [e[key] for e in events for key in
-                                        ("registration_end", "event_start", "event_end") if e[key]])
-        previous = records.get(post.url, {})
-        first_seen = previous.get("first_seen") or now.isoformat()
+    # Process new posts promptly, then work through the outstanding posts from each source in turn.
+    groups = {}
+    for entry in sorted(queue, key=lambda x: x[1], reverse=True):
+        groups.setdefault(entry[2]["source"], []).append(entry)
+    queue = [entry for row in zip_longest(*groups.values()) for entry in row if entry is not None]
+    reviewed = editor.review(queue)
+    for url, events in reviewed.items():
+        first_seen = records[url]["first_seen"]
         for event in events:
             event["first_seen"] = first_seen
-        records[post.url] = dict(source_url=source["url"], digest=fingerprint, model=MODEL, first_seen=first_seen,
-                                 keep_until=last, reviewed=reviewed, events=events)
+        records[url].update(events=events, reviewed=True)
 
+    for url in seen:
+        row = records[url]
+        last = [e[k] for e in row["events"] for k in ("registration_end", "event_start", "event_end") if e.get(k)]
+        row["keep_until"] = max([row["keep_until"], *last])
+    # Never discard posts that still appear in a live source, including static reference pages.
+    records = {url: row for url, row in records.items() if url in seen or row["keep_until"] >= cutoff}
     unique = {}
-    for row in records.values():
-        if row["keep_until"] < cutoff:
-            continue
-        for event in row["events"]:
-            # Exact reposts only. Different events in one digest keep separate cards.
-            key = (row["digest"], event["title"].casefold())
-            if key in unique:
-                event = dict(event, people=sorted(set(event["people"] + unique[key]["people"])))
-            unique[key] = event
-    return dict(updated_at=now.isoformat(), sources=status, events=list(unique.values())), records
-
+    for url, row in records.items():
+        for i, event in enumerate(row["events"]):
+            # Also upgrade older entries that have left the public preview since the last run.
+            event.pop("topics", None)
+            event["kind"] = event.get("kind") or "Публикация"
+            if not event.get("action"):
+                event["action"] = fallback_action(event["title"], event["kind"], event["people"],
+                                                  event.get("registration_end"))
+            # Group only exact copies and preserve a link to each original. A media-only post is unique.
+            key = (url if event["kind"] == "Медиа" else row["digest"], i)
+            if key not in unique:
+                unique[key] = dict(event, other_sources=[])
+                continue
+            validation["duplicates"] += 1
+            main = unique[key]
+            main["people"] = sorted(set(event["people"] + main["people"]))
+            if event["url"] != main["url"]:
+                main["other_sources"].append({"name": event["source"], "url": event["url"]})
+    events = list(unique.values())
+    stats = editor.stats(len(queue), events)
+    print("Mistral", stats)
+    validation["fallback"] = editor.rejected
+    print("Проверка записей", validation)
+    data = dict(updated_at=now.isoformat(), sources=status, events=events, review=stats, validation=validation)
+    check_release(data)
+    return data, records
 
 def render(data, output=OUTPUT):
     output.mkdir(parents=True, exist_ok=True)

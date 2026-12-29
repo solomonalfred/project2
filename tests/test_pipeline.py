@@ -23,6 +23,13 @@ def reader(source):
     return [POST], "ok"
 
 
+def valid_item():
+    return dict(kind="Хакатон", title="Хакатон по ML", summary="Хакатон пройдёт в декабре.",
+                action="Проверьте сроки приёма заявок.", evidence={
+                    "title": "Хакатон по ML", "summary": "21 декабря пройдёт хакатон",
+                    "action": "Приём заявок с 1 по 14 декабря"})
+
+
 class PipelineTest(unittest.TestCase):
     def setUp(self):
         env = patch.dict(os.environ, {"MISTRAL_API_KEY": "", "VK_TOKEN": "", "MISTRAL_LIMIT": "3"})
@@ -110,13 +117,15 @@ class PipelineTest(unittest.TestCase):
         records = {}
         for index, value in enumerate(["Курс", "Регистрация закрыта", "Регистрация открыта"]):
             data, records = collect([source], records, NOW, lambda s: ([Post(s["url"], value)], "ok"))
-            self.assertEqual(len(data["events"]), int(index > 0))
+            self.assertEqual(len(data["events"]), 1)
 
     def test_people(self):
         card = scout(SOURCE, Post(POST.url, "Разговор с Иваном Оселедцем"), NOW.date())
         self.assertEqual(card["people"], ["Иван Оселедец"])
         self.assertEqual(verify([], "", NOW.date(), card), [card])
-        self.assertIsNone(scout(SOURCE, Post(POST.url, "Лекция по истории Рима"), NOW.date()))
+        outside = scout(SOURCE, Post(POST.url, "Лекция по истории Рима"), NOW.date())
+        self.assertEqual(outside["kind"], "Лекция")
+        self.assertNotIn("topics", outside)
 
     def test_dedup_and_outage(self):
         other = dict(name="Другой", url="https://t.me/other")
@@ -130,14 +139,14 @@ class PipelineTest(unittest.TestCase):
     @patch("agents.ask_mistral")
     def test_cache(self, ask):
         os.environ["MISTRAL_API_KEY"] = "mock"
-        ask.return_value = []
+        ask.return_value = [{"id": 0, "events": [valid_item()]}]
         data, records = collect([SOURCE], {}, NOW, reader)
-        self.assertFalse(data["events"])
+        self.assertTrue(data["events"][0]["verified"])
         collect([SOURCE], records, NOW, reader)
         ask.assert_called_once()
         stale = Post(POST.url, "Хакатон ML", "2024-12-01T12:00:00+03:00")
         collect([SOURCE], {}, NOW, lambda s: ([stale], "ok"))
-        ask.assert_called_once()
+        self.assertEqual(ask.call_count, 2)  # Old posts still visible in the source are reviewed.
 
     @patch("agents.ask_mistral", side_effect=TimeoutError)
     def test_network_failure(self, ask):
@@ -148,9 +157,9 @@ class PipelineTest(unittest.TestCase):
 
     def test_evidence(self):
         candidate = scout(SOURCE, POST, NOW.date())
-        item = dict(candidate, url="javascript:alert(1)", registration_end="2026-12-21",
+        item = dict(valid_item(), url="javascript:alert(1)", registration_end="2026-12-21",
                     registration_start="2026-12-30", event_start="2026-12-21",
-                    evidence={"registration_end": "21 декабря пройдёт хакатон",
+                    evidence={**valid_item()["evidence"], "registration_end": "21 декабря пройдёт хакатон",
                               "registration_start": "30 декабря", "event_start": "21 декабря пройдёт хакатон"})
         event, = verify([item], TEXT, NOW.date(), candidate)
         self.assertTrue(event["verified"])
@@ -158,6 +167,48 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(event["registration_start"], "2026-12-01")
         self.assertEqual(event["event_start"], "2026-12-21")
         self.assertEqual(event["url"], POST.url)
+
+    @patch("agents.ask_mistral")
+    def test_empty_model_never_hides_post(self, ask):
+        os.environ["MISTRAL_API_KEY"] = "mock"
+        ask.return_value = [{"id": 0, "events": []}]
+        data, records = collect([SOURCE], {}, NOW, reader)
+        self.assertEqual(len(data["events"]), 1)
+        self.assertFalse(records[POST.url]["reviewed"])
+        self.assertEqual(data["validation"]["fallback"], 1)
+        self.assertEqual(data["review"]["pending"], 1)
+
+    @patch("agents.ask_mistral")
+    def test_batch_isolated_and_retried(self, ask):
+        os.environ["MISTRAL_API_KEY"] = "mock"
+        another = Post(POST.url + "7", TEXT + " Дополнение.", NOW.isoformat())
+        invalid = dict(valid_item(), action="Отправьте паспорт и резюме.")
+        ask.side_effect = [[{"id": 1, "events": [invalid]}, {"id": 0, "events": [valid_item()]}],
+                           [{"id": 0, "events": [valid_item()]}]]
+        def read(source):
+            return [POST, another], "ok"
+        data, records = collect([SOURCE], {}, NOW, read)
+        self.assertEqual(data["review"]["checked"], 1)
+        self.assertTrue(records[POST.url]["reviewed"])
+        self.assertFalse(records[another.url]["reviewed"])
+        self.assertNotIn("паспорт", str(data))
+        again, _ = collect([SOURCE], records, NOW, read)
+        self.assertEqual(again["review"]["verified"], 2)
+        self.assertEqual(again["review"]["pending"], 0)
+        self.assertEqual(len(ask.call_args.args[0]), 1)
+
+    def test_identity_validation(self):
+        for url in ["https://t.me/other/34", "javascript:void(0)", "https://t.me@fake.org/ai_msu/34"]:
+            data, _ = collect([SOURCE], {}, NOW, lambda s: ([Post(url, TEXT)], "ok"))
+            self.assertFalse(data["events"])
+            self.assertEqual(data["validation"]["rejected"], 1)
+
+    def test_all_topics_and_media_are_visible(self):
+        posts = [Post(POST.url, "Завтра в саду прозвучит музыка."),
+                 Post(POST.url+"2", "", NOW.isoformat(), kind="Медиа")]
+        data, _ = collect([SOURCE], {}, NOW, lambda s: (posts, "ok"))
+        self.assertEqual({e["kind"] for e in data["events"]}, {"Публикация", "Медиа"})
+        self.assertTrue(all(e["title"] and e["action"] for e in data["events"]))
 
     def test_render(self):
         with TemporaryDirectory() as output:

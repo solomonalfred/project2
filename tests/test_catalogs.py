@@ -43,11 +43,16 @@ class CatalogTest(unittest.TestCase):
         <span class="char-description">1 ноября 2027</span></div></div>
         """)
         load.side_effect = lambda url: cup if url.endswith("/cup/") else page
-        result = {p.url: p.text for p in catalog_posts({"page": "changellenge"})}
-        self.assertEqual(set(result), {CH + "/cup/", CH + "/job/", "https://example.org/form?id=1"})
+        posts = {p.url: p for p in catalog_posts({"page": "changellenge"})}
+        result = {url: post.text for url, post in posts.items()}
+        self.assertEqual(set(result), {CH + "/cup/", CH + "/old/", CH + "/job/", CH + "/other/",
+                                       "https://example.org/form?id=1"})
+        self.assertIn("Завершено", result[CH + "/old/"])
+        self.assertEqual(posts[CH + "/other/"].kind, "Вакансия")
+        self.assertEqual(posts[CH + "/job/"].kind, "Стажировка")
         self.assertTrue(all(call.args[0].startswith(CH + "/") for call in load.call_args_list))
         card = classify(result[CH + "/cup/"], date(2027, 11, 1))
-        self.assertEqual(card["kind"], "Кейс-чемпионат")
+        self.assertEqual(posts[CH + "/cup/"].kind, "Кейс-чемпионат")
         self.assertEqual(card["registration_start"], "2027-11-01")
         self.assertEqual(card["registration_end"], "2027-11-08")
         self.assertEqual(card["event_start"], "2027-11-09")
@@ -83,10 +88,51 @@ class CatalogTest(unittest.TestCase):
         load.side_effect = download
         with self.assertLogs(level="WARNING"):
             result = {p.url.removeprefix(ODS): p.text for p in catalog_posts({"page": "ods"})}
-        self.assertEqual(set(result), {"/competitions/cup", "/events/a", "/tracks/ml", "/jobs/1"})
+        self.assertEqual(set(result), {"/competitions/cup", "/competitions/closed", "/events/a",
+                                       "/tracks/ml", "/tracks/full", "/jobs/1"})
+        self.assertIn("Регистрация закрыта", result["/tracks/full"])
+        self.assertIn("Завершено", result["/competitions/closed"])
         card = classify(result["/competitions/cup"], date(2027, 1, 1))
         self.assertEqual(card["registration_end"], "2027-03-01")
         self.assertEqual(card["event_start"], "2027-03-11")
         self.assertEqual(card["event_end"], "2027-03-12")
         self.assertIn("Оселедец", result["/events/a"])
         self.assertIn("Сбер", result["/jobs/1"])
+
+
+    @patch("catalogs._load")
+    def test_public_items_without_keywords_or_open_registration(self, load):
+        pages = {
+            "/competitions": {"activePageData": {"competitions": []}},
+            "/events": {"activePageData": {"events": [
+                {"slug": "yesterday", "title": "Встреча", "status": "past"},
+                {"slug": "hidden", "title": "Скрытое", "is_public": False}]}},
+            "/tasks": {"activePageData": {"competitions": [
+                {"slug": "chess", "title": "Шахматы", "status": {"is_registration_available": False}},
+                {"slug": "secret", "title": "Закрытое", "is_private": True}]}},
+            "/tracks": {"courses": {"groups": [
+                {"title": "Другие материалы", "courses": [
+                    {"slug": "history", "title": "История", "is_published": True, "is_available": False},
+                    {"slug": "draft", "title": "Черновик", "is_published": False}]}]}},
+            "/jobs": {"vacancies": {"vacancies": [
+                {"id": 8, "status": "Published", "title": "Менеджер"},
+                {"id": 9, "status": "Draft", "title": "Черновик"},
+                {"id": 10, "status": "Published", "title": "Скрытая вакансия"}]}},
+            "/jobs/10": {"vacancy": {"is_private": True}},
+        }
+
+        def download(url):
+            path = url.removeprefix(ODS)
+            if path not in pages:
+                raise requests.Timeout()
+            return next_page(pages[path])
+
+        load.side_effect = download
+        with self.assertLogs(level="WARNING"):
+            posts = {p.url.removeprefix(ODS): p for p in catalog_posts({"page": "ods"})}
+        self.assertEqual(set(posts), {"/jobs/8", "/tasks/chess", "/tracks/history", "/events/yesterday"})
+        self.assertEqual(posts["/jobs/8"].kind, "Вакансия")
+        self.assertEqual(posts["/tasks/chess"].kind, "Задача")
+        self.assertEqual(posts["/tracks/history"].kind, "Курс")
+        self.assertIn("Регистрация закрыта", posts["/tasks/chess"].text)
+        self.assertIn("Завершено", posts["/events/yesterday"].text)

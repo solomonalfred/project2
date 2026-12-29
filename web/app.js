@@ -32,6 +32,24 @@ function sourceLink(text, url) {
   return link;
 }
 
+function originalLink(event) {
+  const link = sourceLink("", event.url);
+  if (!link.href) return el("span", "Оригинал недоступен");
+  const host = new URL(link.href).hostname;
+  const isPost = /(^|\.)(t\.me|telegram\.me|vk\.ru|vk\.com)$/.test(host);
+  link.textContent = isPost ? "Открыть пост ↗" : "Открыть оригинал ↗";
+  link.setAttribute("aria-label", link.textContent.slice(0, -2) + " «" + event.title + "»");
+  return link;
+}
+
+function nextStep(event) {
+  if (event.registration_end && event.registration_end < today) {
+    return "Приём заявок завершён. Проверьте в оригинале, доступна ли запись или повторный набор.";
+  }
+  if (archived(event)) return "Проверьте, опубликовал ли организатор запись или материалы.";
+  return event.action || "Прочитайте публикацию в источнике.";
+}
+
 function formatDay(value) {
   return value && Number.isFinite(Date.parse(value)) ? calendarDay.format(new Date(value)) : "Нет даты";
 }
@@ -55,7 +73,7 @@ function renderEvent(event, index) {
   card.id = "event-" + index;
   card.tabIndex = -1;
   const meta = el("div", "", "meta");
-  meta.append(el("span", event.kind || "Упоминание", "kind"));
+  meta.append(el("span", event.kind || (event.people.length ? "Упоминание" : "Публикация"), "kind"));
   const age = Date.now() - Date.parse(event.first_seen);
   if (age >= 0 && age < 86400000 && !archived(event)) {
     const badge = el("span", "Новое", "new");
@@ -73,10 +91,15 @@ function renderEvent(event, index) {
   card.append(meta, heading);
   if (event.summary && event.summary !== event.title) card.append(el("p", event.summary));
 
-  const tags = el("div", "", "tags");
-  for (const name of event.people) tags.append(el("span", name, "name"));
-  for (const topic of event.topics) tags.append(el("span", topic));
-  if (tags.childElementCount) card.append(tags);
+  const action = el("div", "", "action");
+  action.append(el("strong", "Что сделать"), el("p", nextStep(event)));
+  card.append(action);
+
+  if (event.people.length) {
+    const tags = el("div", "", "tags");
+    for (const name of event.people) tags.append(el("span", name));
+    card.append(tags);
+  }
 
   const dates = el("dl");
   for (const [field, label] of [
@@ -85,17 +108,30 @@ function renderEvent(event, index) {
     ["event_start", "Начало события"],
     ["event_end", "Окончание события"]
   ]) {
-    if (field === "event_end" && !event[field]) continue;
     const date = event[field];
+    if (!date) continue;
     const item = el("div");
-    item.append(el("dt", label), el("dd", date ? formatDay(date) : "Не указано", date ? "" : "unknown"));
+    item.append(el("dt", label), el("dd", formatDay(date)));
     dates.append(item);
   }
-  if (event.kind || event.registration_start || event.registration_end || event.event_start || event.event_end) card.append(dates);
+  if (dates.childElementCount) card.append(dates);
   const footer = el("footer");
-  footer.append(el("span", event.verified ? "Разбор Mistral" : "По ключевым словам"));
-  footer.append(sourceLink((event.source || "Источник") + " ↗", event.url));
+  const origin = el("div", "", "origin");
+  origin.append(el("strong", event.source || "Источник"), el("span", event.verified ? "Разбор Mistral" : "Локальный разбор"));
+  footer.append(origin, originalLink(event));
   card.append(footer);
+  if (event.other_sources?.length) {
+    const extra = el("div", "", "extra-sources");
+    for (const source of event.other_sources) {
+      const link = sourceLink(source.name + " ↗", source.url);
+      if (link.href) extra.append(link);
+    }
+    if (extra.childElementCount) {
+      const row = el("div", "", "also");
+      row.append(el("span", "Также в"), extra);
+      card.append(row);
+    }
+  }
   return card;
 }
 
@@ -125,28 +161,32 @@ function deadlines(items) {
 }
 
 const normalize = text => text.toLowerCase().replaceAll("ё", "е");
-const byDate = field => (a, b) => (a[field] || "9999-12-31").localeCompare(b[field] || "9999-12-31");
+const byDate = field => (a, b) => {
+  const first = a[field], second = b[field];
+  if (!first || !second) return Number(!first) - Number(!second);
+  if ((first < today) !== (second < today)) return first < today ? 1 : -1;
+  return first < today ? second.localeCompare(first) : first.localeCompare(second);
+};
 
 function render() {
   const query = normalize($("#query").value.trim());
   const kind = $("#kind").value;
-  const topic = $("#topic").value;
   const order = $("#order").value;
   const current = $("#current").checked;
   const items = events.filter(event => {
     if (view === "people") {
       if (!event.people.length || (person && !event.people.includes(person))) return false;
-    } else if (archived(event) !== (view === "archive")) return false;
+    } else if (view === "archive" && !archived(event)) return false;
     if (current && !currentDeadline(event)) return false;
     if (kind && kind !== event.kind) return false;
-    if (topic && !event.topics.includes(topic)) return false;
-    const text = [event.title, event.summary, event.kind, event.source, ...event.topics, ...event.people];
+    const text = [event.title, event.summary, nextStep(event), event.kind, event.source, ...event.people,
+                  ...(event.other_sources || []).map(source => source.name)];
     return !query || normalize(text.join(" ")).includes(query);
   });
   items.sort((a, b) => (Date.parse(b.published_at) || 0) - (Date.parse(a.published_at) || 0));
   if (order !== "recent") items.sort(byDate(order));
   $("#count").textContent = "Найдено " + items.length;
-  $("#reset").hidden = !(query || kind || topic || person || current);
+  $("#reset").hidden = !(query || kind || person || current);
   $("#more").hidden = items.length <= limit;
   $("#events").replaceChildren(...items.slice(0, limit).map(renderEvent));
   if (!items.length) {
@@ -154,7 +194,7 @@ function render() {
     const noData = !data.updated_at && !events.length;
     empty.append(el("h2", noData ? "Пока нет данных" : "Здесь пока пусто"));
     const help = $("#reset").hidden ? "Проверьте источники или выберите другой раздел." : "Попробуйте сбросить фильтры.";
-    empty.append(el("p", noData ? "Лента появится после первого сбора событий." : help));
+    empty.append(el("p", noData ? "Лента появится после первого сбора публикаций." : help));
     $("#events").append(empty);
   }
   deadlines(items);
@@ -168,7 +208,7 @@ function selectPerson(name) {
 }
 
 function resetFilters() {
-  $("#query").value = $("#kind").value = $("#topic").value = "";
+  $("#query").value = $("#kind").value = "";
   $("#current").checked = false;
   selectPerson("");
 }
@@ -183,7 +223,7 @@ for (const button of document.querySelectorAll("nav button")) {
   button.onclick = () => {
     view = button.dataset.view;
     for (const tab of document.querySelectorAll("nav button")) tab.setAttribute("aria-pressed", tab === button);
-    $("h1").textContent = { feed: "События в IT", people: "Персоны", archive: "Архив событий" }[view];
+    $("h1").textContent = { feed: "Все публикации", people: "Персоны", archive: "Архив событий" }[view];
     $("#people").hidden = view !== "people";
     $("#current-filter").hidden = view === "archive";
     $("#description").hidden = view === "feed";
@@ -192,12 +232,10 @@ for (const button of document.querySelectorAll("nav button")) {
     resetFilters();
   };
 }
-for (const [id, values] of [["#kind", events.map(e => e.kind)], ["#topic", events.flatMap(e => e.topics)]]) {
-  for (const value of [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, "ru"))) {
-    $(id).append(new Option(value, value));
-  }
+for (const value of [...new Set(events.map(e => e.kind).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ru"))) {
+  $("#kind").append(new Option(value, value));
 }
-for (const field of ["#query", "#topic", "#kind", "#order", "#current"]) {
+for (const field of ["#query", "#kind", "#order", "#current"]) {
   $(field).oninput = () => { limit = pageSize; render(); };
 }
 $("#reset").onclick = resetFilters;
@@ -213,6 +251,39 @@ $("#health").hidden = !sources.length;
 $("#health").textContent = successful + "/" + sources.length;
 if (successful < sources.length) $("#health").className = "warning";
 $("#sources").onclick = () => $("dialog").showModal();
+function showStats(box, heading, counts) {
+  box.hidden = false;
+  const stats = el("dl");
+  for (const [label, value] of counts) {
+    const pair = el("div");
+    pair.append(el("dt", label), el("dd", String(value ?? 0)));
+    stats.append(pair);
+  }
+  box.replaceChildren(el("strong", heading), stats);
+}
+const { review, validation } = data;
+if (review) {
+  const labels = {
+    active: "Проверка Mistral",
+    error: "Ошибка проверки Mistral",
+    paused: "Проверка Mistral приостановлена",
+    local: "Локальный разбор"
+  };
+  showStats($("#review"), labels[review.mode] || "Обработка публикаций", [
+    ["Проверено за запуск", review.checked],
+    ["Ждут проверки", review.pending],
+    ["Ошибок за запуск", review.failed],
+    ["Карточек от Mistral", review.verified]
+  ]);
+}
+if (validation) {
+  showStats($("#validation"), "Проверка данных", [
+    ["Прошли проверку источника", validation.accepted],
+    ["Отклонено публикаций", validation.rejected],
+    ["Повторов", validation.duplicates],
+    ["Отклонено ответов Mistral", validation.fallback]
+  ]);
+}
 for (const source of sources) {
   const row = el("div");
   row.append(sourceLink(source.name + " ↗", source.url));

@@ -43,6 +43,8 @@ jobs:
           MISTRAL_MODEL: ${{ vars.MISTRAL_MODEL }}
           MISTRAL_LIMIT: ${{ vars.MISTRAL_LIMIT }}
         run: python event_bot.py
+      - name: Validate published cards and links
+        run: node tests/site.cjs dist/data.js
       - name: Save changed public cards only
         run: |
           git config user.name "github-actions[bot]"

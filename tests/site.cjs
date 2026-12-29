@@ -24,7 +24,7 @@ const select = id => id.startsWith("#event-") ? dom["#events"].children[Number(i
 const document = {querySelector:select,querySelectorAll:()=>tabs,createElement:t=>new Element(t)}
 const harness = data => vm.runInNewContext(script,{document,window:{EVENT_DATA:data},Option:Element,URL,matchMedia:()=>({matches:false})})
 const dates = n => new Date(Date.now()+n*86400000+3*3600000).toISOString().slice(0,10)
-const event=(title,date,person)=>({title,kind:"Хакатон",source:"Канал",url:"https://vk.ru/abc",summary:"встреча",topics:["Deep Learning"],people:person?[person]:[],registration_end:date,verified:true})
+const event=(title,date,person)=>({title,kind:"Хакатон",source:"Канал",url:"https://vk.ru/abc",summary:"встреча",people:person?[person]:[],registration_end:date,verified:true})
 const data = {demo:true, updated_at:new Date().toISOString(),sources:[{name:"x",url:"javascript:alert(1)",status:"<img>",count:5}],events:[
   ...Array.from({length:22},(_,i)=>event("Хакатон "+i,null)),
   event("Первый",dates(0),"Дмитрий Ватолин"),
@@ -48,8 +48,8 @@ assert.equal(cards()[0].children[1].children[0].textContent,"Первый")
 select("#query").value="вТОРОй"
 select("#query").oninput()
 assert.equal(cards().length,1)
-select("#topic").value="ML"
-select("#topic").oninput()
+select("#kind").value="Запись"
+select("#kind").oninput()
 assert.equal(cards()[0].className,"empty")
 select("#reset").onclick()
 assert.equal(cards().length,20)
@@ -75,7 +75,7 @@ data.events = [
   event("Без сроков", null)
 ]
 harness(data)
-assert.equal(cards().length,5)
+assert.equal(cards().length,6)
 assert.equal(select("#upcoming").children.length,2)
 assert.equal(select("#upcoming").children[0].children[0].textContent,"Послезавтра")
 select("#current").checked=true
@@ -86,7 +86,64 @@ assert.deepEqual(badges(cards()[0]),["Хакатон","Новое","Дедлай
 assert.deepEqual(badges(cards()[1]),["Хакатон"])
 select("#reset").onclick()
 assert.equal(select("#current").checked,false)
-assert.equal(cards().length,5)
+assert.equal(cards().length,6)
+const review = {mode:"active", checked:11, pending:7, failed:2, verified:22}
+const validation = {accepted:40, rejected:0, duplicates:3, fallback:1}
+const action = "Подготовьте резюме <img>"
+const site = "https://example.org/details?event=5"
+const telegram = "https://t.me/abc/123"
+const other_sources = [{name:"Новая лента",url:site},{name:"Небезопасный",url:"javascript:alert(1)"}]
+select("#order").value = "recent"
+harness({review,validation,events:[
+  {...event("Стажировка",null), url:telegram, action, other_sources},
+  {...event("Сайт",null), kind:"Новость", url:site, verified:false},
+  {...event("VK",null), kind:"Запись", url:"https://vk.ru/wall-1_2"},
+  {...event("Опасная ссылка",null), kind:"Публикация", url:"javascript:alert(1)"}
+]})
+const child = (node,tag) => node.children.find(item=>item.tag===tag)
+const direct = card => child(card,"footer").children[1]
+const first=cards()[0]
+assert.equal(child(first,"h2").children[0].href,telegram)
+assert.equal(first.children.find(node=>node.className==="action").children[1].textContent,action)
+assert.equal(direct(first).href,telegram)
+assert.equal(direct(first).textContent,"Открыть пост ↗")
+assert.equal(direct(first).rel,"noopener noreferrer")
+assert.equal(direct(cards()[1]).textContent,"Открыть оригинал ↗")
+assert.equal(direct(cards()[2]).textContent,"Открыть пост ↗")
+assert.equal(direct(cards()[3]).href,undefined)
+assert.ok(cards().every(card=>!child(card,"dl")))
+const other = first.children.find(node=>node.className==="also").children[1]
+assert.equal(other.children.length,1)
+assert.equal(other.children[0].href,site)
+assert.equal(select("#review").hidden,false)
+assert.equal(select("#review").children[0].textContent,"Проверка Mistral")
+assert.deepEqual(child(select("#review"),"dl").children.map(node=>node.children[1].textContent),["11","7","2","22"])
+assert.equal(select("#validation").hidden,false)
+assert.equal(select("#validation").children[0].textContent,"Проверка данных")
+assert.deepEqual(child(select("#validation"),"dl").children.map(node=>node.children[1].textContent),["40","0","3","1"])
+select("#query").value="резюме"
+select("#query").oninput()
+assert.equal(cards().length,1)
+select("#reset").onclick()
 harness(undefined)
 assert.equal(cards()[0].className,"empty")
-console.log("Passed DOM simulation for sources, links, archived events, date sorting, deadline jump, people, search, topic filters, demo and missing data.")
+console.log("Passed DOM simulation for sources, links, action, review, archive, date sorting, deadlines, people, search, type filters, demo and missing data.")
+
+if (process.argv[2]) {
+  const payload = fs.readFileSync(process.argv[2],"utf8").replace(/^window\.EVENT_DATA\s*=\s*/, "").replace(/;\s*$/, "")
+  const live = JSON.parse(payload)
+  harness(live)
+  while (!select("#more").hidden) select("#more").onclick()
+  assert.equal(cards().length, live.events.length)
+  for (const card of cards()) {
+    assert.ok(direct(card).href.startsWith("https://"))
+    assert.equal(child(card,"h2").children[0].href,direct(card).href)
+    assert.ok(card.children.find(node=>node.className==="action").children[1].textContent)
+  }
+  if (live.validation) {
+    const raw = live.validation
+    const values = child(select("#validation"),"dl").children.map(node=>Number(node.children[1].textContent))
+    assert.deepEqual(values,[raw.accepted,raw.rejected,raw.duplicates,raw.fallback])
+  }
+  console.log("Checked published links and actions on", cards().length, "cards")
+}
