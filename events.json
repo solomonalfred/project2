@@ -147,7 +147,7 @@
     "version": 3
   },
   "https://changellenge.com/event/ctazhirovka-v-axenix/": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "b30aecd8460c08fd576cec2684a0213ca5fa1ffd2f8c1f20aa49d3251f6cfac9",
     "events": [
@@ -159,22 +159,26 @@
         "first_seen": "2026-12-29T22:17:37+03:00",
         "kind": "Стажировка",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": "2026-12-31",
         "registration_start": null,
+        "reviewed_fields": [
+          "title"
+        ],
         "source": "Changellenge · каталог",
         "summary": "Стажировка Axenix Приём заявок до 2026-12-31 Онлайн О мероприятии Карьерное мероприятие Axenix для студентов, молодых специалистов и опытных профессионалов в области ИТ и консалтинга. Участники смогут познакомиться с командой компании, узнать о карьерных…",
-        "title": "Cтажировка в Axenix",
+        "title": "Стажировка в Axenix с онлайн-мероприятием и приёмом заявок до 31 декабря 2026",
         "url": "https://changellenge.com/event/ctazhirovka-v-axenix/",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-12-31",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://changellenge.com/event/",
     "version": 3
   },
@@ -364,7 +368,7 @@
     "version": 3
   },
   "https://changellenge.com/event/podgotovitelnye-kursy-nes/": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "0bef9434cf2387ebe9d2c55db365763ceb8bf729fa6400cb253c562f072d5178",
     "events": [
@@ -466,7 +470,7 @@
     "version": 3
   },
   "https://changellenge.com/event/shkola-informatsionnoy-bezopasnosti-psb/": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "7d5a5feedb571f67b1dcfd6075160494b865f49105ee9c3fc83c65ce98509b0f",
     "events": [
@@ -478,27 +482,32 @@
         "first_seen": "2026-12-29T22:17:37+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": "2027-01-21",
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary"
+        ],
         "source": "Changellenge · каталог",
-        "summary": "Курс ПСБ Приём заявок до 2027-01-21 Дата проведения 2027-02-01 Онлайн О программе Школа по информационной безопасности ПСБ: специалист по криптографии — четырехмесячная онлайн-программа для студентов, которые хотят развиваться в сфере криптографической…",
-        "title": "Школа информационной безопасности",
+        "summary": "Четырехмесячная онлайн-программа для студентов с базовыми знаниями в информационной безопасности. Обучение включает криптографические алгоритмы, СКЗИ, нормативные требования и практические кейсы банка ПСБ. Возможна стипендия и стажировка.",
+        "title": "Онлайн-курс «Школа информационной безопасности ПСБ: специалист по криптографии»",
         "url": "https://changellenge.com/event/shkola-informatsionnoy-bezopasnosti-psb/",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2027-02-01",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://changellenge.com/event/",
     "version": 3
   },
   "https://changellenge.com/event/stazhirovka-v-psb/": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "356d0a53cf883e08bd23a8048a3655523ec501f982b44a7eeaa67e9be77d56e0",
     "events": [
@@ -510,22 +519,27 @@
         "first_seen": "2026-12-29T22:17:37+03:00",
         "kind": "Стажировка",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": "2026-12-31",
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary"
+        ],
         "source": "Changellenge · каталог",
-        "summary": "Стажировка ПСБ Приём заявок до 2026-12-31 О мероприятии Стажировка в ПСБ — это оплачиваемый формат старта карьеры для студентов старших курсов и выпускников, которые хотят работать с реальными задачами в банке, получить практический опыт и развиваться в…",
-        "title": "Стажировка в ПСБ",
+        "summary": "Стажировка в ПСБ предназначена для студентов старших курсов и выпускников, желающих получить опыт работы с реальными задачами в банке. Предусмотрена оплата, гибкий график от 20 до 40 часов в неделю, наставничество и возможность дальнейшего трудоустройства.",
+        "title": "Стажировка в ПСБ с гибким графиком и оплатой до 31 декабря 2026",
         "url": "https://changellenge.com/event/stazhirovka-v-psb/",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-12-31",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://changellenge.com/event/",
     "version": 3
   },
@@ -599,34 +613,39 @@
     "version": 3
   },
   "https://changellenge.com/event/stazhirovki-v-avito/": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "bc2cd8bd5efef66ca3e3fbd7699183180ca007fad99ef89f899a6d8835dcaa38",
     "events": [
       {
-        "action": "Сравните требования с вашим опытом и уточните, как отправить отклик.",
+        "action": "Подайте заявку на стажировку в Авито до 31 декабря 2026 года, чтобы получить опыт работы и шанс на трудоустройство.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:17:37+03:00",
         "kind": "Стажировка",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": "2026-12-31",
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "action"
+        ],
         "source": "Changellenge · каталог",
         "summary": "Стажировка Авито Приём заявок до 2026-12-31 Онлайн О мероприятии Стажировка в Авито — возможность для студентов, недавних выпускников и начинающих специалистов получить опыт работы над реальными продуктовыми задачами. Участники смогут развиваться во…",
-        "title": "Стажировки в Авито",
+        "title": "Стажировка в Авито: опыт работы над реальными продуктовыми задачами",
         "url": "https://changellenge.com/event/stazhirovki-v-avito/",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-12-31",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://changellenge.com/event/",
     "version": 3
   },
@@ -1066,10 +1085,12 @@
         "action": "Сравните требования с вашим опытом и уточните, как отправить отклик.",
         "event_end": null,
         "event_start": null,
+        "event_status": null,
         "first_seen": "2026-12-29T23:10:10+03:00",
         "kind": "Стажировка",
         "people": [],
         "published_at": null,
+        "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
         "source": "Changellenge · каталог",
@@ -1080,7 +1101,7 @@
       }
     ],
     "first_seen": "2026-12-29T23:10:10+03:00",
-    "keep_until": "2026-12-29",
+    "keep_until": "2026-12-30",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -1346,10 +1367,12 @@
         "action": "Сравните требования с вашим опытом и уточните, как отправить отклик.",
         "event_end": null,
         "event_start": null,
+        "event_status": null,
         "first_seen": "2026-12-29T22:17:37+03:00",
         "kind": "Стажировка",
         "people": [],
         "published_at": null,
+        "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
         "source": "Changellenge · каталог",
@@ -1360,7 +1383,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
-    "keep_until": "2026-12-29",
+    "keep_until": "2026-12-30",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -1397,6 +1420,7 @@
     "version": 2
   },
   "https://changellenge.com/vacancy/digital-media-manager-procter-gamble-moscow-/": {
+    "attempted": null,
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "5854cdf123a893710175a0ea73f8a30c7019754201d31dbf0de545ef3cfc97a3",
     "events": [
@@ -1404,10 +1428,12 @@
         "action": "Сверьте требования и условия работы, затем проверьте способ отклика.",
         "event_end": null,
         "event_start": null,
+        "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Вакансия",
         "people": [],
         "published_at": null,
+        "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
         "source": "Changellenge · каталог",
@@ -1418,11 +1444,12 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2026-12-29",
-    "model": "mistral-small-latest",
+    "keep_until": "2026-12-30",
+    "model": "gpt-4.1-mini",
+    "provider": "OpenAI",
     "reviewed": false,
     "source_url": "https://changellenge.com/event/",
-    "version": 2
+    "version": 3
   },
   "https://changellenge.com/vacancy/entry-audit-specialist-moscow-drt-moscow-/": {
     "attempted": null,
@@ -1579,6 +1606,7 @@
     "version": 3
   },
   "https://changellenge.com/vacancy/infrastructure-support-engineer-alfa-bank-moscow-/": {
+    "attempted": null,
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "f4d109ccdec4f16f62d74ff50138e352a29b723149e0c82330a3ffe7aaf04715",
     "events": [
@@ -1586,10 +1614,12 @@
         "action": "Сверьте требования и условия работы, затем проверьте способ отклика.",
         "event_end": null,
         "event_start": null,
+        "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Вакансия",
         "people": [],
         "published_at": null,
+        "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
         "source": "Changellenge · каталог",
@@ -1600,11 +1630,12 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2026-12-29",
-    "model": "mistral-small-latest",
+    "keep_until": "2026-12-30",
+    "model": "gpt-4.1-mini",
+    "provider": "OpenAI",
     "reviewed": false,
     "source_url": "https://changellenge.com/event/",
-    "version": 2
+    "version": 3
   },
   "https://changellenge.com/vacancy/intern-1c-analyst-drt-moscow-/": {
     "attempted": null,
@@ -1968,6 +1999,38 @@
     ],
     "first_seen": "2026-12-29T23:16:41+03:00",
     "keep_until": "2026-12-29",
+    "model": "gpt-4.1-mini",
+    "provider": "OpenAI",
+    "reviewed": false,
+    "source_url": "https://changellenge.com/event/",
+    "version": 3
+  },
+  "https://changellenge.com/vacancy/java-digital-currencies-developer-sber-moscow-/": {
+    "attempted": null,
+    "changed_at": "2026-12-30T12:30:01+03:00",
+    "digest": "78001fcd75022c234bccbd466a9c00e1499ab662ae6b1f25c0ec84fe10e7d2de",
+    "events": [
+      {
+        "action": "Сверьте требования и условия работы, затем проверьте способ отклика.",
+        "event_end": null,
+        "event_start": null,
+        "event_status": null,
+        "first_seen": "2026-12-30T12:30:01+03:00",
+        "kind": "Вакансия",
+        "people": [],
+        "published_at": null,
+        "registration_closed": false,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Changellenge · каталог",
+        "summary": "Вакансия Сбер Обязанности уточнять требования с заказчиками; улучшать архитектуру системы и автоматизировать рутинные операции; изучать и внедрять инструменты для команды. Требования опыт от 1 до 3 лет и уверенное владение Java и Kotlin; знание…",
+        "title": "Java-разработчик проекта Цифровые валюты",
+        "url": "https://changellenge.com/vacancy/java-digital-currencies-developer-sber-moscow-/",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-30T12:30:01+03:00",
+    "keep_until": "2026-12-30",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -2594,6 +2657,38 @@
     "source_url": "https://changellenge.com/event/",
     "version": 3
   },
+  "https://changellenge.com/vacancy/procurement-supply-specialist-alfa-bank-moscow-/": {
+    "attempted": null,
+    "changed_at": "2026-12-30T12:30:01+03:00",
+    "digest": "ed265b962063a38a1ec4b5fcee3df31f26589b28d4479251f80e90553b89c1cd",
+    "events": [
+      {
+        "action": "Сверьте требования и условия работы, затем проверьте способ отклика.",
+        "event_end": null,
+        "event_start": null,
+        "event_status": null,
+        "first_seen": "2026-12-30T12:30:01+03:00",
+        "kind": "Вакансия",
+        "people": [],
+        "published_at": null,
+        "registration_closed": false,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Changellenge · каталог",
+        "summary": "Вакансия Альфа-Банк Обязанности Сопровождать контракты на поставку канцелярских товаров и кассовых расходных материалов; Проводить тендеры, заключать договоры и вносить в них изменения; Организовывать закупку визитных карточек по заявкам подразделений;…",
+        "title": "Специалист по закупкам и снабжению",
+        "url": "https://changellenge.com/vacancy/procurement-supply-specialist-alfa-bank-moscow-/",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-30T12:30:01+03:00",
+    "keep_until": "2026-12-30",
+    "model": "gpt-4.1-mini",
+    "provider": "OpenAI",
+    "reviewed": false,
+    "source_url": "https://changellenge.com/event/",
+    "version": 3
+  },
   "https://changellenge.com/vacancy/product-designer-intern-psb-moscow-/": {
     "attempted": null,
     "changed_at": "2026-12-29T22:57:01+03:00",
@@ -2897,6 +2992,38 @@
     "source_url": "https://changellenge.com/event/",
     "version": 3
   },
+  "https://changellenge.com/vacancy/security-metrics-data-analyst-x5-samara-/": {
+    "attempted": null,
+    "changed_at": "2026-12-30T12:30:01+03:00",
+    "digest": "544072eacc4c0b73ecb90c4380547d2473e9c068d201cfb199d576d55ba3c4f8",
+    "events": [
+      {
+        "action": "Сверьте требования и условия работы, затем проверьте способ отклика.",
+        "event_end": null,
+        "event_start": null,
+        "event_status": null,
+        "first_seen": "2026-12-30T12:30:01+03:00",
+        "kind": "Вакансия",
+        "people": [],
+        "published_at": null,
+        "registration_closed": false,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Changellenge · каталог",
+        "summary": "Вакансия X5 Обязанности контролировать показатели процессов безопасности «Пятерочки» в макрорегионе; готовить выгрузки и регулярную отчетность, анализировать тенденции; сообщать руководству об отклонениях и выявленных рисках. Требования высшее образование,…",
+        "title": "Аналитик показателей и процессов безопасности",
+        "url": "https://changellenge.com/vacancy/security-metrics-data-analyst-x5-samara-/",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-30T12:30:01+03:00",
+    "keep_until": "2026-12-30",
+    "model": "gpt-4.1-mini",
+    "provider": "OpenAI",
+    "reviewed": false,
+    "source_url": "https://changellenge.com/event/",
+    "version": 3
+  },
   "https://changellenge.com/vacancy/security-monitoring-intern-psb-moscow-/": {
     "attempted": null,
     "changed_at": "2026-12-29T23:16:41+03:00",
@@ -2986,6 +3113,38 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
+    "keep_until": "2026-12-30",
+    "model": "gpt-4.1-mini",
+    "provider": "OpenAI",
+    "reviewed": false,
+    "source_url": "https://changellenge.com/event/",
+    "version": 3
+  },
+  "https://changellenge.com/vacancy/soc-l1-analyst-alfa-bank-moscow-/": {
+    "attempted": null,
+    "changed_at": "2026-12-30T12:30:01+03:00",
+    "digest": "6c23c754a4e3eea28aaa2574d3c3364950eb9e448ba3a62d568c2e13f47a3395",
+    "events": [
+      {
+        "action": "Сверьте требования и условия работы, затем проверьте способ отклика.",
+        "event_end": null,
+        "event_start": null,
+        "event_status": null,
+        "first_seen": "2026-12-30T12:30:01+03:00",
+        "kind": "Вакансия",
+        "people": [],
+        "published_at": null,
+        "registration_closed": false,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Changellenge · каталог",
+        "summary": "Вакансия Альфа-Банк Обязанности Отслеживать события информационной безопасности в SIEM-системах; Проводить первичный анализ инцидентов и выявлять признаки злонамеренной активности; Передавать подозрительные события специалистам L2 и L3; Обрабатывать…",
+        "title": "Аналитик SOC L1",
+        "url": "https://changellenge.com/vacancy/soc-l1-analyst-alfa-bank-moscow-/",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-30T12:30:01+03:00",
     "keep_until": "2026-12-30",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
@@ -3085,6 +3244,38 @@
     "source_url": "https://changellenge.com/event/",
     "version": 2
   },
+  "https://changellenge.com/vacancy/stazher-analitik-dannykh-mts-geo/": {
+    "attempted": null,
+    "changed_at": "2026-12-30T12:30:01+03:00",
+    "digest": "0ca158d6ae5f4c09cbce4ba9096bf1b1688ba8d51f26520775658bdc1a5de96a",
+    "events": [
+      {
+        "action": "Сравните требования с вашим опытом и уточните, как отправить отклик.",
+        "event_end": null,
+        "event_start": null,
+        "event_status": null,
+        "first_seen": "2026-12-30T12:30:01+03:00",
+        "kind": "Стажировка",
+        "people": [],
+        "published_at": null,
+        "registration_closed": false,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Changellenge · каталог",
+        "summary": "Стажировка МТС Обязанности собирать и формализовать требования заказчиков; анализировать данные о распределении абонентов по территории и их поведении с помощью PySpark; визуализировать геоданные с помощью Apache Superset и библиотек Python; готовить отчеты…",
+        "title": "Стажер аналитик данных",
+        "url": "https://changellenge.com/vacancy/stazher-analitik-dannykh-mts-geo/",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-30T12:30:01+03:00",
+    "keep_until": "2026-12-30",
+    "model": "gpt-4.1-mini",
+    "provider": "OpenAI",
+    "reviewed": false,
+    "source_url": "https://changellenge.com/event/",
+    "version": 3
+  },
   "https://changellenge.com/vacancy/stazher-analitik-dannykh-mts/": {
     "attempted": null,
     "changed_at": "2026-12-29T23:16:41+03:00",
@@ -3173,6 +3364,38 @@
     ],
     "first_seen": "2026-12-29T23:26:42+03:00",
     "keep_until": "2026-12-29",
+    "model": "gpt-4.1-mini",
+    "provider": "OpenAI",
+    "reviewed": false,
+    "source_url": "https://changellenge.com/event/",
+    "version": 3
+  },
+  "https://changellenge.com/vacancy/system-analyst-tax-automation-kept-moscow-/": {
+    "attempted": null,
+    "changed_at": "2026-12-30T12:30:01+03:00",
+    "digest": "a7dd017e656fe922ee9fb15d1768bb959630bbfcbb109b543948a7c8a454a7cd",
+    "events": [
+      {
+        "action": "Сверьте требования и условия работы, затем проверьте способ отклика.",
+        "event_end": null,
+        "event_start": null,
+        "event_status": null,
+        "first_seen": "2026-12-30T12:30:01+03:00",
+        "kind": "Вакансия",
+        "people": [],
+        "published_at": null,
+        "registration_closed": false,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Changellenge · каталог",
+        "summary": "Вакансия Kept Обязанности Участвовать в разработке заказных информационных систем и тиражируемых продуктов (.Net Core, Angular, Web API, PostgreSQL, MS SQL); Собирать, анализировать и согласовывать требования, интервьюировать заказчиков; Проектировать…",
+        "title": "Системный аналитик налоговой автоматизации",
+        "url": "https://changellenge.com/vacancy/system-analyst-tax-automation-kept-moscow-/",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-30T12:30:01+03:00",
+    "keep_until": "2026-12-30",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -3292,6 +3515,38 @@
     ],
     "first_seen": "2026-12-29T23:26:42+03:00",
     "keep_until": "2026-12-29",
+    "model": "gpt-4.1-mini",
+    "provider": "OpenAI",
+    "reviewed": false,
+    "source_url": "https://changellenge.com/event/",
+    "version": 3
+  },
+  "https://changellenge.com/vacancy/testing-infrastructure-developer-intern-vk-moscow-/": {
+    "attempted": null,
+    "changed_at": "2026-12-30T12:30:01+03:00",
+    "digest": "9561a1fcbd4678adc4b07a1253951c17c2608d25e1f85c578f7bb0c799e4c114",
+    "events": [
+      {
+        "action": "Сравните требования с вашим опытом и уточните, как отправить отклик.",
+        "event_end": null,
+        "event_start": null,
+        "event_status": null,
+        "first_seen": "2026-12-30T12:30:01+03:00",
+        "kind": "Стажировка",
+        "people": [],
+        "published_at": null,
+        "registration_closed": false,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Changellenge · каталог",
+        "summary": "Стажировка VK Обязанности Писать и поддерживать автотесты общих сервисов VK WorkSpace; Разбирать сбои тестовых прогонов и проверять исправления; Развивать тестирование отказоустойчивости и стабильности; Использовать ИИ-агентов для разработки и отладки.…",
+        "title": "Стажер разработчик инфраструктуры тестирования",
+        "url": "https://changellenge.com/vacancy/testing-infrastructure-developer-intern-vk-moscow-/",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-30T12:30:01+03:00",
+    "keep_until": "2026-12-30",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -3460,7 +3715,7 @@
     "version": 3
   },
   "https://ods.ai/jobs/01ef883e-cab0-43b2-a054-c5586829b6ac": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "8ccbadc2f81090aa6999960ba48e6623afee7ba80098894e33169803bc5b72b9",
     "events": [
@@ -3472,22 +3727,26 @@
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Вакансия",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title"
+        ],
         "source": "Open Data Science",
         "summary": "Вакансия Дром - трудоустройство в аккредитованной IT-компании; - работу в сильной продуктовой команде и возможность влиять на продукты и процессы; - пространство для роста и условия для развития: прозрачная система грейдов, поддержка ментора, участие в…",
-        "title": "Senior ML-Engineer (RecSys)",
+        "title": "Вакансия Senior ML-Engineer (RecSys) в компании Дром",
         "url": "https://ods.ai/jobs/01ef883e-cab0-43b2-a054-c5586829b6ac",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
     "keep_until": "2026-12-30",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -3782,7 +4041,7 @@
     "version": 3
   },
   "https://ods.ai/jobs/5ccd2780-5373-46d1-a5a9-99dccc3ff0b4": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "2733167c93ff362ac25095d5aea73da2eb10cf6c54306edfac444fa75c72d884",
     "events": [
@@ -3794,27 +4053,32 @@
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Вакансия",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary"
+        ],
         "source": "Open Data Science",
-        "summary": "Вакансия RedLab оформление по ГПХ",
-        "title": "Senior Data аналитик",
+        "summary": "Компания RedLab ищет Senior Data аналитика с оформлением по ГПХ.",
+        "title": "Вакансия Senior Data аналитика в RedLab",
         "url": "https://ods.ai/jobs/5ccd2780-5373-46d1-a5a9-99dccc3ff0b4",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
     "keep_until": "2026-12-30",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
   "https://ods.ai/jobs/6f25b780-cdfd-4ad7-848d-eee866a8afab": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "de5fe4ec279f3bff9517375e27ae1a8f42aabba8b855fa10bd65cadf4a692b59",
     "events": [
@@ -3826,22 +4090,27 @@
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Вакансия",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary"
+        ],
         "source": "Open Data Science",
-        "summary": "Вакансия Agentic Lab Что даём: - Конкурентную рыночную компенсацию Работу напрямую с фаундерами и партнёрами (ex-McKinsey, ex-Huawei, ex-Yandex), а также с клиентами и стейкхолдерами уровня C-level - Реальные enterprise-задачи: онтологическая платформа,…",
-        "title": "Forward Deployed AI Engineer",
+        "summary": "Agentic Lab приглашает на позицию Forward Deployed AI Engineer с конкурентной компенсацией, работой с фаундерами и клиентами C-level, задачами по онтологической платформе и multi-agent системам, гибридным или удалённым форматом.",
+        "title": "Вакансия Forward Deployed AI Engineer в Agentic Lab с реальными enterprise-задачами",
         "url": "https://ods.ai/jobs/6f25b780-cdfd-4ad7-848d-eee866a8afab",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
     "keep_until": "2026-12-30",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -3987,34 +4256,40 @@
     "version": 3
   },
   "https://ods.ai/jobs/a71f5528-9a7d-4e35-adcd-f25a0985e0f4": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "86b62cfd4449479d3f8616ef5d07f34d49afdb5984c296403b2c142bcc903c6b",
     "events": [
       {
-        "action": "Сверьте требования и условия работы, затем проверьте способ отклика.",
+        "action": "Рассмотрите возможность откликнуться на вакансию Senior Data инженера в RedLab.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Вакансия",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Вакансия RedLab Оформление по ГПХ",
-        "title": "Senior Data инженер",
+        "summary": "Компания RedLab открыла вакансию Senior Data инженера с оформлением по гражданско-правовому договору (ГПХ).",
+        "title": "Вакансия Senior Data инженера в компании RedLab",
         "url": "https://ods.ai/jobs/a71f5528-9a7d-4e35-adcd-f25a0985e0f4",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
     "keep_until": "2026-12-30",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -4055,7 +4330,7 @@
     "version": 3
   },
   "https://ods.ai/jobs/b7d6ae91-b6ca-4123-9947-ab7cff434790": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "14d54d443ed4fa335e67fb648765c70b6f4962f905260f97b435362bf3980ed6",
     "events": [
@@ -4957,8 +5232,8 @@
   },
   "https://ods.ai/tracks/cv-in-industry-df2022": {
     "attempted": null,
-    "changed_at": "2026-12-29T23:04:42+03:00",
-    "digest": "8d9b65dd463419c2db027556fa6df9dab86365c28a765340f3907c6bda15bba6",
+    "changed_at": "2026-12-30T12:30:01+03:00",
+    "digest": "e41c3e65c1df2acf6d55e0ecb9a0a58f11a9e9d8a3190c8f39f8d65d30d4a6c3",
     "events": [
       {
         "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
@@ -8733,8 +9008,8 @@
   },
   "https://ods.ai/tracks/dl_in_finance": {
     "attempted": null,
-    "changed_at": "2026-12-29T23:04:42+03:00",
-    "digest": "ba0d3e68d7e61729eeb7dc98876774d86992268700fb6885e33cfdc991b6256e",
+    "changed_at": "2026-12-30T12:30:01+03:00",
+    "digest": "864dd6c6153a055ab5a9a27498b2d1d6264c65d71b36b3b8d00713276ec5cf16",
     "events": [
       {
         "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
@@ -8749,7 +9024,7 @@
         "registration_end": null,
         "registration_start": null,
         "source": "Open Data Science",
-        "summary": "Курс Альфа-Банк Применение нейронных сетей на многомерных временных данных для решения классических банковских задач Привет! В треке Лаборатории машинного обучения вы узнаете, как при помощи нейронных сетей можно значительно улучшить метрики в классических…",
+        "summary": "Курс Альфа-Банк Применение нейронных сетей на многомерных временных данных для решения классических банковских задач",
         "title": "Deep Learning in Finance",
         "url": "https://ods.ai/tracks/dl_in_finance",
         "verified": false
@@ -11869,8 +12144,8 @@
   },
   "https://ods.ai/tracks/reliable-ml-df2022": {
     "attempted": null,
-    "changed_at": "2026-12-29T23:04:42+03:00",
-    "digest": "90e5a5a82c5056cc605110903b229e033f80cf1139e17f5858f662f442e83afb",
+    "changed_at": "2026-12-30T12:30:01+03:00",
+    "digest": "dcedfd812134c7d3bb8e883a7648fa73b90dc464ee4570e158d5ccce7375200d",
     "events": [
       {
         "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
@@ -14675,12 +14950,12 @@
     "version": 3
   },
   "https://t.me/Ivan_Oseledets/395": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "6478159669015f887bbd1344a98492c97499be30ed1241e79f222bea7376e9e8",
     "events": [
       {
-        "action": "Выберите интересные доклады и проверьте условия участия.",
+        "action": "Прочитайте запись первого дня конференции и ознакомьтесь с докладом о современных методах обучения нейросетевых агентов.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
@@ -14689,95 +14964,113 @@
         "people": [
           "Иван Оселедец"
         ],
+        "provider": "OpenAI",
         "published_at": "2026-10-26T09:05:31+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Иван Оселедец",
-        "summary": "На той неделе поучаствовал в открытии конференции Нейроинформатика-2026, старейшей международной конференции по нейронным сетям, которую проводит Российская нейросетевая ассоциация с 1999 года. Выступил с пленарным докладом «Повышение эффективности работы…",
-        "title": "На той неделе поучаствовал в открытии конференции Нейроинформатика-2026, старейшей международной конференции…",
+        "summary": "Конференция Нейроинформатика-2026 — старейшая международная конференция по нейросетям с 1999 года. Пленарный доклад об обучении ИИ-агентов и обсуждение проблем эпохи нейросетей с академиками РАН.",
+        "title": "Нейроинформатика-2026: международная конференция по нейросетям",
         "url": "https://t.me/Ivan_Oseledets/395",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-10-26",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/Ivan_Oseledets",
     "version": 3
   },
   "https://t.me/Ivan_Oseledets/398": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "677c04814bfc1c539752a030b357fb024ab8b94462889760949e7e9064be9067",
     "events": [
       {
-        "action": "Выберите интересные доклады и проверьте условия участия.",
+        "action": "Посмотрите запись трансляции сессии на сайте Саммита Россия — Африка.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:17:37+03:00",
-        "kind": "Конференция",
+        "kind": "Мероприятие",
         "people": [
           "Иван Оселедец"
         ],
+        "provider": "OpenAI",
         "published_at": "2026-10-28T15:22:53+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Иван Оселедец",
-        "summary": "Принял участие в Экономическом и гуманитарном форуме, выступив на сессии «ИИ как фактор развития России и Африки: наука и кадры». На сессии выступили первый заместитель Минэкономразвития России Максим Колесников, академик РАН, доктор физико-математических…",
-        "title": "Сегодня первый день Саммита Россия — Африка",
+        "summary": "Первый день Саммита Россия — Африка с участием представителей Минэкономразвития, РАН и африканских коллег. Обсуждение вклада AIRI в развитие ИИ и планы на будущий год.",
+        "title": "Саммит Россия — Африка: сессия об ИИ как факторе развития",
         "url": "https://t.me/Ivan_Oseledets/398",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-10-28",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/Ivan_Oseledets",
     "version": 3
   },
   "https://t.me/Ivan_Oseledets/400": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "10aedf260582406ae4f912d4c7d0c325ddd88fe4d088d88814f50cdc9c175643",
     "events": [
       {
-        "action": "Откройте оригинал и посмотрите, в каком контексте упоминается человек.",
+        "action": "Изучите код и результаты проекта LongTails в открытом доступе, чтобы понять применение автоматизированного доказательства теорем.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:17:37+03:00",
-        "kind": "Упоминание",
+        "kind": "Публикация",
         "people": [
           "Иван Оселедец"
         ],
+        "provider": "OpenAI",
         "published_at": "2026-10-30T10:26:28+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Иван Оселедец",
-        "summary": "Сейчас делается много работ об автоматизированном доказательстве теорем, это одно из основных направлений ИИ в науке. Мы тоже внесли свой вклад — сделали LongTails для исследований в математической оптимизации. Уже получили более 35 новых результатов,…",
-        "title": "Сейчас делается много работ об автоматизированном доказательстве теорем, это одно из основных направлений ИИ…",
+        "summary": "Проект LongTails достиг более 35 новых результатов в математической оптимизации с формальной проверкой доказательств в Lean 4. Это улучшает алгоритмы обучения нейросетей и помогает в различных прикладных задачах.",
+        "title": "LongTails: автоматизированное доказательство теорем в математической оптимизации",
         "url": "https://t.me/Ivan_Oseledets/400",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-10-30",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/Ivan_Oseledets",
     "version": 3
   },
   "https://t.me/Ivan_Oseledets/401": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "dc7e9fbd027131d5862a283a8efc6bc85a97ef3e60acc745955e21039c456cd0",
     "events": [
@@ -14791,22 +15084,26 @@
         "people": [
           "Иван Оселедец"
         ],
+        "provider": "OpenAI",
         "published_at": "2026-11-12T12:06:56+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title"
+        ],
         "source": "Иван Оселедец",
         "summary": "Уже через две недели стартует AI Journey — крупная конференция для профессионалов в области искусственного интеллекта и машинного обучения. Мы традиционно принимаем в ней активное участие — выступаем с докладами и постерами, участвуем в дискуссиях. В этом…",
-        "title": "Уже через две недели стартует AI Journey — крупная конференция для профессионалов в области искусственного…",
+        "title": "AI Journey 2026: конференция по искусственному интеллекту и машинному обучению",
         "url": "https://t.me/Ivan_Oseledets/401",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-11-12",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/Ivan_Oseledets",
     "version": 3
   },
@@ -15500,7 +15797,7 @@
     "version": 3
   },
   "https://t.me/RussianHackers_Channel/1942": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "4ac0be283d829dfe0da5d2a9d3ce06a8f1ff091161c5581f1501b24e183fa4bb",
     "events": [
@@ -15512,27 +15809,32 @@
         "first_seen": "2026-12-29T22:17:37+03:00",
         "kind": "Хакатон",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-11-25T09:00:00+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": "2026-12-01",
+        "reviewed_fields": [
+          "title",
+          "summary"
+        ],
         "source": "Russian Hackers",
-        "summary": "• Описание: 6 часов держишь модельный продакшен живым: организаторы ломают сервисы, команда чинит. Свой стенд с кластером и observability, баллы идут за аптайм — почти дежурство на проде, только безопасно и с разбором решений после игры. • Организатор:…",
-        "title": "KEEP-ALIVE",
+        "summary": "Хакатон KEEP-ALIVE — 6 часов поддерживаешь живость сервисов, организаторы ломают, команда чинит. Задачи уровня middle/senior, сервисы на C и Kotlin, разбор решений после игры. Призы до 300 000 ₽.",
+        "title": "KEEP-ALIVE: 6 часов поддержки продакшен-сервисов от Контура",
         "url": "https://t.me/RussianHackers_Channel/1942",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-12-12",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/RussianHackers_Channel",
     "version": 3
   },
   "https://t.me/RussianHackers_Channel/1943": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "8ed9246174302ff231e3d140745569983e626a46c46ab707446acfe9fdc8e86d",
     "events": [
@@ -15544,59 +15846,70 @@
         "first_seen": "2026-12-29T22:17:37+03:00",
         "kind": "Хакатон",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-11-28T09:00:00+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary"
+        ],
         "source": "Russian Hackers",
-        "summary": "📅 Дедлайны ближайших хакатонов 🔸 до 29.11 — Heads Up Hackathon dorahacks.io/hackathon/even-realities/detail 🔸 до 30.11 — #BuildHybridAI 2026 firebasehybridaihackathon.devpost.com 🔸 до 04.12 — Kiroween 2026 kiroween.devpost.com 🔸 до 04.12 — Хакатон:…",
-        "title": "Дедлайны ближайших хакатонов",
+        "summary": "Список хакатонов с дедлайнами: Heads Up Hackathon (29.11), #BuildHybridAI 2026 (30.11), Kiroween 2026 (04.12), MCP ЮKassa (04.12), Deck the Pixels (07.12), Reddit’s Daily Games (08.12).",
+        "title": "Дедлайны ближайших хакатонов до декабря 2026",
         "url": "https://t.me/RussianHackers_Channel/1943",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-11-28",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/RussianHackers_Channel",
     "version": 3
   },
   "https://t.me/RussianHackers_Channel/1944": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "f24ab7326858d54246b68287f8622ba7e544c49b439e1dca61fb30bfbb2d88ce",
     "events": [
       {
-        "action": "Изучите задачи и правила участия. Проверьте, можно ли зарегистрироваться одному или нужна команда.",
+        "action": "Участвуйте в хакатонах с дедлайнами в декабре 2026 года, подавайте заявки до указанных дат.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:17:37+03:00",
         "kind": "Хакатон",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-12-05T09:00:00+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Russian Hackers",
-        "summary": "📅 Дедлайны ближайших хакатонов 🔸 до 07.12 — Deck the Pixels deckthepixels.devpost.com 🔸 до 08.12 — Reddit’s Daily Games Hackathon redditgameofday2026.devpost.com 🔸 до 11.12 — AWS MSP AI Hackathon aws-agentic-msp.devpost.com 🔸 до 15.12 — QNX Global Hackathon…",
-        "title": "Дедлайны ближайших хакатонов",
+        "summary": "Список хакатонов с дедлайнами в декабре 2026 года: Deck the Pixels (до 07.12), Reddit’s Daily Games (до 08.12), AWS MSP AI (до 11.12), QNX Global (до 15.12), Codegeist 2026 (до 22.12).",
+        "title": "Дедлайны ближайших хакатонов: Deck the Pixels, Reddit’s Daily Games и другие",
         "url": "https://t.me/RussianHackers_Channel/1944",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-12-05",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/RussianHackers_Channel",
     "version": 3
   },
   "https://t.me/RussianHackers_Channel/1945": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "c13f5d0da60fe63fa4c85360d89db107d010a8e848855be5af0b242b7826ef26",
     "events": [
@@ -15608,22 +15921,26 @@
         "first_seen": "2026-12-29T22:17:37+03:00",
         "kind": "Хакатон",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-12-12T09:00:00+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title"
+        ],
         "source": "Russian Hackers",
         "summary": "📅 Дедлайны ближайших хакатонов 🔸 до 15.12 — QNX Global Hackathon qnx.devpost.com 🔸 до 22.12 — Codegeist 2026: Build with context. Ship with confidence. codegeist2026.devpost.com 🤫 А у бота уже есть ещё 6 хакатонов, которых нет в канале — подписчики…",
-        "title": "Дедлайны ближайших хакатонов",
+        "title": "Дедлайны ближайших хакатонов QNX Global Hackathon и Codegeist 2026",
         "url": "https://t.me/RussianHackers_Channel/1945",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-12-12",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/RussianHackers_Channel",
     "version": 3
   },
@@ -16023,66 +16340,78 @@
     "version": 3
   },
   "https://t.me/Yandex4Developers/1871": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "19bf3a63c3ed47a1f398915e9cdbf9c96622c0fb055fff34d2b58086c792cce1",
     "events": [
       {
-        "action": "Прочитайте публикацию в источнике.",
+        "action": "Читайте подробности о внедрении правил для AI-агентов в Яндексе в статье на Хабре.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Публикация",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-12-11T09:50:32+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Яндекс для разработчиков",
-        "summary": "👀 У нас так не пишут! Что делать, чтобы AI-агенты не копировали легаси Представьте: агента просят добавить статус загрузки в UI, и он находит рабочий пример на старом экране с EventBus. Код работает, но для новых экранов команда давно использует другой…",
-        "title": "У нас так не пишут!",
+        "summary": "Мобильный разработчик Яндекс 360 Максим Кирьяков рассказал о создании общих правил для AI-агентов, их ролях и интеграции в процесс разработки, что сократило время проработки проектов и повысило точность ответов агентов.",
+        "title": "Как Яндекс внедрил правила для AI-агентов и повысил точность ответов до 90%",
         "url": "https://t.me/Yandex4Developers/1871",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
     "keep_until": "2026-12-11",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/Yandex4Developers",
     "version": 3
   },
   "https://t.me/Yandex4Developers/1872": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "0867473c2af5afd27fb6b04ebf29c7196341fedceb068bb94d799233443d394e",
     "events": [
       {
-        "action": "Прочитайте публикацию в источнике.",
+        "action": "Прочитайте полную статью на Хабре, чтобы узнать детали о новой модели прогноза осадков в Яндекс Погоде.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Публикация",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-12-14T12:03:47+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Яндекс для разработчиков",
-        "summary": "☂️ Как мы заменили каскад моделей одной нейросетью и ускорили расчёт карты осадков в пять раз Карта в Яндекс Погоде показывает, где идут осадки и как они будут развиваться в ближайшие два часа. Такой краткосрочный прогноз называют наукастингом. Мы…",
-        "title": "Как мы заменили каскад моделей одной нейросетью и ускорили расчёт карты осадков в пять раз",
+        "summary": "Яндекс Погода улучшила точность краткосрочного прогноза осадков, заменив несколько моделей одной нейросетью, что сократило время расчёта с десяти до двух минут и повысило качество прогноза, особенно на первые 10 минут.",
+        "title": "Как Яндекс заменил каскад моделей одной нейросетью и ускорил прогноз осадков в пять раз",
         "url": "https://t.me/Yandex4Developers/1872",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
     "keep_until": "2026-12-14",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/Yandex4Developers",
     "version": 3
   },
@@ -16868,66 +17197,76 @@
     "version": 3
   },
   "https://t.me/changellenge/9429": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "b4e7d6ff007c97233de21d15c353020837a974295716dc729e4680d97253b460",
     "events": [
       {
-        "action": "Сравните требования с вашим опытом и уточните, как отправить отклик.",
+        "action": "Сверьте требования и условия работы, затем проверьте способ отклика.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:17:37+03:00",
-        "kind": "Стажировка",
+        "kind": "Вакансия",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-12-22T08:02:05+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "summary"
+        ],
         "source": "Changellenge",
-        "summary": "💰 инженер по сопровождению инвестиционных продуктов в Сбер Екатеринбург 💻 продуктовый маркетолог Алисы AI в Яндекс Москва или Санкт-Петербург 5️⃣ бренд-специалист в Х5 Москва ❤️ стажер в отдел аналитики и репликации источников данных в Альфа-Банк Москва 📞…",
+        "summary": "Вакансии инженера, маркетолога, бренд-специалиста и стажёров в Сбер, Яндекс, Х5, Альфа-Банк, МТС и ДРТ в Москве, Санкт-Петербурге и Екатеринбурге.",
         "title": "1 января всех россиян обяжут откликаться на вакансии из нашей подборки",
         "url": "https://t.me/changellenge/9429",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-12-22",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/changellenge",
     "version": 3
   },
   "https://t.me/changellenge/9430": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "93bbddbe6446237345f5e7996322d4875df631da3e19bfd291c54c5260422c82",
     "events": [
       {
-        "action": "Прочитайте подробности в первоисточнике.",
+        "action": "Ждите объявления итогов розыгрыша в пятницу.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
-        "kind": "Новость",
+        "kind": "Мероприятие",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-12-22T12:20:56+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Changellenge",
-        "summary": "🎅 итоги уже в пятницу!",
-        "title": "напоминаем, что мы решили побыть Дедом Морозом и разыграть 10 сладких подарков",
+        "summary": "Changellenge проводит розыгрыш 10 сладких подарков с итогами в пятницу.",
+        "title": "Розыгрыш 10 сладких подарков от Changellenge",
         "url": "https://t.me/changellenge/9430",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
     "keep_until": "2026-12-22",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/changellenge",
     "version": 3
   },
@@ -17450,6 +17789,43 @@
     "source_url": "https://t.me/changellenge",
     "version": 3
   },
+  "https://t.me/changellenge/9447": {
+    "attempted": "2026-12-30T12:30:01+03:00",
+    "changed_at": "2026-12-30T12:30:01+03:00",
+    "digest": "9abcfd35c2808b1ab7dde9f814fc5100f4345c6431aa7e5b9c775c370c43e07b",
+    "events": [
+      {
+        "action": "Сверьте требования и условия работы, затем проверьте способ отклика.",
+        "event_end": null,
+        "event_start": null,
+        "event_status": null,
+        "first_seen": "2026-12-30T12:30:01+03:00",
+        "kind": "Вакансия",
+        "people": [],
+        "provider": "OpenAI",
+        "published_at": "2026-12-30T09:28:03+00:00",
+        "registration_closed": false,
+        "registration_end": null,
+        "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary"
+        ],
+        "source": "Changellenge",
+        "summary": "Вакансии стажёров и специалистов в Москве, Волгограде, Самаре и других городах: backend-разработчик Python, devops, информационная безопасность, консультант и маркетолог.",
+        "title": "Проверенные вакансии: стажёр backend, devops, безопасность и другие",
+        "url": "https://t.me/changellenge/9447",
+        "verified": true
+      }
+    ],
+    "first_seen": "2026-12-30T12:30:01+03:00",
+    "keep_until": "2026-12-30",
+    "model": "gpt-4.1-mini",
+    "provider": "OpenAI",
+    "reviewed": true,
+    "source_url": "https://t.me/changellenge",
+    "version": 3
+  },
   "https://t.me/datafest/1013": {
     "attempted": null,
     "changed_at": "2026-12-29T22:57:01+03:00",
@@ -17707,66 +18083,77 @@
     "version": 3
   },
   "https://t.me/datafest/1021": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "a904a83ef54a4836badb3637e289d32d215506baedc0a6b4026d51c79a715b59",
     "events": [
       {
-        "action": "Прочитайте публикацию в источнике.",
+        "action": "Смотрите новый выпуск подкаста «Капитанский мостик» на видео-каналах ODS и присылайте новости для обсуждения.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
-        "kind": "Публикация",
+        "kind": "Медиа",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-11-08T07:05:07+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "summary",
+          "action"
+        ],
         "source": "Data Fest",
-        "summary": "☀️ Встречайте новый выпуск подкаста \"Капитанский мостик\". Ведущие Валентин Малых и Дмитрий Колодезев обсуждают с Григорием Черновым, специалистом по экономике, новости об ИИ: Kimi за рубли | Нейрохирургия Qwen | ИИ-пузырь лопнул Смотрите видео на каналах ⤵️…",
+        "summary": "Ведущие Валентин Малых и Дмитрий Колодезев обсуждают с Григорием Черновым новости об ИИ: Kimi за рубли, нейрохирургия Qwen и лопнувший ИИ-пузырь. Видео доступно на каналах ODS VK Video и ODS YouTube.",
         "title": "Доброе утро!",
         "url": "https://t.me/datafest/1021",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
     "keep_until": "2026-11-08",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/datafest",
     "version": 3
   },
   "https://t.me/datafest/1022": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "ad4b1b2ccd718f840c80449cd2fcbfdcf864326755454fd4dc5e9f097b948462",
     "events": [
       {
-        "action": "Прочитайте подробности в первоисточнике.",
+        "action": "Посмотрите видео выпуска на каналах ODS VK Video и ODS YouTube, присылайте новости для обсуждения в канал \"Дата-капитаны\".",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
-        "kind": "Новость",
+        "kind": "Публикация",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-11-15T07:00:29+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Data Fest",
-        "summary": "☀️ Встречайте новый выпуск подкаста \"Капитанский мостик\". Ведущие Валентин Малых и Дмитрий Колодезев обсуждают новости об ИИ: Microsoft лежит | Китай на NVIDIA | Закладки в LLM Смотрите видео на каналах ⤵️ ODS VK Video ODS YouTube 📩 Присылайте новости для…",
-        "title": "Доброе утро!",
+        "summary": "Ведущие Валентин Малых и Дмитрий Колодезев обсуждают новости об ИИ: Microsoft, Китай и NVIDIA, закладки в LLM.",
+        "title": "Новый выпуск подкаста \"Капитанский мостик\" о новостях ИИ",
         "url": "https://t.me/datafest/1022",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
     "keep_until": "2026-11-15",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/datafest",
     "version": 3
   },
@@ -17803,34 +18190,40 @@
     "version": 3
   },
   "https://t.me/datafest/1024": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "6f3383ca4c97701a8c03af568437381a357af4faff971a1bde7e88641bb5248c",
     "events": [
       {
-        "action": "Прочитайте публикацию в источнике.",
+        "action": "Смотрите новый выпуск подкаста \"Капитанский мостик\" на каналах ODS VK Video и YouTube.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
-        "kind": "Публикация",
+        "kind": "Медиа",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-11-22T11:52:48+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Data Fest",
-        "summary": "Всем привет! Встречайте новый выпуск подкаста \"Капитанский мостик\". Ведущие Валентин Малых и Дмитрий Колодезев обсуждают темы: Модель-призрак Gestalt | Алиса на бирже | Чипы-заложники Смотрите видео на каналах ⤵️ ODS VK Video ODS YouTube 📩 Присылайте новости…",
-        "title": "Встречайте новый выпуск подкаста \"Капитанский мостик\". Ведущие Валентин Малых и Дмитрий Колодезев обсуждают…",
+        "summary": "Ведущие Валентин Малых и Дмитрий Колодезев обсуждают модель-призрак Gestalt, Алису на бирже и чипы-заложники. Видео доступно на ODS VK Video и YouTube.",
+        "title": "Новый выпуск подкаста \"Капитанский мостик\" с обсуждением актуальных тем",
         "url": "https://t.me/datafest/1024",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
     "keep_until": "2026-11-22",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/datafest",
     "version": 3
   },
@@ -18251,71 +18644,83 @@
     "version": 3
   },
   "https://t.me/deep_learning_school_news/718": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "27e42c0bd13cc5f323cf6e0448494f224602578adbcd101f33725c1fbab02cf6",
     "events": [
       {
-        "action": "Изучите правила и проверьте сроки регистрации и отправки решения.",
+        "action": "Следите за открытием регистрации и участвуйте в онлайн-лекциях Diffusion Week 2026 с 29 октября по 7 ноября.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:17:37+03:00",
-        "kind": "Соревнование",
+        "kind": "Мероприятие",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-10-14T17:00:01+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Deep Learning School",
-        "summary": "🟥Diffusion Week 2026 Хотим анонсировать наше новое мероприятие — Diffusion Week 2026! Это серия онлайн-лекций о диффузионных моделях от DLS. С 29 октября по 7 ноября мы разберём основы диффузионных моделей и пойдём дальше: спикеры из исследовательских команд…",
-        "title": "Diffusion Week 2026",
+        "summary": "Diffusion Week 2026 — онлайн-лекции с 29 октября по 7 ноября о диффузионных моделях, включая видеодиффузию, world models, интерпретируемость и ускорение. Спикеры из Kandinsky и AIRI. Планируется тематическое соревнование.",
+        "title": "Diffusion Week 2026: серия онлайн-лекций о диффузионных моделях",
         "url": "https://t.me/deep_learning_school_news/718",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-10-14",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/deep_learning_school_news",
     "version": 3
   },
   "https://t.me/deep_learning_school_news/720": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "94d5e6d5430091295bedbf0ecb65c27fafd2cf6e909f82d20108f566316649f5",
     "events": [
       {
-        "action": "Уточните время и место лекции и проверьте, нужна ли регистрация.",
+        "action": "Присоединяйтесь к лекции Reading Group #6 15 октября в 19:00 по ссылке на подключение.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:17:37+03:00",
         "kind": "Лекция",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-10-15T15:50:18+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Deep Learning School",
-        "summary": "⚡ Reading Group #6 — Прагматичный подход к галлюцинациям LLM Дорогие подписчики, продолжаем сезон Reading Group! 🎉 На новой лекции, 15 октября в 19:00 (Мск) поговорим о том, как возникают галлюцинации больших языковых моделей, можно ли заранее…",
-        "title": "Reading Group #6 — Прагматичный подход к галлюцинациям LLM Дорогие подписчики, продолжаем сезон Reading Group!",
+        "summary": "15 октября в 19:00 (Мск) лекция Алексея Зайцева о причинах и прогнозировании галлюцинаций больших языковых моделей в рамках Reading Group.",
+        "title": "Reading Group #6: Прагматичный подход к галлюцинациям LLM",
         "url": "https://t.me/deep_learning_school_news/720",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-10-15",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/deep_learning_school_news",
     "version": 3
   },
   "https://t.me/deep_learning_school_news/721": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "a2c2e03400e684f6881ece861b80387a9ece32555c064b9ff313246ce0eb9fa3",
     "events": [
@@ -18347,66 +18752,78 @@
     "version": 3
   },
   "https://t.me/deep_learning_school_news/722": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "049bd9e39d4045e4cd85bfc8da52b1470f5aa3874998732cd5207aeeeeb685b5",
     "events": [
       {
-        "action": "Уточните время и место лекции и проверьте, нужна ли регистрация.",
+        "action": "Просмотрите записи лекций и презентации, а также изучите материалы на GitHub для углубленного понимания темы.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:17:37+03:00",
-        "kind": "Лекция",
+        "kind": "Материалы",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-10-19T18:18:07+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Deep Learning School",
-        "summary": "🦉Материалы про Альтернативные подходы к LLM и Галлюцинации Публикуем записи и материалы прошедших открытых лекций: 1️⃣Алексей Зайцев — Прагматичный подход к галлюцинациям LLM 📺 Запись Youtube 👮‍♂️ Запись VK 📠 Презентация 2️⃣ Валентин Малых — Альтернативные…",
-        "title": "Материалы про Альтернативные подходы к LLM и Галлюцинации",
+        "summary": "Опубликованы записи и презентации лекций Алексея Зайцева и Валентина Малых по теме галлюцинаций LLM и альтернативных архитектур. Доступны видео на Youtube и VK, а также материалы на GitHub.",
+        "title": "Материалы лекций по альтернативным подходам к LLM и галлюцинациям",
         "url": "https://t.me/deep_learning_school_news/722",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-10-19",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/deep_learning_school_news",
     "version": 3
   },
   "https://t.me/deep_learning_school_news/723": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "94e97b87e9ec5a9d6301a9b940830e435412c185773a384611f279dba70e9405",
     "events": [
       {
-        "action": "Изучите правила и проверьте сроки регистрации и отправки решения.",
+        "action": "Вступите в чат Diffusion Week и подключайтесь к трансляциям лекций. Следите за подробностями соревнования.",
         "event_end": "2026-11-06",
         "event_start": "2026-10-29",
         "event_status": null,
         "first_seen": "2026-12-29T22:17:37+03:00",
-        "kind": "Соревнование",
+        "kind": "Мероприятие",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-10-21T15:05:26+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Deep Learning School",
-        "summary": "🟥Diffusion Week 2026: предварительное расписание Хотим напомнить про наше новое мероприятие — Diffusion Week 2026! Это серия онлайн-лекций о диффузионных моделях от DLS, которая пройдет с 29 октября по 6 ноября, в рамках которой мы разберём основы и…",
-        "title": "Diffusion Week 2026: предварительное расписание",
+        "summary": "С 29 октября по 6 ноября 2026 года пройдет серия онлайн-лекций о диффузионных моделях с участием команд Kandinsky и AIRI. Параллельно стартует соревнование по мультиконцептной персонализации с тремя треками.",
+        "title": "Diffusion Week 2026: онлайн-лекции и соревнование по диффузионным моделям",
         "url": "https://t.me/deep_learning_school_news/723",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-11-06",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/deep_learning_school_news",
     "version": 3
   },
@@ -18920,98 +19337,116 @@
     "version": 3
   },
   "https://t.me/fasietalks/1260": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "33c9da921aeb9f6d550f749dce476cbd3a507aee9b3151930556f89fce1d7c48",
     "events": [
       {
-        "action": "Выберите интересные доклады и проверьте условия участия.",
+        "action": "Читайте подробности форума «ТехПред-2026» и следите за развитием университетского технологического предпринимательства.",
         "event_end": "2026-12-08",
         "event_start": "2026-12-07",
         "event_status": null,
         "first_seen": "2026-12-29T22:17:37+03:00",
-        "kind": "Конференция",
+        "kind": "Мероприятие",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-12-07T15:10:23+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Фонд содействия инновациям",
-        "summary": "В первый день обсудили переход Платформы университетского технологического предпринимательства от образовательных задач к созданию инженерных команд и технологий для индустрии. «За пять лет Платформа университетского технологического предпринимательства…",
-        "title": "В Москве стартовал форум «ТехПред-2026»",
+        "summary": "На форуме «ТехПред-2026» обсудили переход Платформы университетского технологического предпринимательства к созданию инженерных команд и технологий для индустрии. Представлены результаты: более 1 млн участников, 6 тыс. тренингов, 40 тыс. стартапов и 9 тыс. гра",
+        "title": "Форум «ТехПред-2026» в Москве: развитие университетского технологического предпринимательства",
         "url": "https://t.me/fasietalks/1260",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-12-08",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/fasietalks",
     "version": 3
   },
   "https://t.me/fasietalks/1264": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "cb1f9d3ca15a6b0653af9dea010fb47be85f399e6dda592112ab48a03b82044e",
     "events": [
       {
-        "action": "Сверьте требования к заявителям и проверьте перечень документов для подачи заявки.",
+        "action": "Узнайте подробности о новом конкурсе и подготовьте заявку для участия в 2027 году.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Грант",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-12-08T11:15:01+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Фонд содействия инновациям",
-        "summary": "🎤🎤🎤🎤🎤 На форуме «ТехПред-2026» состоялась презентация нового конкурса Фонда Недостающее звено 📣 Благодарим всех, кто вчера присутствовал на нашей сессии «Второй грант или первый заказчик: что нужно университетскому стартапу после первых денег» или смотрел…",
-        "title": "На форуме «ТехПред-2026» состоялась презентация нового конкурса Фонда",
+        "summary": "Фонд содействия инновациям представил новый конкурс с грантом 2,5 млн ₽ на 12 месяцев для юридических лиц со статусом МТК, созданных в рамках главного конкурса для студентов. Проекты должны соответствовать одному из 6 направлений, включая цифровые технологии и",
+        "title": "Новый конкурс Фонда содействия инновациям для университетских стартапов в 2027 году",
         "url": "https://t.me/fasietalks/1264",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
     "keep_until": "2026-12-08",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/fasietalks",
     "version": 3
   },
   "https://t.me/fasietalks/1265": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "ad019875edcd6ccb9df84757434dd40963c0688e4abf9bd9b8cb3b1cbb164677",
     "events": [
       {
-        "action": "Прочитайте подробности в первоисточнике.",
+        "action": "Победителям необходимо зарегистрировать компанию или направить документы для оформления гранта в установленные сроки.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
-        "kind": "Новость",
+        "kind": "Грант",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-12-11T13:25:32+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Фонд содействия инновациям",
-        "summary": "🌟🌟🌟 Определены результаты конкурса «Старт-Медизделия» Яркое завершение недели! 🏁 Стараемся по пятницам радовать вас: публикуем #итоги совместного с Минпромторгом РФ конкурса для стартапов, готовых к созданию новых медицинских изделий! 🏁 поддержку получат…",
-        "title": "Определены результаты конкурса «Старт-Медизделия»",
+        "summary": "Опубликованы результаты конкурса «Старт-Медизделия» совместно с Минпромторгом РФ. Поддержку получат авторы 11 проектов, готовых создавать новые медицинские изделия.",
+        "title": "Итоги конкурса «Старт-Медизделия»: поддержка 11 стартапов",
         "url": "https://t.me/fasietalks/1265",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
     "keep_until": "2026-12-11",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/fasietalks",
     "version": 3
   },
@@ -19426,6 +19861,107 @@
     "source_url": "https://t.me/fasietalks",
     "version": 3
   },
+  "https://t.me/fasietalks/1277": {
+    "attempted": "2026-12-30T12:30:01+03:00",
+    "changed_at": "2026-12-30T12:30:01+03:00",
+    "digest": "a515c196ed8305a3c7c0fb7c10374fa6439bba6969a5a82a5bfb93faae08f16c",
+    "events": [
+      {
+        "action": "Прочитайте подробный отчёт о достижениях Фонда и планах на 2027 год в оригинальном материале.",
+        "event_end": null,
+        "event_start": null,
+        "event_status": null,
+        "first_seen": "2026-12-30T12:30:01+03:00",
+        "kind": "Публикация",
+        "people": [],
+        "provider": "OpenAI",
+        "published_at": "2026-12-30T09:05:22+00:00",
+        "registration_closed": false,
+        "registration_end": null,
+        "registration_start": null,
+        "reviewed_fields": [
+          "summary",
+          "action"
+        ],
+        "source": "Фонд содействия инновациям",
+        "summary": "В 2026 году Фонд провёл 31 конкурс, помог около 700 малым технологическим компаниям получить статус МТК и определил 3,1 тыс. победителей среди 29,3 тыс. заявок.",
+        "title": "2026 год для Фонда: наши результаты и достижения",
+        "url": "https://t.me/fasietalks/1277",
+        "verified": true
+      }
+    ],
+    "first_seen": "2026-12-30T12:30:01+03:00",
+    "keep_until": "2026-12-30",
+    "model": "gpt-4.1-mini",
+    "provider": "OpenAI",
+    "reviewed": true,
+    "source_url": "https://t.me/fasietalks",
+    "version": 3
+  },
+  "https://t.me/hackathons/922": {
+    "attempted": null,
+    "changed_at": "2026-12-30T12:30:01+03:00",
+    "digest": "e07431c06720ef93db574e271ec37190bc6627d474a6fe7905eed840dc306b0f",
+    "events": [
+      {
+        "action": "Прочитайте публикацию в источнике.",
+        "event_end": null,
+        "event_start": null,
+        "event_status": null,
+        "first_seen": "2026-12-30T12:30:01+03:00",
+        "kind": "Публикация",
+        "people": [],
+        "published_at": "2026-09-12T09:41:10+00:00",
+        "registration_closed": false,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Hackathon list",
+        "summary": "Чтобы не пропустить полезные — сохраните каналы 1. Бесплатные IT мероприятия 2. IT мероприятия Москва 3. IT мероприятия Санкт Петербург",
+        "title": "В России можно посещать бесплатные IT-мероприятия хоть каждый день: как оффлайн, так и онлайн",
+        "url": "https://t.me/hackathons/922",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-30T12:30:01+03:00",
+    "keep_until": "2026-09-12",
+    "model": "gpt-4.1-mini",
+    "provider": "OpenAI",
+    "reviewed": false,
+    "source_url": "https://t.me/hackathons",
+    "version": 3
+  },
+  "https://t.me/hackathons/924": {
+    "attempted": null,
+    "changed_at": "2026-12-30T12:30:01+03:00",
+    "digest": "84d10d65c270d7f1e8171993c10dbb133e5c5d15a0fbd48ebb5e732979b522d7",
+    "events": [
+      {
+        "action": "Изучите задачи и правила участия. Проверьте, можно ли зарегистрироваться одному или нужна команда.",
+        "event_end": "2026-09-27",
+        "event_start": null,
+        "event_status": null,
+        "first_seen": "2026-12-30T12:30:01+03:00",
+        "kind": "Хакатон",
+        "people": [],
+        "published_at": "2026-09-15T13:04:51+00:00",
+        "registration_closed": false,
+        "registration_end": null,
+        "registration_start": null,
+        "source": "Hackathon list",
+        "summary": "Санкт-Петербург, Красноярск или онлайн из любой точки страны. Стартуем 18 сентября. За выходные участники доводят одну из задач до рабочего решения. Санкт-Петербург. К 2035 году над Землёй должен работать топливный узел, у которого заправляются корабли, и…",
+        "title": "Хакатон на космических данных",
+        "url": "https://t.me/hackathons/924",
+        "verified": false
+      }
+    ],
+    "first_seen": "2026-12-30T12:30:01+03:00",
+    "keep_until": "2026-09-27",
+    "model": "gpt-4.1-mini",
+    "provider": "OpenAI",
+    "reviewed": false,
+    "source_url": "https://t.me/hackathons",
+    "version": 3
+  },
   "https://t.me/hackathons/925": {
     "attempted": null,
     "changed_at": "2026-12-29T22:57:01+03:00",
@@ -19587,39 +20123,45 @@
     "version": 3
   },
   "https://t.me/hackathons/931": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "21f978b7c6488f95477d46b6bedf6c8b1c826d662c603998032d90b38df35259",
     "events": [
       {
-        "action": "Прочитайте подробности в первоисточнике.",
+        "action": "Посмотрите записи докладов с конференции E-CODE и ознакомьтесь с итогами хакатона Робозон.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
-        "kind": "Новость",
+        "kind": "Хакатон",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-09-25T11:05:14+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Hackathon list",
-        "summary": "Итоги: 732 команды, 9 победителей и 15 000 000 ₽ Этим летом Ozon Tech проводил инженерный хакатон с заданиями на стыке ИТ и индустриальной робототехники. Участникам предложили три трека по автоматизации и роботизации сортировочных процессов. Питчинг…",
-        "title": "Робозон",
+        "summary": "Летний инженерный хакатон Робозон собрал 732 команды и 3 662 инженера, предложив три трека по автоматизации и роботизации сортировочных процессов. Финалисты получили призы на сумму 15 000 000 ₽, а прототипы решений были представлены на конференции E-CODE.",
+        "title": "Итоги хакатона Робозон от Ozon Tech с призовым фондом 15 млн ₽",
         "url": "https://t.me/hackathons/931",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
     "keep_until": "2026-09-25",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/hackathons",
     "version": 3
   },
   "https://t.me/hackathons/932": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "4e0d91c03394ddeb7aaa922906e22e2f9b81abdda2c9746de8bc35bb05fcea3e",
     "events": [
@@ -19631,27 +20173,31 @@
         "first_seen": "2026-12-29T22:17:37+03:00",
         "kind": "Конкурс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-09-28T08:26:20+00:00",
         "registration_closed": false,
         "registration_end": "2026-09-30",
         "registration_start": null,
+        "reviewed_fields": [
+          "title"
+        ],
         "source": "Hackathon list",
         "summary": "🔔 Успей присоединиться к конкурсу «Экспедиция DS. Комплексирование» Разработай ПО для поиска археологических объектов в рельефе, на поверхности и под землёй в культурном слое и материке – поработай не только с обработанными, но и с исходными данными, чтобы…",
-        "title": "Успей присоединиться к конкурсу «Экспедиция DS. Комплексирование»",
+        "title": "Конкурс «Экспедиция DS. Комплексирование» с призовым фондом 30 млн ₽",
         "url": "https://t.me/hackathons/932",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-09-30",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/hackathons",
     "version": 3
   },
   "https://t.me/hackathons/933": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "e99ec20371556dcfb22ed2e4ad92fea09cc1f7b3ff26c2fa514cc39c5061ec98",
     "events": [
@@ -19663,27 +20209,32 @@
         "first_seen": "2026-12-29T22:17:37+03:00",
         "kind": "Хакатон",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-09-30T07:45:59+00:00",
         "registration_closed": false,
         "registration_end": "2026-10-11",
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary"
+        ],
         "source": "Hackathon list",
-        "summary": "На продуктовом ИИ-хакатоне «Точка сборки» от Академии цифрового развития тебя ждут три реальных бизнес-кейса: • GigaCowork — ИИ-помощник для создания образовательных программ; • DBI — голосовой помощник для записи в клинику; • М.Видео — ИИ-решение для…",
-        "title": "Создай решение для М.Видео, DBI или GigaCowork",
+        "summary": "Продуктовый ИИ-хакатон «Точка сборки» предлагает решить реальные бизнес-задачи от М.Видео, DBI и GigaCowork с призовым фондом 900 000 ₽. Участники получат доступ к вычислительным мощностям и обратную связь от компаний.",
+        "title": "ИИ-хакатон «Точка сборки» с кейсами М.Видео, DBI и GigaCowork",
         "url": "https://t.me/hackathons/933",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-10-31",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/hackathons",
     "version": 3
   },
   "https://t.me/hackathons/935": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "4d5e8e1aaf334198b3dd892dd0605d1b5ef5fb135845c737d6c431e7785d75d3",
     "events": [
@@ -20161,34 +20712,40 @@
     "version": 3
   },
   "https://t.me/hackathonsrus/1664": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "1ba42205cd0958a0740b52a3d51160d5695d06aeab75a16a9167ad948b7f8041",
     "events": [
       {
-        "action": "Изучите задачи и правила участия. Проверьте, можно ли зарегистрироваться одному или нужна команда.",
+        "action": "Следите за ходом хакатона Hack iN Home 2026 и поддержите команды в их работе и защите проектов.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:17:37+03:00",
         "kind": "Хакатон",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-12-06T13:37:10+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Хакатоны.рус",
-        "summary": "🟣 Более 300 участников, 90 команд и 15 вузов: в СТАНКИНе стартовал Hack iN Home 2026! В МГТУ «СТАНКИН» стартовал традиционный хакатон Hack iN Home 2026, организованный Центром студенческих инициатив и стартапов. В этом году он объединил студентов из более…",
-        "title": "Более 300 участников, 90 команд и 15 вузов: в СТАНКИНе стартовал Hack iN Home 2026!",
+        "summary": "В МГТУ «СТАНКИН» стартовал хакатон Hack iN Home 2026 с участием студентов из более 15 вузов. Партнёры — Альфа-Банк, 1С, Ростелеком, Росатом. Впереди работа с экспертами и финальная защита 6 декабря.",
+        "title": "Hack iN Home 2026 в МГТУ «СТАНКИН»: более 300 участников и 90 команд",
         "url": "https://t.me/hackathonsrus/1664",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-12-06",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/hackathonsrus",
     "version": 3
   },
@@ -20764,44 +21321,50 @@
     "version": 3
   },
   "https://t.me/iai_msu/295": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "5969322cd720b2e0e423a10f2a390726ac159549054d8cf41c91488a24f326a5",
     "events": [
       {
-        "action": "Прочитайте подробности в первоисточнике.",
+        "action": "Посмотрите трансляцию дискуссии «Как чинить человека?» и узнайте о современных нейротехнологиях и применении ИИ в медицине.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
-        "kind": "Новость",
+        "kind": "Мероприятие",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-11-14T09:01:00+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Институт ИИ МГУ",
-        "summary": "10 ноября в музее «АТОМ» прошла дискуссия «Как „чинить“ человека?» проекта «Атомные дискуссии». Спикеры обсудили два направления, которые сегодня меняют медицину: тканевую инженерию и нейроинтерфейсы. Михаил Лебедев, нейрофизиолог, профессор МГУ и…",
-        "title": "Михаил Лебедев выступил на «Атомных дискуссиях» в музее «АТОМ»",
+        "summary": "10 ноября в музее «АТОМ» прошла дискуссия проекта «Атомные дискуссии» о тканевой инженерии и нейроинтерфейсах с участием профессора МГУ Михаила Лебедева. Обсуждались границы между лечением и улучшением человека.",
+        "title": "Дискуссия «Как чинить человека?» с Михаилом Лебедевым в музее «АТОМ»",
         "url": "https://t.me/iai_msu/295",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
     "keep_until": "2026-11-14",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/iai_msu",
     "version": 3
   },
   "https://t.me/iai_msu/296": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "3391e1e9cbb4d36aec351558d3826e5089c8081a15bfd621753aa44954039944",
     "events": [
       {
-        "action": "Посмотрите программу и уточните, как присоединиться к встрече.",
+        "action": "Посетите митап VK JT Видео 28 ноября и послушайте доклад Дмитрия Ватолина о современных технологиях видеосжатия и качестве видео.",
         "event_end": null,
         "event_start": "2026-11-28",
         "event_status": null,
@@ -20810,59 +21373,71 @@
         "people": [
           "Дмитрий Ватолин"
         ],
+        "provider": "OpenAI",
         "published_at": "2026-11-16T08:00:34+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Институт ИИ МГУ",
-        "summary": "28 ноября в Москве пройдёт VK JT Видео — техническая конференция для специалистов, которые создают видеопродукты и инфраструктуру вокруг них. Дмитрий Ватолин, руководитель лаборатории «Интеллектуальный анализ видео» Института ИИ МГУ, выступит с докладом…",
-        "title": "Качество видео в российских сервисах: Дмитрий Ватолин откроет митап VK JT Видео",
+        "summary": "28 ноября в Москве пройдет техническая конференция VK JT Видео для специалистов видеопродуктов. Дмитрий Ватолин из Института ИИ МГУ выступит с докладом о сравнении кодеков, видеохостингов и качестве видеозвонков в России.",
+        "title": "Митап VK JT Видео с докладом Дмитрия Ватолина о качестве видео в российских сервисах",
         "url": "https://t.me/iai_msu/296",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-11-28",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/iai_msu",
     "version": 3
   },
   "https://t.me/iai_msu/297": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "9a8e245c1e650f1578cce8557dd3b04b9066b3ec3f08e5004dc13fc7f17e7f69",
     "events": [
       {
-        "action": "Прочитайте публикацию в источнике.",
+        "action": "Посмотрите видео с лекцией профессора Константина Воронцова о роли ИИ в коммуникациях и построении знаний.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
-        "kind": "Публикация",
+        "kind": "Лекция",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-11-17T07:29:48+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Институт ИИ МГУ",
-        "summary": "▫️ ИИ — архитектор системы знаний Те, кто управляют каналами коммуникаций, несут ответственность за формирование картины мира, и в этом смысле они имеют колоссальную власть. И она должна быть направлена на поиск истины и защиту человеческого достоинства,…",
-        "title": "▫ ИИ — архитектор системы знаний",
+        "summary": "Профессор РАН Константин Воронцов рассказал о роли ИИ в формировании картины мира и важности поиска истины и защиты человеческого достоинства. Видео с подробностями и визуальными методами.",
+        "title": "ИИ как архитектор системы знаний — мнение профессора Константина Воронцова",
         "url": "https://t.me/iai_msu/297",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
     "keep_until": "2026-11-17",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/iai_msu",
     "version": 3
   },
   "https://t.me/iai_msu/298": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "4bbe1879dda51efcfa3ecf9827ebcd149ec344cd7229b964504a3e7194a2b09c",
     "events": [
@@ -21275,66 +21850,77 @@
     "version": 3
   },
   "https://t.me/msumfk/164": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "e207491b358b9c82db28aa9d88b19ba25d19ec71687c8aa9becc436f26a714c5",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Зарегистрируйтесь сегодня, чтобы принять участие в воркшопе и ознакомьтесь с содержанием лекций.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
-        "kind": "Курс",
+        "kind": "Мероприятие",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2024-12-03T14:02:10+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "summary",
+          "action"
+        ],
         "source": "CS & DS · МГУ",
-        "summary": "❗️Уважаемые слушатели и выпускники наших курсов! Напоминаем, что сегодня последний день, когда можно зарегистрироваться на воркшоп «ИИ в науке и индустрии», который пройдет уже в эту субботу! Также вы можете ознакомиться с содержанием лекций на карточках. 📇",
+        "summary": "Сегодня последний день регистрации на воркшоп «ИИ в науке и индустрии», который пройдет в эту субботу. Также доступно содержание лекций на карточках.",
         "title": "Уважаемые слушатели и выпускники наших курсов!",
         "url": "https://t.me/msumfk/164",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
     "keep_until": "2024-12-03",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/msumfk",
     "version": 3
   },
   "https://t.me/msumfk/167": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "e6464160f26cacf71304fec20410a652eba8257bf332e4748723e94486d6300c",
     "events": [
       {
-        "action": "Срок регистрации прошёл. Проверьте итоги или анонс следующего набора.",
+        "action": "Заполните форму с выбором лекций для участия в воркшопе. Если не регистрировались ранее, можно прийти и заполнить форму на месте.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
-        "kind": "Курс",
+        "kind": "Мероприятие",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2024-12-05T14:01:08+00:00",
         "registration_closed": false,
         "registration_end": "2024-12-03",
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "CS & DS · МГУ",
-        "summary": "✨Уважаемые слушатели и выпускники наших курсов! 🤯 Напоминаем, что в эту субботу пройдет воркшоп “ИИ в науке и индустрии”! Пожалуйста, заполните форму, выбрав лекции, которые вы собираетесь посетить. Если вы не успели зарегистрироваться ранее, вы также можете…",
-        "title": "Уважаемые слушатели и выпускники наших курсов!",
+        "summary": "В эту субботу пройдет воркшоп «ИИ в науке и индустрии». Участникам нужно заполнить форму с выбором лекций. Фирменный мерч получат только слушатели, зарегистрировавшиеся до 3 декабря и подтвердившие участие.",
+        "title": "Воркшоп «ИИ в науке и индустрии» в МГУ",
         "url": "https://t.me/msumfk/167",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
     "keep_until": "2024-12-05",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/msumfk",
     "version": 3
   },
@@ -22038,6 +22624,43 @@
     "source_url": "https://t.me/naukamsu",
     "version": 3
   },
+  "https://t.me/naukamsu/18965": {
+    "attempted": "2026-12-30T12:30:01+03:00",
+    "changed_at": "2026-12-30T12:30:01+03:00",
+    "digest": "d357d00b062f0bba9b422ed791945581b9175b654e7a2bcb6706278a469e1525",
+    "events": [
+      {
+        "action": "Прочитайте подробности о жизни и достижениях Анатолия Логунова в оригинальном материале.",
+        "event_end": null,
+        "event_start": null,
+        "event_status": null,
+        "first_seen": "2026-12-30T12:30:01+03:00",
+        "kind": "Публикация",
+        "people": [],
+        "provider": "OpenAI",
+        "published_at": "2026-12-30T09:15:01+00:00",
+        "registration_closed": false,
+        "registration_end": null,
+        "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "action"
+        ],
+        "source": "МГУ",
+        "summary": "#летопись_мгу Он мечтал об авиации, а стал исследовать устройство Вселенной. Руководил крупнейшим ускорителем, спорил с общей теорией относительности и возглавлял МГУ в годы, когда распадалась страна. 30 декабря исполняется 1️⃣0️⃣0️⃣лет со дня рождения…",
+        "title": "Анатолий Логунов: физик, при котором МГУ получил автономию",
+        "url": "https://t.me/naukamsu/18965",
+        "verified": true
+      }
+    ],
+    "first_seen": "2026-12-30T12:30:01+03:00",
+    "keep_until": "2026-12-30",
+    "model": "gpt-4.1-mini",
+    "provider": "OpenAI",
+    "reviewed": true,
+    "source_url": "https://t.me/naukamsu",
+    "version": 3
+  },
   "https://t.me/odscourses/135": {
     "attempted": null,
     "changed_at": "2026-12-29T22:57:01+03:00",
@@ -22327,7 +22950,7 @@
     "version": 3
   },
   "https://t.me/odscourses/144": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "d731d5cf29d74a8088e81832256d08311141cd802f7cd84a14b7cdb8605bca66",
     "events": [
@@ -22359,66 +22982,78 @@
     "version": 3
   },
   "https://t.me/odscourses/145": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "30563f2a705018885c37f8e82ee7718d89c69fbe080acc3103f51c3026d4e24b",
     "events": [
       {
-        "action": "Уточните время и место лекции и проверьте, нужна ли регистрация.",
+        "action": "Подключитесь к лекции в указанное время, выполните тесты до дедлайнов, смотрите записи прошлых лекций на странице курса.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:17:37+03:00",
         "kind": "Лекция",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-09-29T12:02:34+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Курсы ODS",
-        "summary": "Всем привет! ▫️Сегодня в 18:45 по мск состоится третья лекция курса Natural Language Processing& LLMs - 🔗 ссылка для подключения ▫️Открыт блок с Test 3⚡️Дедлайн выполнения теста до 13 октября 23:59 (мск) ▫️Напоминаем о выполнении предыдущих заданий курса:…",
-        "title": "▫ Сегодня в 18:45 по мск состоится третья лекция курса Natural Language Processing& LLMs - ссылка для…",
+        "summary": "Лекция курса NLP & LLMs состоится 29 сентября 18:45 мск. Открыт блок с тестом 3, дедлайн 13 октября. Напоминание о дедлайнах предыдущих заданий.",
+        "title": "Третья лекция курса Natural Language Processing & LLMs",
         "url": "https://t.me/odscourses/145",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-09-29",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/odscourses",
     "version": 3
   },
   "https://t.me/odscourses/146": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "04b5b407dcf168e3a52589988b91bce1509ff597cad3c4d9b114765aab4830ec",
     "events": [
       {
-        "action": "Уточните время и место лекции и проверьте, нужна ли регистрация.",
+        "action": "Выполните домашнее задание 3 до 15 октября и предыдущие задания курса в указанные сроки.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:17:37+03:00",
-        "kind": "Лекция",
+        "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-10-01T11:00:48+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Курсы ODS",
-        "summary": "Привет! В курсе Open ML Course: Классические модели ML открыты новые блоки: Лекция 3. Выбор модели и Домашнее задание 3 (тест) , дедлайн выполнения ДЗ-3 до 15 октября 23:59 (мск) Не забудьте выполнить предыдущие задания курса: ⚡️Дедлайн выполнения ДЗ-1 до 01…",
-        "title": "В курсе Open ML Course: Классические модели ML открыты новые блоки",
+        "summary": "В курсе Open ML Course открыты новые блоки, включая лекцию 3 и домашнее задание 3 с дедлайном 15 октября. Напоминаем о дедлайнах предыдущих заданий.",
+        "title": "Open ML Course: Классические модели ML — новые блоки и домашние задания",
         "url": "https://t.me/odscourses/146",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-10-01",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/odscourses",
     "version": 3
   },
@@ -22938,39 +23573,43 @@
     "version": 3
   },
   "https://t.me/postypashki_old/2069": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "14758fc5c61a1b948130ea4a3062227e18ad5c48dcf62f005d1c14407b00c99a",
     "events": [
       {
-        "action": "Уточните время и место лекции и проверьте, нужна ли регистрация.",
+        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:17:37+03:00",
-        "kind": "Лекция",
+        "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-12-14T15:11:59+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "summary"
+        ],
         "source": "Поступашки",
-        "summary": "После того, как освоена теория, хочется применить знания на реальных задачах. Специально для вас собрали 5 самых популярных кейсов с конкретным ТЗ, которые спрашивают на собесе и их можно реализовать заранее и уже на самом собеседовании отвечать без паники.…",
+        "summary": "Курс предлагает 5 пет-проектов для практики ML System Design: прогноз спроса, поиск по документации, обновление рекомендаций, проверка моделей на GitHub, расшифровка лекций с очередью заданий. Экспертная поддержка и код-ревью.",
         "title": "5 пет-проектов, с которыми ты разберёшься в ML System Design",
         "url": "https://t.me/postypashki_old/2069",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-12-14",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/postypashki_old",
     "version": 3
   },
   "https://t.me/postypashki_old/2070": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "ff2ff1b36861791cb2e5ab60aa1024bcbed8535a8d6e05446194213c1ff9d892",
     "events": [
@@ -23108,66 +23747,76 @@
     "version": 3
   },
   "https://t.me/postypashki_old/2071#item-4": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "7c06fb4d8d88022c36de30d8853661bbd5ddbe69c6258d68f7b2dee1b2bfa19d",
     "events": [
       {
-        "action": "Прочитайте публикацию в источнике.",
+        "action": "Прочитайте подробности обсуждения ML System Design для понимания подходов к обновлению данных и обработке версий.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
-        "kind": "Публикация",
+        "kind": "Стажировка",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-12-16T16:57:03+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "summary",
+          "action"
+        ],
         "source": "Поступашки",
-        "summary": "ML System Design. На секции системного дизайна спросили, как я обновлю список совпадений, если продавец поменял в описании количество штук в упаковке. Я предложил брать события из Kafka, пересчитывать только вектор текста и вместе с готовым вектором фото…",
+        "summary": "На секции системного дизайна обсуждались вопросы обновления списка совпадений при изменении описания товара и обработка обновлений в обратном порядке с использованием версий карточек.",
         "title": "Четвёртый собес",
         "url": "https://t.me/postypashki_old/2071",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
     "keep_until": "2026-12-16",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/postypashki_old",
     "version": 3
   },
   "https://t.me/postypashki_old/2071#item-5": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "1ad2b974522cab5b953148115257d71353a34470746002d0d1a9a5319ae66d55",
     "events": [
       {
-        "action": "Прочитайте публикацию в источнике.",
+        "action": "Изучите материалы по аналитике, машинному обучению и другим направлениям в открытых банках собесов и тестовых заданий.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
-        "kind": "Публикация",
+        "kind": "Материалы",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-12-16T16:57:03+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "summary",
+          "action"
+        ],
         "source": "Поступашки",
-        "summary": "Встреча с командой Дали две группы по десять карточек. Внутри каждой модель правильно нашла все 45 пар, а между группами провела одну ошибочную связь. Попросили посчитать precision до и после объединения всех связанных карточек в одну группу. У меня…",
+        "summary": "Обсуждение точности поиска связей в группах карточек и применение методов поиска сообществ в графах для улучшения результатов. Дополнительные материалы по аналитике, машинному обучению и другим направлениям.",
         "title": "Пятый собес",
         "url": "https://t.me/postypashki_old/2071",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
     "keep_until": "2026-12-16",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/postypashki_old",
     "version": 3
   },
@@ -24050,34 +24699,39 @@
     "version": 3
   },
   "https://t.me/vse_v_shad/822": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "49ceeb04a55426bcf315ee4361fa0eb8a9421cb02779b55bd596f76771842a1b",
     "events": [
       {
-        "action": "Срок регистрации прошёл. Проверьте итоги или анонс следующего набора.",
+        "action": "Проверьте свои задачи на Manytask и закройте курсы до начала дорешки 20 декабря.",
         "event_end": null,
         "event_start": "2026-12-20",
         "event_status": null,
         "first_seen": "2026-12-29T22:17:37+03:00",
-        "kind": "Курс",
+        "kind": "Обновление сайта",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-12-18T12:36:56+00:00",
         "registration_closed": false,
         "registration_end": "2026-12-20",
         "registration_start": null,
+        "reviewed_fields": [
+          "summary",
+          "action"
+        ],
         "source": "Все в ШАД",
-        "summary": "В прошлом посте мы рассказывали, как устроены дедлайны по отдельным домашкам. А в конце семестра у студентов ШАДа есть ещё один дедлайн, после которого начинается дорешка. Для всех курсов он приходится на 20 декабря в осеннем семестре и на 20 мая в весеннем.…",
+        "summary": "В ШАД установлены дедлайны для закрытия курсов: 20 декабря — первый курс, 15 января — два курса, 30 января — все три. После 20 декабря начинается дорешка с возможностью сдачи домашних работ со штрафами, но только для зачёта.",
         "title": "Можно ли решить все домашки и остаться без зачёта?",
         "url": "https://t.me/vse_v_shad/822",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-12-20",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/vse_v_shad",
     "version": 3
   },
@@ -24360,6 +25014,44 @@
     "source_url": "https://t.me/vse_v_shad",
     "version": 3
   },
+  "https://t.me/vse_v_shad/832": {
+    "attempted": "2026-12-30T12:30:01+03:00",
+    "changed_at": "2026-12-30T12:30:01+03:00",
+    "digest": "524f30dcdbf7664d804ee4aa6a5a7c9d1decf38599fd0f7e4b339a548b3da609",
+    "events": [
+      {
+        "action": "Узнайте подробнее о достижениях ШАД и готовьтесь к юбилею школы в следующем году, прочитав оригинал.",
+        "event_end": null,
+        "event_start": null,
+        "event_status": null,
+        "first_seen": "2026-12-30T12:30:01+03:00",
+        "kind": "Публикация",
+        "people": [],
+        "provider": "OpenAI",
+        "published_at": "2026-12-30T09:24:01+00:00",
+        "registration_closed": false,
+        "registration_end": null,
+        "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
+        "source": "Все в ШАД",
+        "summary": "В 2026 году ШАД запустил специализацию Physical AI, открыл школы в Казахстане и Армении, выпустил 390 студентов и провёл три онлайн-интенсива.",
+        "title": "Итоги 2026 года в ШАД: новые специализации и международное расширение",
+        "url": "https://t.me/vse_v_shad/832",
+        "verified": true
+      }
+    ],
+    "first_seen": "2026-12-30T12:30:01+03:00",
+    "keep_until": "2026-12-30",
+    "model": "gpt-4.1-mini",
+    "provider": "OpenAI",
+    "reviewed": true,
+    "source_url": "https://t.me/vse_v_shad",
+    "version": 3
+  },
   "https://t.me/yandexforml/1588": {
     "attempted": null,
     "changed_at": "2026-12-29T22:57:01+03:00",
@@ -24425,39 +25117,45 @@
     "version": 3
   },
   "https://t.me/yandexforml/1598": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "e8a54e161aa84b413161f99ab9df07f946359c435f94d45695f55f767cd7d8b7",
     "events": [
       {
-        "action": "Прочитайте подробности в первоисточнике.",
+        "action": "Читайте подробный обзор итогов ECCV 2026 и ключевые инсайты о развитии технологий автономного транспорта и ML-планировщиков.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
-        "kind": "Новость",
+        "kind": "Публикация",
         "people": [],
+        "provider": "OpenAI",
         "published_at": "2026-11-18T12:38:55+00:00",
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Яндекс для ML",
-        "summary": "🔗 Как прошла ECCV 2026: Лекун, world models и автономный транспорт Всем привет! Меня зовут Виктор Юрченко. В Яндексе я руковожу группой, которая создаёт и развивает CV-технологии для симуляции сенсоров в автономном транспорте. В сентябре мне и моим коллегам…",
-        "title": "Как прошла ECCV 2026: Лекун, world models и автономный транспорт",
+        "summary": "На ECCV 2026 обсуждались новые подходы в ML и CV, включая world models и end-to-end планирование для автономных автомобилей. Ян Лекун представил идеи о моделировании мира и иерархии моделей.",
+        "title": "Итоги ECCV 2026: ключевые тренды в компьютерном зрении и автономном транспорте",
         "url": "https://t.me/yandexforml/1598",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
     "keep_until": "2026-11-18",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://t.me/yandexforml",
     "version": 3
   },
   "https://t.me/yandexforml/1599": {
-    "attempted": null,
+    "attempted": "2026-12-30T12:30:01+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "44ccbf2d7e78b50bb2ef518db734186a8dfe67d1166ae0a20e2cf6f00b217b5c",
     "events": [
@@ -24898,6 +25596,44 @@
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
     "keep_until": "2026-12-28",
+    "model": "gpt-4.1-mini",
+    "provider": "OpenAI",
+    "reviewed": true,
+    "source_url": "https://t.me/yandexforml",
+    "version": 3
+  },
+  "https://t.me/yandexforml/1617": {
+    "attempted": "2026-12-30T12:30:01+03:00",
+    "changed_at": "2026-12-30T12:30:01+03:00",
+    "digest": "28b4c33ab4f63e5292348fe85b1bb5697d1b1b879889e440da4e30adc30926cc",
+    "events": [
+      {
+        "action": "Зайдите на сайт Яндекс для ML и нажмите кнопку, чтобы узнать, какая тотемная коза вам выпала. Поделитесь результатом в комментариях.",
+        "event_end": null,
+        "event_start": null,
+        "event_status": null,
+        "first_seen": "2026-12-30T12:30:01+03:00",
+        "kind": "Новость",
+        "people": [],
+        "provider": "OpenAI",
+        "published_at": "2026-12-30T08:03:36+00:00",
+        "registration_closed": false,
+        "registration_end": null,
+        "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
+        "source": "Яндекс для ML",
+        "summary": "Яндекс для ML подводит итоги 2026 года и предлагает пользователям выбрать свою тотемную козу на 2027 год, которая будет помогать в работе. В новом году ожидаются приятные челленджи и отдых без срочных задач.",
+        "title": "Яндекс для ML: итоги 2026 года и новогодний подарок — тотемная коза",
+        "url": "https://t.me/yandexforml/1617",
+        "verified": true
+      }
+    ],
+    "first_seen": "2026-12-30T12:30:01+03:00",
+    "keep_until": "2026-12-30",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": true,
@@ -25655,6 +26391,44 @@
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
     "keep_until": "2026-12-29",
+    "model": "gpt-4.1-mini",
+    "provider": "OpenAI",
+    "reviewed": true,
+    "source_url": "https://vk.ru/msu_official",
+    "version": 3
+  },
+  "https://vk.ru/wall-78019879_74771": {
+    "attempted": "2026-12-30T12:30:01+03:00",
+    "changed_at": "2026-12-30T12:30:01+03:00",
+    "digest": "fa0d17c17b6a4edeb74ed911a118ffa277dbc048a4651371aadaab05d7afb3ae",
+    "events": [
+      {
+        "action": "Прочитайте подробности о жизни и достижениях Анатолия Логунова в оригинальном материале.",
+        "event_end": null,
+        "event_start": null,
+        "event_status": null,
+        "first_seen": "2026-12-30T12:30:01+03:00",
+        "kind": "Публикация",
+        "people": [],
+        "provider": "OpenAI",
+        "published_at": "2026-12-30T09:16:01+00:00",
+        "registration_closed": false,
+        "registration_end": null,
+        "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
+        "source": "МГУ · VK",
+        "summary": "30 декабря исполняется 100 лет со дня рождения Анатолия Алексеевича Логунова — физика, руководившего крупнейшим ускорителем и возглавлявшего МГУ в годы распада страны.",
+        "title": "Анатолий Логунов: физик, при котором МГУ получил автономию",
+        "url": "https://vk.ru/wall-78019879_74771",
+        "verified": true
+      }
+    ],
+    "first_seen": "2026-12-30T12:30:01+03:00",
+    "keep_until": "2026-12-30",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": true,
