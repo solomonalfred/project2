@@ -2123,7 +2123,7 @@
     "version": 3
   },
   "https://changellenge.com/vacancy/cybersecurity-ai-agents-engineer-sber-moscow-/": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2026-12-30T04:23:20+03:00",
     "digest": "bc02d4310545bf7ad8b7745debdc9fc60e15cda7d6de8e4f510032ace6f079df",
     "events": [
@@ -2135,22 +2135,27 @@
         "first_seen": "2026-12-30T04:23:20+03:00",
         "kind": "Вакансия",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary"
+        ],
         "source": "Changellenge · каталог",
-        "summary": "Вакансия Сбер Обязанности Разрабатывать ИИ-агентов для анализа атак и создания правил обнаружения сетевых угроз; Создавать промпты и инструменты для агентов; Автоматизировать обработку описаний уязвимостей и результатов анализа трафика; Интегрировать решения…",
-        "title": "Инженер кибербезопасности по ИИ-агентам",
+        "summary": "Работа в офисе с ежегодным пересмотром зарплаты и премиями. Обязанности: разработка ИИ-агентов для анализа атак, создание промптов, автоматизация обработки данных, интеграция с системами безопасности, тестирование и взаимодействие с SOC. Требования: знания сет",
+        "title": "Инженер кибербезопасности по ИИ-агентам в Сбере",
         "url": "https://changellenge.com/vacancy/cybersecurity-ai-agents-engineer-sber-moscow-/",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-30T04:23:20+03:00",
-    "keep_until": "2026-12-30",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://changellenge.com/event/",
     "version": 3
   },
@@ -2325,6 +2330,43 @@
     ],
     "first_seen": "2026-12-29T22:17:37+03:00",
     "keep_until": "2026-12-31",
+    "model": "gpt-4.1-mini",
+    "provider": "OpenAI",
+    "reviewed": true,
+    "source_url": "https://changellenge.com/event/",
+    "version": 3
+  },
+  "https://changellenge.com/vacancy/devops-specialist-alfa-bank-moscow-/": {
+    "attempted": "2027-01-02T04:16:21+03:00",
+    "changed_at": "2027-01-02T04:16:21+03:00",
+    "digest": "fde13e98dd128b08aa2834f11e70d9c59b3dc6c083a7f01cb25808ed801dbcc8",
+    "events": [
+      {
+        "action": "Сверьте требования и условия работы, затем проверьте способ отклика.",
+        "event_end": null,
+        "event_start": null,
+        "event_status": null,
+        "first_seen": "2027-01-02T04:16:21+03:00",
+        "kind": "Вакансия",
+        "people": [],
+        "provider": "OpenAI",
+        "published_at": null,
+        "registration_closed": false,
+        "registration_end": null,
+        "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary"
+        ],
+        "source": "Changellenge · каталог",
+        "summary": "Ищем DevOps специалиста для участия в проекте Service Mesh, внедрения Opentracing и улучшения стабильности сервисов. Требуется опыт 1-3 года, знание Kubernetes, Kafka, Ansible.",
+        "title": "DevOps специалист в Альфа-Банк с опытом Kubernetes и CI/CD",
+        "url": "https://changellenge.com/vacancy/devops-specialist-alfa-bank-moscow-/",
+        "verified": true
+      }
+    ],
+    "first_seen": "2027-01-02T04:16:21+03:00",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": true,
@@ -2569,9 +2611,9 @@
     "version": 3
   },
   "https://changellenge.com/vacancy/gfs-audit-intern-b1-rostov-on-don-/": {
-    "attempted": "2026-12-31T09:45:46+03:00",
-    "changed_at": "2026-12-31T09:45:46+03:00",
-    "digest": "1b4eee5fbd3b055afc940bac1710cb25dfb6744402f3187bc1c1177c88d80b20",
+    "attempted": "2027-01-02T04:16:21+03:00",
+    "changed_at": "2027-01-02T04:16:21+03:00",
+    "digest": "8d6e4c36c073cff5d6e508ff84fa41053168f6440397ff07db597b061be132b7",
     "events": [
       {
         "action": "Сравните требования с вашим опытом и уточните, как отправить отклик.",
@@ -2591,14 +2633,50 @@
           "summary"
         ],
         "source": "Changellenge · каталог",
-        "summary": "Стажировка для начинающих без опыта в Ростове-на-Дону с полным рабочим днем. Возможность получить первый опыт работы в области GFS.",
-        "title": "Стажировка Стажер GFS в Ростове-на-Дону",
+        "summary": "Стажировка в Ростове-на-Дону с задачами по сбору и анализу финансовой информации, ведению аудиторских файлов и работе с большими данными. Требуются студенты 3-5 курсов с вниманием к деталям и владением офисными программами.",
+        "title": "Стажер GFS в Б1 для студентов финансовых и технических направлений",
         "url": "https://changellenge.com/vacancy/gfs-audit-intern-b1-rostov-on-don-/",
         "verified": true
       }
     ],
     "first_seen": "2026-12-31T09:45:46+03:00",
-    "keep_until": "2026-12-31",
+    "keep_until": "2027-01-02",
+    "model": "gpt-4.1-mini",
+    "provider": "OpenAI",
+    "reviewed": true,
+    "source_url": "https://changellenge.com/event/",
+    "version": 3
+  },
+  "https://changellenge.com/vacancy/gigachat-training-editor-sber-vladimir-/": {
+    "attempted": "2027-01-02T04:16:21+03:00",
+    "changed_at": "2027-01-02T04:16:21+03:00",
+    "digest": "57e7dd1708cc951e6a4b67b1ac33a3cfc0549ca2cb7d2f06afc8522dd4902617",
+    "events": [
+      {
+        "action": "Сверьте требования и условия работы, затем проверьте способ отклика.",
+        "event_end": null,
+        "event_start": null,
+        "event_status": null,
+        "first_seen": "2027-01-02T04:16:21+03:00",
+        "kind": "Вакансия",
+        "people": [],
+        "provider": "OpenAI",
+        "published_at": null,
+        "registration_closed": false,
+        "registration_end": null,
+        "registration_start": null,
+        "reviewed_fields": [
+          "title"
+        ],
+        "source": "Changellenge · каталог",
+        "summary": "Вакансия Сбер Обязанности составлять задачи по математике или физике и готовить развернутые решения; проверять ответы GigaChat, включая логику, вычисления и источники; принимать материалы, анализировать причины доработок и вести отчетность. Требования…",
+        "title": "Редактор текстов для обучения GigaChat в Сбере",
+        "url": "https://changellenge.com/vacancy/gigachat-training-editor-sber-vladimir-/",
+        "verified": true
+      }
+    ],
+    "first_seen": "2027-01-02T04:16:21+03:00",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": true,
@@ -3298,7 +3376,7 @@
     "version": 3
   },
   "https://changellenge.com/vacancy/it-support-engineer-sber-moscow-/": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2026-12-29T23:16:41+03:00",
     "digest": "291cd2a7689e609e6c153f22bb8736445971ab0f22b02e0b489096c494cdb42d",
     "events": [
@@ -3306,24 +3384,31 @@
         "action": "Сверьте требования и условия работы, затем проверьте способ отклика.",
         "event_end": null,
         "event_start": null,
+        "event_status": null,
         "first_seen": "2026-12-29T23:16:41+03:00",
         "kind": "Вакансия",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
+        "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary"
+        ],
         "source": "Changellenge · каталог",
-        "summary": "Вакансия Сбер Обязанности Сопровождать, администрировать и отслеживать работу ИТ-систем; Проводить приемо-сдаточные испытания; Выполнять регламентные работы и внедрения; Участвовать в устранении инцидентов; Консультировать пользователей. Требования Высшее…",
-        "title": "Инженер сопровождения ИТ-систем",
+        "summary": "Вакансия инженера сопровождения ИТ-систем с обязанностями администрирования, устранения инцидентов и консультаций. Требуются знания SQL, Java, Bash, Docker, Kubernetes и опыт работы с Zabbix, ELK, Grafana.",
+        "title": "Инженер сопровождения ИТ-систем в Сбер с навыками SQL и Docker",
         "url": "https://changellenge.com/vacancy/it-support-engineer-sber-moscow-/",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T23:16:41+03:00",
-    "keep_until": "2026-12-29",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://changellenge.com/event/",
     "version": 3
   },
@@ -3666,9 +3751,9 @@
     "version": 3
   },
   "https://changellenge.com/vacancy/machine-learning-research-intern-avito-moscow-/": {
-    "attempted": "2026-12-31T09:45:46+03:00",
-    "changed_at": "2026-12-31T09:45:46+03:00",
-    "digest": "bb9e10547acbad00b817877403ff48e2b83bf7f96b340bdd508342aaa8b23da2",
+    "attempted": "2027-01-02T04:16:21+03:00",
+    "changed_at": "2027-01-02T04:16:21+03:00",
+    "digest": "908cf65ff53dd33cbc88c59c2f96b9ce548afdbee21cdc1b8699ef77a8b6062b",
     "events": [
       {
         "action": "Сравните требования с вашим опытом и уточните, как отправить отклик.",
@@ -3684,18 +3769,17 @@
         "registration_end": null,
         "registration_start": null,
         "reviewed_fields": [
-          "title",
-          "summary"
+          "title"
         ],
         "source": "Changellenge · каталог",
-        "summary": "Вакансия стажера-исследователя в области машинного обучения в Москве, полный день, без опыта.",
-        "title": "Стажер-исследователь в области машинного обучения",
+        "summary": "Стажировка Авито Обязанности изучать научные публикации и адаптировать опубликованные методы к задачам Авито; проводить офлайн-эксперименты, сравнивать подходы и реализовывать решения на Python; готовить обзоры и презентации, участвовать в подготовке научных…",
+        "title": "Стажер-исследователь в области машинного обучения в Авито",
         "url": "https://changellenge.com/vacancy/machine-learning-research-intern-avito-moscow-/",
         "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:22:33+03:00",
-    "keep_until": "2026-12-31",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": true,
@@ -5578,6 +5662,80 @@
     "source_url": "https://changellenge.com/event/",
     "version": 3
   },
+  "https://changellenge.com/vacancy/tax-accounting-1c-analyst-drt-moscow-/": {
+    "attempted": "2027-01-02T04:16:21+03:00",
+    "changed_at": "2027-01-02T04:16:21+03:00",
+    "digest": "fd26d284a1f93097336fc70284af5b31a0508486fc9d0470c3ea75ce7b2c1dc9",
+    "events": [
+      {
+        "action": "Сверьте требования и условия работы, затем проверьте способ отклика.",
+        "event_end": null,
+        "event_start": null,
+        "event_status": null,
+        "first_seen": "2027-01-02T04:16:21+03:00",
+        "kind": "Вакансия",
+        "people": [],
+        "provider": "OpenAI",
+        "published_at": null,
+        "registration_closed": false,
+        "registration_end": null,
+        "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary"
+        ],
+        "source": "Changellenge · каталог",
+        "summary": "Гибридный формат работы с карьерным ростом. Обязанности: анализ учетных систем, интервью пользователей, проектирование решений, подготовка документации и тестирование. Требования: знание 1С:БП, бухгалтерского и налогового учета, опыт аналитика или методолога, ",
+        "title": "1С-аналитик учетных систем в ДРТ",
+        "url": "https://changellenge.com/vacancy/tax-accounting-1c-analyst-drt-moscow-/",
+        "verified": true
+      }
+    ],
+    "first_seen": "2027-01-02T04:16:21+03:00",
+    "keep_until": "2027-01-02",
+    "model": "gpt-4.1-mini",
+    "provider": "OpenAI",
+    "reviewed": true,
+    "source_url": "https://changellenge.com/event/",
+    "version": 3
+  },
+  "https://changellenge.com/vacancy/tax-and-accounting-intern-2027-drt-ufa-/": {
+    "attempted": "2027-01-02T04:16:21+03:00",
+    "changed_at": "2027-01-02T04:16:21+03:00",
+    "digest": "67d07dfe7384f714410f4a0506a75ca0d55feca9ea9c938f1e7e6cb101306b59",
+    "events": [
+      {
+        "action": "Сравните требования с вашим опытом и уточните, как отправить отклик.",
+        "event_end": null,
+        "event_start": null,
+        "event_status": null,
+        "first_seen": "2027-01-02T04:16:21+03:00",
+        "kind": "Стажировка",
+        "people": [],
+        "provider": "OpenAI",
+        "published_at": null,
+        "registration_closed": false,
+        "registration_end": null,
+        "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary"
+        ],
+        "source": "Changellenge · каталог",
+        "summary": "Оплачиваемая стажировка для студентов и выпускников с базовыми знаниями бухгалтерии и английским Intermediate. Гибкий график, тренинги и возможность разработки собственного проекта.",
+        "title": "Стажер по бухгалтерскому и налоговому учету в ДРТ с гибким графиком",
+        "url": "https://changellenge.com/vacancy/tax-and-accounting-intern-2027-drt-ufa-/",
+        "verified": true
+      }
+    ],
+    "first_seen": "2027-01-02T04:16:21+03:00",
+    "keep_until": "2027-01-02",
+    "model": "gpt-4.1-mini",
+    "provider": "OpenAI",
+    "reviewed": true,
+    "source_url": "https://changellenge.com/event/",
+    "version": 3
+  },
   "https://changellenge.com/vacancy/technical-service-specialist-mars-novosibirsk-/": {
     "attempted": "2027-01-01T00:56:20+03:00",
     "changed_at": "2026-12-29T23:02:12+03:00",
@@ -5720,6 +5878,7 @@
     "version": 3
   },
   "https://changellenge.com/vacancy/vulnerability-analysis-intern-psb-saint-petersburg-/": {
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2026-12-29T23:02:12+03:00",
     "digest": "cd461e31020a7ae21c506387cafc545dee97ff1490e8a95fbd0b50fdf2cd81fc",
     "events": [
@@ -5727,25 +5886,32 @@
         "action": "Сравните требования с вашим опытом и уточните, как отправить отклик.",
         "event_end": null,
         "event_start": null,
+        "event_status": null,
         "first_seen": "2026-12-29T22:22:33+03:00",
         "kind": "Стажировка",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
+        "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "summary"
+        ],
         "source": "Changellenge · каталог",
-        "summary": "Стажировка ПСБ Обязанности Выявлять угрозы и уязвимости в инфраструктуре; Анализировать применимость угроз и векторы атак; Организовывать устранение и пост-контроль; Участвовать в автоматизации управления уязвимостями. Требования Понимание механизмов…",
+        "summary": "Стажировка 6-12 месяцев с оплатой 62 000 рублей до налогов. Обязанности: выявление угроз и уязвимостей, анализ векторов атак, организация устранения, автоматизация управления уязвимостями. Требования: знание безопасности Windows и Linux, сетевых технологий, Ba",
         "title": "Стажер по анализу уязвимостей",
         "url": "https://changellenge.com/vacancy/vulnerability-analysis-intern-psb-saint-petersburg-/",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:22:33+03:00",
-    "keep_until": "2026-12-29",
-    "model": "mistral-small-latest",
-    "reviewed": false,
+    "keep_until": "2027-01-02",
+    "model": "gpt-4.1-mini",
+    "provider": "OpenAI",
+    "reviewed": true,
     "source_url": "https://changellenge.com/event/",
-    "version": 2
+    "version": 3
   },
   "https://changellenge.com/vacancy/warehouse-systems-manager-x5-saint-petersburg-/": {
     "attempted": "2027-01-01T00:56:20+03:00",
@@ -6537,7 +6703,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -6606,7 +6772,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -6614,66 +6780,77 @@
     "version": 3
   },
   "https://ods.ai/tracks/ab-testing-df2020": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "252fdcbe839629638207efc5afd6174c60da74726c32e81a3fc5a964dd68b3a2",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Прочитайте оригинал публикации для подробностей.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "action"
+        ],
         "source": "Open Data Science",
         "summary": "Курс ODS Advanced methods and topics in the world of A/B testing.",
-        "title": "A/B testing",
+        "title": "Курс A/B testing: Advanced methods and topics in the world of A/B testing",
         "url": "https://ods.ai/tracks/ab-testing-df2020",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
   "https://ods.ai/tracks/ai-hardware-df2020": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "1d6712e440d56030d6ddff7df26ee85a6bb13cba15717027f6869db93577eff9",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Изучите курс, чтобы узнать о дизайне и тенденциях AI Hardware для машинного обучения.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Курс ODS AI Hardware is computers and chips designed specifically for machine learning applications. In this section, we will share with you our experience in AI hardware design and highlight industry trends.",
-        "title": "AI Hardware",
+        "summary": "Курс AI Hardware от Open Data Science посвящён компьютерам и чипам, специально разработанным для задач машинного обучения. В курсе делятся опытом проектирования аппаратного обеспечения и освещают актуальные тренды индустрии.",
+        "title": "Курс AI Hardware от ODS: дизайн и тренды аппаратного обеспечения для ИИ",
         "url": "https://ods.ai/tracks/ai-hardware-df2020",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -6702,7 +6879,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -6734,7 +6911,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -6742,34 +6919,39 @@
     "version": 3
   },
   "https://ods.ai/tracks/antifraud-df2021": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "9fab3b537c8cca3d8ff89efe97eab0496e8be901270898150a53a9ee322a0876",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Посмотрите курс, чтобы узнать особенности работы в индустрии антифрода и услышать практические доклады от экспертов.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "action"
+        ],
         "source": "Open Data Science",
         "summary": "Курс ODS Индустрия Антифрода/Антиспама/Антивсего: какие есть особенности и как с этим работать. У нас будет несколько докладов от крупных IT компаний, все доклады будут от людей, которые на практике защищают сервисы, пользователей или партнеров.",
-        "title": "Antifraud",
+        "title": "Курс Antifraud от ODS: особенности индустрии антифрода и антиспама",
         "url": "https://ods.ai/tracks/antifraud-df2021",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -6873,7 +7055,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -6981,7 +7163,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -6989,66 +7171,78 @@
     "version": 3
   },
   "https://ods.ai/tracks/catalyst-and-rl-df2021": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "919cdff319806cff8e62b2544580bc0fbef6a96341b0d9d8be648f089e606355",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Изучайте Catalyst и Reinforcement Learning, чтобы развивать навыки глубокого обучения и обучения с подкреплением.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Курс ODS Catalyst - PyTorch framework for Deep Learning research and development. + Reinforcement learning in a Nutshell: games, articles, production - choose wisely.",
-        "title": "Catalyst and Reinforcement Learning",
+        "summary": "Курс по Catalyst — PyTorch framework для Deep Learning, и Reinforcement Learning: игры, статьи, продакшн — выбирайте подходящее.",
+        "title": "Catalyst и Reinforcement Learning в ODS",
         "url": "https://ods.ai/tracks/catalyst-and-rl-df2021",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
   "https://ods.ai/tracks/catalyst-df2020": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2026-12-30T04:23:20+03:00",
     "digest": "d505eb1d3bb29f6da8cd855de2d82ee524ffbbb2c127daa42ca59578b54a82f4",
     "events": [
       {
-        "action": "Проверьте, как записаться и что подготовить к занятию.",
+        "action": "Прочитайте оригинал публикации для подробностей.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Мастер-класс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Мастер-класс ODS Catalyst - PyTorch framework for Deep Learning research and development.",
-        "title": "Catalyst Workshop",
+        "summary": "Изучите Catalyst — фреймворк PyTorch для исследований и разработки в области глубокого обучения.",
+        "title": "Мастер-класс Catalyst Workshop: PyTorch framework for Deep Learning research and development",
         "url": "https://ods.ai/tracks/catalyst-df2020",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -7077,7 +7271,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -7147,7 +7341,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -7330,7 +7524,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -7362,7 +7556,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -7370,34 +7564,39 @@
     "version": 3
   },
   "https://ods.ai/tracks/code-mining-df2021": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "514e4516e296ea6c40d057373ae31b0310330f1e97ae7a1a7a89709d6ba9b0f6",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Изучите материалы курса, чтобы узнать о современных подходах к анализу исходных кодов и опыте ведущих экспертов.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "action"
+        ],
         "source": "Open Data Science",
         "summary": "Курс Трек, посвященный проблематике анализа исходных кодов “Code Mining” как и в предыдущие года, делится знаниями экспертов области Data-Driven Software Engineering. В 2021 году доклады представят эксперты компаний Athenian, JetBrains и Profiscope.io",
-        "title": "Code Mining",
+        "title": "Code Mining: анализ исходных кодов и Data-Driven Software Engineering",
         "url": "https://ods.ai/tracks/code-mining-df2021",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -7426,7 +7625,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -7434,44 +7633,12 @@
     "version": 3
   },
   "https://ods.ai/tracks/cv-in-industry-df2021": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "e41c3e65c1df2acf6d55e0ecb9a0a58f11a9e9d8a3190c8f39f8d65d30d4a6c3",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
-        "event_end": null,
-        "event_start": null,
-        "event_status": null,
-        "first_seen": "2026-12-29T22:57:01+03:00",
-        "kind": "Курс",
-        "people": [],
-        "published_at": null,
-        "registration_closed": false,
-        "registration_end": null,
-        "registration_start": null,
-        "source": "Open Data Science",
-        "summary": "Курс ODS Хрестоматия разработчика компьютерного зрения: как без боли решить задачу компьютерного зрения и заставить это решение работать в проде. Вдохновляемся опытом коллег о том, как они прошли через тернистый путь разработки модели компьютерного зрения…",
-        "title": "Computer Vision in Industry",
-        "url": "https://ods.ai/tracks/cv-in-industry-df2021",
-        "verified": false
-      }
-    ],
-    "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
-    "model": "gpt-4.1-mini",
-    "provider": "OpenAI",
-    "reviewed": false,
-    "source_url": "https://ods.ai/competitions",
-    "version": 3
-  },
-  "https://ods.ai/tracks/cv-in-industry-df2022": {
-    "attempted": "2027-01-01T22:59:41+03:00",
-    "changed_at": "2027-01-01T00:56:20+03:00",
-    "digest": "8d9b65dd463419c2db027556fa6df9dab86365c28a765340f3907c6bda15bba6",
-    "events": [
-      {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Изучите курс, чтобы узнать, как эффективно создавать и внедрять решения компьютерного зрения в индустрии.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
@@ -7485,17 +7652,56 @@
         "registration_start": null,
         "reviewed_fields": [
           "title",
-          "summary"
+          "summary",
+          "action"
         ],
         "source": "Open Data Science",
-        "summary": "Хрестоматия разработчика компьютерного зрения с опытом коллег, которые решали задачи CV для своих проектов. Рассказано про 3D камеры, рендеринг, обобщение сериалов и преобразование внешности.",
-        "title": "Курс Computer Vision in Industry от ODS: практические решения компьютерного зрения",
+        "summary": "Курс предлагает хрестоматию разработчика компьютерного зрения с практическими советами по решению задач и внедрению моделей в продакшен.",
+        "title": "Computer Vision in Industry: опыт разработки и внедрения моделей компьютерного зрения",
+        "url": "https://ods.ai/tracks/cv-in-industry-df2021",
+        "verified": true
+      }
+    ],
+    "first_seen": "2026-12-29T22:57:01+03:00",
+    "keep_until": "2027-01-02",
+    "model": "gpt-4.1-mini",
+    "provider": "OpenAI",
+    "reviewed": true,
+    "source_url": "https://ods.ai/competitions",
+    "version": 3
+  },
+  "https://ods.ai/tracks/cv-in-industry-df2022": {
+    "attempted": "2027-01-02T04:16:21+03:00",
+    "changed_at": "2027-01-02T04:16:21+03:00",
+    "digest": "e41c3e65c1df2acf6d55e0ecb9a0a58f11a9e9d8a3190c8f39f8d65d30d4a6c3",
+    "events": [
+      {
+        "action": "Посмотрите курс, чтобы узнать практические подходы к решению задач компьютерного зрения в индустрии.",
+        "event_end": null,
+        "event_start": null,
+        "event_status": null,
+        "first_seen": "2026-12-29T22:57:01+03:00",
+        "kind": "Курс",
+        "people": [],
+        "provider": "OpenAI",
+        "published_at": null,
+        "registration_closed": false,
+        "registration_end": null,
+        "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
+        "source": "Open Data Science",
+        "summary": "Курс рассказывает, как без боли решить задачу компьютерного зрения и заставить решение работать в продакшене, основываясь на опыте коллег, прошедших путь разработки моделей для своих задач.",
+        "title": "Computer Vision in Industry: хрестоматия разработчика компьютерного зрения",
         "url": "https://ods.ai/tracks/cv-in-industry-df2022",
         "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": true,
@@ -7503,34 +7709,40 @@
     "version": 3
   },
   "https://ods.ai/tracks/data-collection-df2021": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "1ce0bf3f78ca5d8375c5baf98bcbf54d07e31f4f95b70de873790f2aea00b7e4",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Узнайте, как эффективно собирать и доставлять данные для ML-моделей в курсе Data Collection.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Курс ODS Как собирать данные и где они обитают: методологии сбора данных, архитектуры систем, доставка данных до моделей машинного обучения и многое другое.",
-        "title": "Data Collection",
+        "summary": "Курс о методологиях сбора данных, архитектурах систем и доставке данных до моделей машинного обучения.",
+        "title": "Data Collection в ODS",
         "url": "https://ods.ai/tracks/data-collection-df2021",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -7559,7 +7771,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -7591,7 +7803,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -7623,7 +7835,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -7655,7 +7867,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -7687,7 +7899,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -7733,7 +7945,7 @@
     "version": 3
   },
   "https://ods.ai/tracks/data-governance-df2020": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "73aa0f083074c6f85b6edd93ed2509e09929d7ab8a755d0ee32aeb2f343df7b1",
     "events": [
@@ -7757,7 +7969,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -7841,34 +8053,40 @@
     "version": 3
   },
   "https://ods.ai/tracks/df21-megafon": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "eef4bf131aad7f909ed54984dba686b277e83fe324bab7ba624e6bf15c20fefc",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Участвуйте в курсе и соревновании по Uplift Modelling, изучайте материалы и общайтесь в телеграм-чатах.",
         "event_end": "2021-06-19",
         "event_start": "2021-05-22",
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Recommendations. Encoding Курс MegaFon Дата проведения 2021-05-22 Окончание мероприятия 2021-06-19 Data Science в МегаФоне совсем не ограничивается телекомом! Вы познакомитесь с интересными проектами и методами из сферы Causal ML, Recommendations и просто…",
-        "title": "Causal Inference",
+        "summary": "Познакомьтесь с проектами и методами Causal ML, рекомендаций и работы с табличными данными в MegaFon. Включено соревнование по Uplift Modelling и телеграм-чаты с подкастами.",
+        "title": "Курс MegaFon: Causal Inference, Recommendations и Encoding в Data Science",
         "url": "https://ods.ai/tracks/df21-megafon",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -8124,7 +8342,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -8795,7 +9013,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -9128,7 +9346,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -9198,7 +9416,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -9496,7 +9714,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -9528,7 +9746,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -11844,12 +12062,12 @@
     "version": 3
   },
   "https://ods.ai/tracks/dl_in_finance": {
-    "attempted": "2027-01-01T22:59:41+03:00",
-    "changed_at": "2027-01-01T00:56:20+03:00",
-    "digest": "ba0d3e68d7e61729eeb7dc98876774d86992268700fb6885e33cfdc991b6256e",
+    "attempted": "2027-01-02T04:16:21+03:00",
+    "changed_at": "2027-01-02T04:16:21+03:00",
+    "digest": "864dd6c6153a055ab5a9a27498b2d1d6264c65d71b36b3b8d00713276ec5cf16",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Изучите курс, чтобы освоить применение глубокого обучения в финансовой сфере.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
@@ -11863,17 +12081,18 @@
         "registration_start": null,
         "reviewed_fields": [
           "title",
-          "summary"
+          "summary",
+          "action"
         ],
         "source": "Open Data Science",
-        "summary": "Курс рассказывает о применении нейронных сетей на многомерных временных данных для улучшения метрик в кредитном скоринге, склонности к продуктам и предсказании оттока на реальных данных.",
-        "title": "Курс Deep Learning in Finance от Альфа-Банка: нейронные сети для банковских задач",
+        "summary": "Курс посвящён применению нейронных сетей на многомерных временных данных для решения классических банковских задач.",
+        "title": "Deep Learning in Finance от Альфа-Банка",
         "url": "https://ods.ai/tracks/dl_in_finance",
         "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": true,
@@ -11995,66 +12214,77 @@
     "version": 3
   },
   "https://ods.ai/tracks/ds-hiring-df2021": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "94bca0b25b674c21d0329ff6899e41569bfe6ca22332c234c2afd4dd8ee9dbd1",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Изучите курс, чтобы получить ценные знания о карьерных возможностях и процессе найма в DS.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Курс ODS Всё про карьеру и найм в DS от индустриальных топов",
-        "title": "DS Hiring",
+        "summary": "Курс раскрывает темы карьеры и найма в Data Science с участием индустриальных топов, которые делятся опытом и советами.",
+        "title": "Курс DS Hiring от ODS: всё о карьере и найме в Data Science",
         "url": "https://ods.ai/tracks/ds-hiring-df2021",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
   "https://ods.ai/tracks/ds-ml-df2020": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "be0cf8d01fbf40632399d9397f5e50286c6b38a3efd95675918498a3bbd9f435",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Изучите Data Science подходы, не требующие обучения моделей и больших объемов данных.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "action"
+        ],
         "source": "Open Data Science",
         "summary": "Курс ODS Track about Data Science without Machine Learning, Big Data, Neural Networks or anything else requiring training or big amount of storage.",
-        "title": "DS-ML",
+        "title": "Курс DS-ML от ODS без машинного обучения и больших данных",
         "url": "https://ods.ai/tracks/ds-ml-df2020",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -12083,7 +12313,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -12091,66 +12321,77 @@
     "version": 3
   },
   "https://ods.ai/tracks/edtech-df2020": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "f8a1c005f9e873afaca4628851d6c082107cdf04971c168594f56fe2c9a1038a",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Посмотрите курс, чтобы узнать реальные истории и опыт в сфере образования.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "action"
+        ],
         "source": "Open Data Science",
         "summary": "Курс ODS В этом году очень отличаются форматы, состав и сценарии секций. Например, в нашей секции про образование в этом году основной фокус на личных историях. Цифры образовательного рынка доступны в сети, описания самых разных программ, от массовых до…",
-        "title": "EdTech",
+        "title": "Курс EdTech от ODS: личные истории и опыт в образовании",
         "url": "https://ods.ai/tracks/edtech-df2020",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
   "https://ods.ai/tracks/engineering-in-ds-df2021": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "ec2b7f201d74c8f781bb28c240eb9ade160df63b152d123f74a79197d79eb58c",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Изучайте инженерные подходы в Data Science и делитесь опытом в курсе Engineering in DS.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Курс ODS Про инженерные подходы к обработке информации. В нашей секции мы стараемся уйти от buzzword-ов и говорить только про инженерные подходы и решения, делится опытом и набитыми шишками.",
+        "summary": "Курс про инженерные подходы к обработке данных без лишних buzzword-ов, с обменом опытом и практическими решениями.",
         "title": "Engineering in DS",
         "url": "https://ods.ai/tracks/engineering-in-ds-df2021",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -12254,7 +12495,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -12324,7 +12565,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -12356,7 +12597,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -12364,34 +12605,40 @@
     "version": 3
   },
   "https://ods.ai/tracks/interpretable-ml-df2021": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "492ab257abc5e79a2af8ada24c6d1de1310172ad616873eb1899895826c3081b",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Изучите курс, чтобы понять методы интерпретируемости и причинно-следственного анализа в ML.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Курс Reliable ML Цель трека - создание сообщества для решения актуальных проблем интерпретируемости моделей машинного обучения и выявления причинно-следственных связей в них.",
-        "title": "Interpretable & Causal ML",
+        "summary": "Курс направлен на формирование сообщества для решения задач интерпретируемости моделей машинного обучения и выявления причинно-следственных связей.",
+        "title": "Interpretable & Causal ML: создание сообщества для интерпретируемости и причинно-следственного анализа",
         "url": "https://ods.ai/tracks/interpretable-ml-df2021",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -12420,7 +12667,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -12428,34 +12675,40 @@
     "version": 3
   },
   "https://ods.ai/tracks/julia-in-ds-course-df2020": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "dc427537cbc1c8e37fc7bda95a31de46c9b2d7b50d0933bba42ac5b19cc29a2e",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Пройдите курс, чтобы освоить основы Julia для анализа данных.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Курс ODS Язык Julia создан математиками для математиков, он действительно прост, красив и элегантен, но при этом очень быстр. За последние годы, язык созданный в 2009 году сильно окреп, оброс серьезной экосистемой и стал действительно привлекать внимание…",
-        "title": "Julia in DS: crash course",
+        "summary": "Курс познакомит с языком Julia, созданным для математиков, который прост, красив, элегантен и быстр, и его применением в проектах Data Science.",
+        "title": "Julia в Data Science: базовый курс по языку Julia",
         "url": "https://ods.ai/tracks/julia-in-ds-course-df2020",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -12484,7 +12737,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -12530,7 +12783,7 @@
     "version": 3
   },
   "https://ods.ai/tracks/lean-ds-df2020": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "bd4507b84159caac8c08d4028436610e7b58f1323956abae0ab463fb0cfb2093",
     "events": [
@@ -12554,7 +12807,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -12562,34 +12815,39 @@
     "version": 3
   },
   "https://ods.ai/tracks/lean-ds-df2021": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "7f4e9fc0a80dd90c83f0719861e31a08c9e2dfbdfc7b8a2c741f18462cd8ced6",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Присоединяйтесь к курсу, чтобы освоить навыки управления DS проектами и продуктами.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "action"
+        ],
         "source": "Open Data Science",
         "summary": "Курс ODS Трек посвящен управлению Data Science проектами и продуктами. Приходите, если вам интересно развиваться в сторону DS менеджмента.",
-        "title": "Lean Data Science: Managing Data Science products and projects",
+        "title": "Lean Data Science: управление DS проектами и продуктами от ODS",
         "url": "https://ods.ai/tracks/lean-ds-df2021",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -12632,34 +12890,40 @@
     "version": 3
   },
   "https://ods.ai/tracks/leands-meetups-autumn-2021": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "debecf7115f450a8d0136edd15de903cc77ca9bd256f4f29af1c45af662060c1",
     "events": [
       {
-        "action": "Посмотрите программу и уточните, как присоединиться к встрече.",
+        "action": "Прочитайте оригинал для подробностей о серии митапов LeanDS осенью 2021.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Митап",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Митап ODS Серия осенних митапов 2021, на которых обсуждается управление Data Science проектами и продуктами",
-        "title": "LeanDS, autumn 2021 meetups",
+        "summary": "Серия осенних митапов 2021, посвящённых обсуждению управления Data Science проектами и продуктами.",
+        "title": "LeanDS, осенние митапы 2021 по управлению Data Science проектами",
         "url": "https://ods.ai/tracks/leands-meetups-autumn-2021",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -12816,34 +13080,40 @@
     "version": 3
   },
   "https://ods.ai/tracks/manufacturing-energy-logistics-df2020": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "452a9cebe7b37ab7bef01b4d608d17e88d16882dd42798858286d6db6ccda642",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Изучите курс, чтобы узнать о применении ML в промышленности и энергетике.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Курс ODS Машинное обучение в реальных секторах экономики - от добычи нефти до генерации энергии и производства стали.",
-        "title": "Manufacturing, Energy, and Logistics",
+        "summary": "Курс посвящён применению машинного обучения в реальных секторах экономики, таких как добыча нефти, генерация энергии и производство стали.",
+        "title": "Машинное обучение в промышленности: добыча, энергия и логистика",
         "url": "https://ods.ai/tracks/manufacturing-energy-logistics-df2020",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -12886,98 +13156,115 @@
     "version": 3
   },
   "https://ods.ai/tracks/mckinsey-digital-df2020": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "6fe11c403122939c69836b68c2e8cf4422aa10bef410793aef7efc1f93c4f011",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Узнайте, как Data Science помогает бизнесу, и познакомьтесь с кейсами и экспертным докладом.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Data Science в консалтинге Курс ODS О том, как data science помогает решать задачи бизнеса! Юзкейсы из ключевых отраслей, углубленная аналитика в тяжелой промышленности, специальный гость из Quantum Black - Causal Machine Learning: a rising tide (ENG)",
-        "title": "McKinsey Digital",
+        "summary": "Курс о применении Data Science для решения бизнес-задач с кейсами из ключевых отраслей, углубленной аналитикой в тяжелой промышленности и докладом от Quantum Black по причинно-следственному машинному обучению.",
+        "title": "Курс McKinsey Digital: Data Science в консалтинге от ODS",
         "url": "https://ods.ai/tracks/mckinsey-digital-df2020",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
   "https://ods.ai/tracks/mckinsey-ds-in-business-df2021": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "cbe9daf85ba5575c1fd90364257ba1a63d511eeaf9ac3ae6f69996831d7583a1",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Пройдите курс, чтобы научиться применять data science для достижения бизнес-целей.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Курс ODS Поговорим о том, как бизнеса пройти путь от определения точек роста до устойчивого финансового эффекта с помощью аналитики данных",
+        "summary": "Курс рассказывает, как пройти путь от определения точек роста бизнеса до устойчивого финансового эффекта с помощью аналитики данных.",
         "title": "Data science в бизнесе: от идеи до эффекта",
         "url": "https://ods.ai/tracks/mckinsey-ds-in-business-df2021",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
   "https://ods.ai/tracks/medical-data-df2021": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "48b465ff40e2d9c757be42a3d89c42727a7557dd5c775f1bd7a97466da119b11",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Прослушайте курс, чтобы понять сложности работы с медицинскими данными и улучшить качество моделей ML.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "action"
+        ],
         "source": "Open Data Science",
         "summary": "Курс ML in Healthcare Спецы из лучших российских ML-стартапов расскажут про ужасы медицинских данных - есть ли Ground Truth в медицине, что делать с несовпадающей кросс-разметкой и как на всём этом оценивать качество моделек.",
-        "title": "Ужасы медицинских данных",
+        "title": "Ужасы медицинских данных в ML in Healthcare",
         "url": "https://ods.ai/tracks/medical-data-df2021",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -13006,7 +13293,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -13038,7 +13325,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -13106,7 +13393,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -13114,34 +13401,40 @@
     "version": 3
   },
   "https://ods.ai/tracks/ml-art-df2021": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "6dae1464b8fc1d8e489744e5c82775c57549131afb774ee7420887bee82d6705",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Изучите курс, чтобы узнать о креативных способах использования машинного обучения.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Курс ODS Нестандартные и креативные приложения машинного обучения.",
-        "title": "ML ART",
+        "summary": "Курс посвящён нестандартным и творческим применениям машинного обучения в различных областях.",
+        "title": "Курс ML ART от ODS: креативные приложения машинного обучения",
         "url": "https://ods.ai/tracks/ml-art-df2021",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -13170,7 +13463,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -13178,98 +13471,114 @@
     "version": 3
   },
   "https://ods.ai/tracks/ml-in-healthcare-df2020": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "4c5ff0ef8b796f596522df7bc05e993e69a2309a8cfa4591a0c5ddd330ae3a55",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Изучите курс, чтобы узнать о применении ML в медицинских задачах.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "action"
+        ],
         "source": "Open Data Science",
         "summary": "Курс ODS ML in Healthcare - medical imaging and other medical applications. Machine Learning and Data Analysis in medical applications.",
-        "title": "ML in Healthcare",
+        "title": "ML in Healthcare: машинное обучение и анализ данных в медицине",
         "url": "https://ods.ai/tracks/ml-in-healthcare-df2020",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
   "https://ods.ai/tracks/ml-in-marketing-df2021": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "183bc89d1ac4d3880d62eaac72d5aed51baa447d5f4e6bdb8b4ecf2b8259489b",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Пройдите курс, чтобы использовать ML для улучшения маркетинговых стратегий вашего бизнеса.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "action"
+        ],
         "source": "Open Data Science",
         "summary": "Курс ML in Marketing: ML для задач маркетинга. Привлечение, удержание, работа с узнаваемостью, где вашему бизнесу пригодится ML уже сегодня.",
-        "title": "ML in Marketing",
+        "title": "ML in Marketing: машинное обучение для маркетинговых задач",
         "url": "https://ods.ai/tracks/ml-in-marketing-df2021",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
   "https://ods.ai/tracks/ml-in-marketing-meetups-autumn-2021": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "f691173d281e2e8f3d77d764bb1b3112de845c0b79911be616c65b16b334c5fc",
     "events": [
       {
-        "action": "Посмотрите программу и уточните, как присоединиться к встрече.",
+        "action": "Прочитайте оригинал для подробностей о серии митапов ML in Marketing осенью 2021.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Митап",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Митап ML in Marketing Серия осенних митапов 2021, на которых обсуждается ML для задач маркетинга: привлечение, удержание, работа с узнаваемостью, где вашему бизнесу пригодится ML уже сегодня",
-        "title": "ML in Marketing, autumn 2021 meetups",
+        "summary": "Серия осенних митапов 2021, посвящённых ML для задач маркетинга: привлечение, удержание, узнаваемость, где ML полезен бизнесу уже сегодня.",
+        "title": "ML in Marketing, осенние митапы 2021 по ML для маркетинга",
         "url": "https://ods.ai/tracks/ml-in-marketing-meetups-autumn-2021",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -13349,98 +13658,115 @@
     "version": 3
   },
   "https://ods.ai/tracks/ml-repa-df2020": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "0b7fc329dc297ba76c5a0d31d6ca714eabf587f4dccd582bfc1dfa25f202282d",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Прочитайте оригинал публикации для подробностей.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "action"
+        ],
         "source": "Open Data Science",
         "summary": "Курс ODS Welcome to the Machine Learning REPA: Reproducibility, Experiments and Pipelines Automation!",
-        "title": "ML REPA",
+        "title": "Курс ML REPA: Reproducibility, Experiments and Pipelines Automation",
         "url": "https://ods.ai/tracks/ml-repa-df2020",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
   "https://ods.ai/tracks/ml-repa-df2021": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "1fd89aec6fd6ea3f0ea72bae50b5ed83fab71fa5d6024175e2a415046f610e02",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Изучите курс, чтобы освоить методы управления экспериментами и автоматизации ML-процессов.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Курс ODS Инструменты и практики управления экспериментами в Machine Learning, обеспечения воспроизводимости (Reproducibility) и автоматизации процессов.",
-        "title": "Machine Learning REPA: Reproducibility, Experiments and Pipelines Automation",
+        "summary": "Курс охватывает инструменты и практики для управления экспериментами, обеспечения воспроизводимости и автоматизации процессов в машинном обучении.",
+        "title": "Machine Learning REPA: управление экспериментами и автоматизация в ML",
         "url": "https://ods.ai/tracks/ml-repa-df2021",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
   "https://ods.ai/tracks/ml-security-df2020": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "2eee3d9c5b75aa7057091452e069b592df8f49374e4455ce203439ee550b707a",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Прочитайте оригинал публикации для подробностей.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Курс Машинное обучение для безопасности и безопасность машинного обучения.",
-        "title": "ML & Security",
+        "summary": "Изучите машинное обучение для обеспечения безопасности и вопросы безопасности в машинном обучении.",
+        "title": "Курс ML & Security: Машинное обучение для безопасности и безопасность машинного обучения",
         "url": "https://ods.ai/tracks/ml-security-df2020",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -13520,130 +13846,152 @@
     "version": 3
   },
   "https://ods.ai/tracks/ml-trainings-df2020": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "10433e64296751a315d36093bb1c9b7cecb866f2e8efb3e47d189aea210a60b1",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Узнайте о лучших решениях соревнований по ML и применяйте их в своих проектах.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "action"
+        ],
         "source": "Open Data Science",
         "summary": "Курс ML Trainings Что такое МЛ-тренировки? Это рассказ о победных решениях соревнований по машинному обучению.",
-        "title": "ML Trainings DataFest 2020",
+        "title": "Курс ML Trainings DataFest 2020 о победных решениях в машинном обучении",
         "url": "https://ods.ai/tracks/ml-trainings-df2020",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
   "https://ods.ai/tracks/ml-trainings-df2021": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "e6eb38b7aa466ef08edb45ffea9434c2a8edd1975761c5529ccb312f6c8d662b",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Присоединяйтесь к митапам, чтобы обсудить и улучшить навыки в Data Science соревнованиях.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "action"
+        ],
         "source": "Open Data Science",
         "summary": "Курс ML Trainings ML тренировки - это серия митапов, на которых обсуждаются Data Science соревнования",
-        "title": "ML Trainings DataFest 2021",
+        "title": "ML Trainings DataFest 2021: серия митапов по Data Science соревнованиям",
         "url": "https://ods.ai/tracks/ml-trainings-df2021",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
   "https://ods.ai/tracks/ml-trainings-meetups-autumn-2021": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "d06fbe94532e61fd88471d672013e6424e743a97235268314c07ff150ddfe891",
     "events": [
       {
-        "action": "Посмотрите программу и уточните, как присоединиться к встрече.",
+        "action": "Прочитайте оригинал для подробностей о серии митапов ML Trainings осенью 2021.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Митап",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Митап ML Trainings Серия осенних митапов 2021, на которых обсуждаются Data Science соревнования",
-        "title": "ML Trainings, autumn 2021 meetups",
+        "summary": "Серия осенних митапов 2021, на которых обсуждаются Data Science соревнования.",
+        "title": "ML Trainings, осенние митапы 2021 по Data Science соревнованиям",
         "url": "https://ods.ai/tracks/ml-trainings-meetups-autumn-2021",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
   "https://ods.ai/tracks/ml4sg-df2021": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "9a81290588a1a791edeedb600844d78931568825995ef24851e94bf2e336d787",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Присоединяйтесь к проектам ML4SG, чтобы применять машинное обучение для социальных целей и делиться идеями.",
         "event_end": "2021-08-29",
         "event_start": "2021-06-01",
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Курс ML4SG Дата проведения 2021-06-01 Окончание мероприятия 2021-08-29 Трек проектов, в которых с помощью ML и других приблуд в области DS можно сделать мир лучше. Здесь мы поделимся новостями существующих проектов и будем очень рады новым участникам со…",
+        "summary": "Трек проектов, где с помощью машинного обучения и Data Science можно улучшить мир. Делимся новостями и приглашаем новых участников с идеями.",
         "title": "ODS Summer of Code, ML4SG: Machine Learning for Social Good",
         "url": "https://ods.ai/tracks/ml4sg-df2021",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -13724,7 +14072,7 @@
     "version": 3
   },
   "https://ods.ai/tracks/mts-df2020": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "d22ed641938a68c39908cd4d81746daa6c49a292516dc0d6e3485dc6add0566e",
     "events": [
@@ -13748,7 +14096,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -13756,34 +14104,40 @@
     "version": 3
   },
   "https://ods.ai/tracks/mts-recsys-df2020": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "4d3c562d13c7cc403bb0065180c2e4abd7960fdbcadcc966b353dbed70755d45",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Прочитайте оригинал для получения информации о курсе Your first recsys от МТС.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Курс МТС Your first recsys.",
-        "title": "MTC. Your first recsys",
+        "summary": "Курс Your first recsys от МТС.",
+        "title": "MTC. Your first recsys от МТС",
         "url": "https://ods.ai/tracks/mts-recsys-df2020",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -14263,7 +14617,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -14271,34 +14625,40 @@
     "version": 3
   },
   "https://ods.ai/tracks/nlp-df2021": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "4d653a3f103389a02fa848611cecc788ba2e37b0bf3a10151e2eb2690fffdb50",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Прочитайте оригинал для подробностей курса по NLP в индустрии.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Курс NLP Использование обработки естественного языка в практике",
-        "title": "NLP in industry",
+        "summary": "Изучите применение NLP (обработки естественного языка) в реальных промышленных задачах и проектах.",
+        "title": "Курс NLP в индустрии: использование обработки естественного языка в практике",
         "url": "https://ods.ai/tracks/nlp-df2021",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -14327,7 +14687,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -14397,7 +14757,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -14429,7 +14789,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -14461,7 +14821,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -14493,7 +14853,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -14525,7 +14885,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -14533,7 +14893,7 @@
     "version": 3
   },
   "https://ods.ai/tracks/ods-lab-meetings": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "35a89c1c0b56735deff52c39c926ffd4fe71f135ab05ffd7929419fe4ca38046",
     "events": [
@@ -14557,7 +14917,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -14589,7 +14949,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -14621,7 +14981,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -14653,7 +15013,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -14685,7 +15045,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -14867,7 +15227,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -14913,34 +15273,40 @@
     "version": 3
   },
   "https://ods.ai/tracks/open-sourse-df2020": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "eae23dad226b7ebdb78196bd1bbe9e8712ac0878e5ac8d8283c3f445d5dc856a",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Прочитайте оригинал для подробностей курса Open Source от ODS.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Курс ODS A lot of people in ODS contribute to open source projects, or even create their own. In this track they will tell us about their projects and we will discuss open source in general and in data science world specifically.",
-        "title": "Open Source",
+        "summary": "Курс от ODS, где участники рассказывают о своих open source проектах и обсуждают open source в целом и в мире Data Science.",
+        "title": "Open Source курс от ODS об open source в Data Science",
         "url": "https://ods.ai/tracks/open-sourse-df2020",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -14969,7 +15335,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -15039,7 +15405,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -15109,7 +15475,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -15117,34 +15483,39 @@
     "version": 3
   },
   "https://ods.ai/tracks/quantum-computing-df2021": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "3b2a4815a0a159d10b21e0f41321ec583ddd7e5fb4034bbf30451e20af16f9c8",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Прочитайте оригинал для подробностей курса Quantum Computing от ODS.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "action"
+        ],
         "source": "Open Data Science",
         "summary": "Курс ODS quantum ods: все о применении ml в квантовом мире, а также достижений из квантового мира в ml под соусом незабываемого общения",
-        "title": "Quantum Computing",
+        "title": "Курс Quantum Computing от ODS: применение ML в квантовом мире",
         "url": "https://ods.ai/tracks/quantum-computing-df2021",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -15224,12 +15595,12 @@
     "version": 3
   },
   "https://ods.ai/tracks/reliable-ml-df2022": {
-    "attempted": "2027-01-01T22:59:41+03:00",
-    "changed_at": "2027-01-01T00:56:20+03:00",
-    "digest": "90e5a5a82c5056cc605110903b229e033f80cf1139e17f5858f662f442e83afb",
+    "attempted": "2027-01-02T04:16:21+03:00",
+    "changed_at": "2027-01-02T04:16:21+03:00",
+    "digest": "dcedfd812134c7d3bb8e883a7648fa73b90dc464ee4570e158d5ccce7375200d",
     "events": [
       {
-        "action": "Изучите курс, чтобы научиться эффективно управлять ML-проектами и получать финансовую отдачу.",
+        "action": "Изучите курс, чтобы научиться эффективно внедрять и развивать ML в бизнесе.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
@@ -15247,14 +15618,14 @@
           "action"
         ],
         "source": "Open Data Science",
-        "summary": "Курс посвящён управлению внедрением и развитием продвинутой аналитики, чтобы ML был применим в бизнес-процессах и приносил финансовую пользу.",
-        "title": "Курс Reliable ML: управление внедрением продвинутой аналитики",
+        "summary": "Курс о том, как управлять внедрением и развитием продвинутой аналитики, чтобы машинное обучение было применимо в бизнес-процессах и приносило финансовую пользу.",
+        "title": "Reliable ML: управление внедрением и развитием продвинутой аналитики",
         "url": "https://ods.ai/tracks/reliable-ml-df2022",
         "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": true,
@@ -15262,66 +15633,77 @@
     "version": 3
   },
   "https://ods.ai/tracks/reliable_ml_ab_testing-causal_inference_meetup": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "e0fb7a0ad32a11703d5b4d6ea2e665e646a491378d9a3af453ec6dde01f4c6e8",
     "events": [
       {
-        "action": "Посмотрите программу и уточните, как присоединиться к встрече.",
+        "action": "Прочитайте оригинал для подробностей митапа Reliable ML.",
         "event_end": null,
         "event_start": "2022-12-17",
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Митап",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Митап Reliable ML Митап ODS Reliable ML по АБ-тестированию и Causal Inference - 17 декабря 2022 г.",
-        "title": "Reliable ML AB Testing & Causal Inference Meetup",
+        "summary": "Митап ODS Reliable ML, посвящённый AB-тестированию и Causal Inference, прошёл 17 декабря 2022 года.",
+        "title": "Митап Reliable ML по AB-тестированию и Causal Inference",
         "url": "https://ods.ai/tracks/reliable_ml_ab_testing-causal_inference_meetup",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
   "https://ods.ai/tracks/rl-df2020": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2026-12-30T04:23:20+03:00",
     "digest": "9092cba86b585f173360309c226611926c960eb675ef192e7eb6ac44c717fea5",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Прочитайте оригинал публикации для подробностей.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "action"
+        ],
         "source": "Open Data Science",
         "summary": "Курс ODS Reinforcement Learning in a Nutshell. Games, articles, production - choose wisely.",
-        "title": "Reinforcement Learning",
+        "title": "Курс Reinforcement Learning: Reinforcement Learning in a Nutshell",
         "url": "https://ods.ai/tracks/rl-df2020",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -15350,7 +15732,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -15420,7 +15802,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -15604,7 +15986,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -15902,7 +16284,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -15934,7 +16316,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -16004,7 +16386,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -16454,7 +16836,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -16500,34 +16882,39 @@
     "version": 3
   },
   "https://ods.ai/tracks/startups-df2020": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "1f5136b7742f6f7913450fdad494908f11e0ddada8e3eeda1a1c5cd0130905e5",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Изучите курс, чтобы узнать, как превратить pet-проект в стартап.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "action"
+        ],
         "source": "Open Data Science",
         "summary": "Курс ODS Track «From pet-project to startup» business section of Data Fest 2020.",
-        "title": "From pet-project to startup",
+        "title": "Курс From pet-project to startup на Data Fest 2020 от ODS",
         "url": "https://ods.ai/tracks/startups-df2020",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -16570,7 +16957,7 @@
     "version": 3
   },
   "https://ods.ai/tracks/sysml-df2020": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "ccc558314da4d053f81a1e533588101498580bf90923e0e492c1d71ee24d7125",
     "events": [
@@ -16594,7 +16981,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -16626,7 +17013,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -16658,7 +17045,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -16666,7 +17053,7 @@
     "version": 3
   },
   "https://ods.ai/tracks/uncertainty-estimation-in-ml-df2020": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "7669768613f8c2d428500a1851e118f336727d399bf0c1824fe52b8ec84a7a87",
     "events": [
@@ -16690,7 +17077,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -16722,7 +17109,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -16804,12 +17191,12 @@
     "version": 3
   },
   "https://ods.ai/tracks/various_ml_applications_2022": {
-    "attempted": "2027-01-01T22:59:41+03:00",
-    "changed_at": "2027-01-01T00:56:20+03:00",
-    "digest": "dd941f53dc9089def13a091ada1935bb24f826cdb501fe94b24384f21d760a4b",
+    "attempted": "2027-01-02T04:16:21+03:00",
+    "changed_at": "2027-01-02T04:16:21+03:00",
+    "digest": "98aa6f798528caf6ee923f7c66d7bff765e7710beb6c3f7ba2477e5cfa9fac04",
     "events": [
       {
-        "action": "Изучите курс, чтобы узнать о применении ML в разных сферах и важности автоматизации жизненного цикла моделей.",
+        "action": "Изучите курс MegaFon по применению машинного обучения в различных сферах.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
@@ -16827,14 +17214,14 @@
           "action"
         ],
         "source": "Open Data Science",
-        "summary": "Курс расскажет и покажет на практике, как применять ML алгоритмы в различных областях — от бизнес-задач до исследования космических частиц, включая жизненный цикл моделей и автоматизацию.",
-        "title": "Курс MegaFon: применение ML в бизнесе и науке",
+        "summary": "Курс расскажет и покажет практическое применение ML алгоритмов в бизнесе, исследовании космических частиц и других областях, включая автоматизацию жизненного цикла моделей.",
+        "title": "Курс MegaFon по применению ML в RecSys, MLOps, NLP и физике",
         "url": "https://ods.ai/tracks/various_ml_applications_2022",
         "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": true,
@@ -16842,34 +17229,40 @@
     "version": 3
   },
   "https://ods.ai/tracks/vtb-df2020": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2026-12-29T22:57:01+03:00",
     "digest": "a82daf425022cbe76d07e5d3eeb33e17b3da42e6b2f41af7055452c2c118a286",
     "events": [
       {
-        "action": "Сверьте программу с вашим уровнем и проверьте условия записи.",
+        "action": "Изучите курс, чтобы узнать о концепциях fusion в машинном обучении и бизнесе.",
         "event_end": null,
         "event_start": null,
         "event_status": null,
         "first_seen": "2026-12-29T22:57:01+03:00",
         "kind": "Курс",
         "people": [],
+        "provider": "OpenAI",
         "published_at": null,
         "registration_closed": false,
         "registration_end": null,
         "registration_start": null,
+        "reviewed_fields": [
+          "title",
+          "summary",
+          "action"
+        ],
         "source": "Open Data Science",
-        "summary": "Курс VTB Трек ВТБ будет посвящен fusion идеям, которые заключаются не в поисках маржинального улучшения в конкретных узких областях ML, а идеям извлечения большого business value из концепции объединения данных, синергии модельных подходов и процессов.…",
-        "title": "Data Fusion 2020",
+        "summary": "Трек ВТБ на Data Fusion 2020 посвящён идеям fusion — объединению данных, моделей и процессов машинного обучения для извлечения значительной бизнес-ценности.",
+        "title": "Курс Data Fusion 2020 от ВТБ: объединение данных и моделей для бизнес-ценности",
         "url": "https://ods.ai/tracks/vtb-df2020",
-        "verified": false
+        "verified": true
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
-    "reviewed": false,
+    "reviewed": true,
     "source_url": "https://ods.ai/competitions",
     "version": 3
   },
@@ -16936,7 +17329,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -16944,7 +17337,7 @@
     "version": 3
   },
   "https://ods.ai/tracks/yandex-df2021": {
-    "attempted": null,
+    "attempted": "2027-01-02T04:16:21+03:00",
     "changed_at": "2027-01-01T14:23:15+03:00",
     "digest": "fc409dbc118b5c09700e7e36f6e558b8a26cdb4055e9a3c5acdcf187099e0090",
     "events": [
@@ -16968,7 +17361,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
@@ -17038,7 +17431,7 @@
       }
     ],
     "first_seen": "2026-12-29T22:57:01+03:00",
-    "keep_until": "2027-01-01",
+    "keep_until": "2027-01-02",
     "model": "gpt-4.1-mini",
     "provider": "OpenAI",
     "reviewed": false,
